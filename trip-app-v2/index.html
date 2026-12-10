@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#c94b72">
+  <meta name="theme-color" content="#8E435A">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="東北賞櫻">
@@ -11,31 +11,40 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23c94b72'/%3E%3Ctext y='130' x='96' text-anchor='middle' font-size='110'%3E🌸%3C/text%3E%3C/svg%3E">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23c94b72'/%3E%3Ctext y='130' x='96' text-anchor='middle' font-size='110'%3E🌸%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --pink:       #c94b72;
-      --pink-2:     #e06a8a;
-      --pink-3:     #f5a3ba;
-      --pink-bg:    #fff5f8;
-      --pink-pale:  #ffeef3;
+      --pink:       #8E435A;
+      --pink-2:     #6E3144;
+      --pink-3:     #CE8FA3;
+      --pink-bg:    #F6F6F4;
+      --pink-pale:  #F2DCE3;
       --white:      #ffffff;
-      --text:       #1e0d12;
-      --text-2:     #5c3347;
-      --text-3:     #9a7080;
-      --border:     #f0d4dc;
-      --green:      #3d8a60;
-      --amber:      #f59e0b;
+      --canvas:     #F6F6F4;
+      --canvas-2:   #EEEEEA;
+      --bg:         #F6F6F4;
+      --text:       #14171A;
+      --text-1:     #14171A;
+      --text-2:     #525962;
+      --text-3:     #89919B;
+      --border:     #E3E5E7;
+      --border-strong: #C9CDD2;
+      --green:      #236B4E;
+      --amber:      #9E6312;
+      --font-sans:  "DM Sans", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      --font-mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
       --nav-h:      60px;
     }
 
     html { height: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC",
-        "Hiragino Kaku Gothic ProN", "Noto Sans CJK TC", sans-serif;
-      background: var(--pink-bg);
+      font-family: var(--font-sans);
+      background: var(--canvas);
       color: var(--text);
       height: 100%;
       overflow: hidden;
@@ -1128,6 +1137,351 @@
     .pin-btn { height:68px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);color:#fff;font-size:22px;font-weight:700;cursor:pointer;transition:background .15s; }
     .pin-btn:active { background:rgba(255,255,255,.35); }
 
+    /* ═══════════════════════════════════════════════════════════════
+       Design System v1.0 Overrides — Daylight 1px Hairline + Soft Flat Header
+       ═══════════════════════════════════════════════════════════════ */
+    .header {
+      background: #FFFFFF;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 10px 14px 10px;
+    }
+    .header-top {
+      background: var(--pink-pale);
+      color: var(--text);
+      border-radius: 14px 14px 0 0;
+      padding: 13px 15px 8px;
+      align-items: flex-start;
+    }
+    .header-pills {
+      background: var(--pink-pale);
+      margin-top: 0;
+      padding: 4px 15px 13px;
+      border-radius: 0 0 14px 14px;
+      gap: 6px;
+    }
+    .trip-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .trip-mark {
+      width: 24px;
+      height: 22px;
+      color: var(--pink);
+    }
+    .trip-sub {
+      font-size: 12px;
+      color: var(--text-2);
+      opacity: 0.92;
+      margin-top: 3px;
+    }
+    .countdown {
+      background: #FFFFFF;
+      backdrop-filter: none;
+      border: 1px solid rgba(20, 23, 26, 0.07);
+      border-radius: 11px;
+      padding: 6px 11px;
+      color: var(--pink-deep, var(--pink));
+    }
+    .cd-num {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .cd-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      opacity: 1;
+      margin-top: 3px;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .header-font-row {
+      margin-top: 8px;
+      padding: 0 2px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+    .hdr-font-label {
+      color: var(--text-3);
+      font-size: 11px;
+      opacity: 1;
+    }
+    .hdr-font-btn {
+      background: var(--canvas);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .hdr-font-btn.active {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #FFFFFF;
+    }
+
+    /* Quiet Meeting Banner + Pulsing Status Indicator Dot */
+    .meeting-banner {
+      background: #FDF5E4;
+      border-bottom: 1px solid #EAD7B0;
+      color: #3D2B0C;
+      padding: 9px 16px;
+    }
+    .mb-inner { max-width: 572px; margin: 0 auto; gap: 10px; }
+    .status-indicator-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #B47814;
+      box-shadow: 0 0 0 3px rgba(180, 120, 20, 0.22);
+      flex-shrink: 0;
+      animation: tj-pulse-dot 2s infinite;
+    }
+    @keyframes tj-pulse-dot {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(180, 120, 20, 0.24); }
+      50% { box-shadow: 0 0 0 6px rgba(180, 120, 20, 0.05); }
+    }
+    .mb-countdown {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: #9E6312;
+    }
+    .mb-sub { color: #5C4318; opacity: 1; }
+
+    /* Center desktop width & remove all heavy pink drop shadows */
+    .tab-panel, #tab-checklist-content, .checklist-tabs, .view-bar, .trash-section {
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .bottom-nav {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .nav-btn { font-weight: 500; }
+    .nav-btn.active { color: var(--pink); font-weight: 700; }
+    .nav-btn.active .nav-icon { transform: none; }
+    .nav-icon { width: 22px; height: 22px; stroke-width: 1.75; }
+
+    /* Flat crisp 1px cards */
+    .day-card, .flight-card, .hotel-card, .member-card, .note-item, .list-item,
+    .meeting-form-card, .setup-card, .who-btn, .swap-opt, .exp-card, .exp-summary,
+    .exp-settlement, .view-empty {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: none;
+    }
+    .day-header:active { background: var(--canvas); border-radius: 14px 14px 0 0; }
+    .day-badge {
+      border-radius: 10px;
+      background: var(--pink-pale);
+      font-family: var(--font-mono);
+    }
+    .day-num { color: var(--pink-deep, var(--pink)); font-size: 9.5px; }
+    .day-date { color: var(--pink-deep, var(--pink)); font-size: 16px; font-weight: 700; }
+    .day-theme { letter-spacing: -0.015em; }
+    .act-item { border-bottom-color: #ECEEEF; }
+    .time-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 6px;
+    }
+    .map-btn {
+      border-radius: 999px;
+      background: var(--pink-pale);
+      color: var(--pink-deep, var(--pink));
+      padding: 6px 12px;
+      min-height: 32px;
+    }
+    .park-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      color: var(--text-2);
+    }
+    .act-menu-btn {
+      border-radius: 999px;
+      min-height: 32px;
+      width: 34px;
+    }
+    .act-menu {
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 8px 24px rgba(20, 23, 26, 0.1);
+    }
+
+    /* Resting Stone Lodging Card */
+    .day-hotel {
+      background: var(--canvas-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .day-hotel.unbooked {
+      background: #FDF5E4;
+      border: 1px solid #EAD7B0;
+    }
+    .hotel-unbooked-tag {
+      background: #9E6312;
+      color: #FFFFFF;
+    }
+    .hotel-paid-badge.paid { color: #236B4E; background: #E9F5EF; }
+    .hotel-paid-badge.unpaid { color: #9E6312; background: #FDF5E4; }
+
+    /* Weather Capsule — clean tabular mono */
+    .weather-capsule {
+      font-family: var(--font-mono);
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+    .weather-source-tag.forecast { background: #EBF0FA; color: #234582; }
+
+    /* Clean Checklist Tabs & Buttons */
+    .checklist-tab-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      border-radius: 9px;
+    }
+    .checklist-tab-btn.active {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #FFFFFF;
+    }
+    .showcase-entry-btn, .itin-add-btn, .note-add-btn {
+      background: #FFFFFF;
+      border: 1px dashed var(--border-strong);
+      color: var(--pink-deep, var(--pink));
+      border-radius: 11px;
+    }
+    .day-share-btn {
+      border-color: var(--border-strong);
+      color: var(--text);
+      border-radius: 10px;
+    }
+    .meeting-active-card {
+      background: #FDF5E4;
+      border: 1px solid #EAD7B0;
+      border-radius: 16px;
+    }
+    .meeting-clock {
+      font-family: var(--font-mono);
+      color: #9E6312;
+      font-weight: 700;
+    }
+    .btn-primary {
+      background: var(--pink);
+      color: #FFFFFF;
+    }
+    .form-input {
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+    }
+    .form-input:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px var(--pink-pale);
+    }
+    .m-avatar {
+      background: var(--pink-pale);
+    }
+    .undo-toast {
+      background: #14171A;
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(20, 23, 26, 0.22);
+    }
+    .shop-add-card {
+      background: #FFFFFF;
+      border: 1px solid var(--pink);
+      box-shadow: none;
+    }
+    #pin-overlay {
+      background: var(--pink);
+    }
+    .pin-btn {
+      font-family: var(--font-mono);
+      border-width: 1.5px;
+    }
+
+    /* Option A: Restrained uniform container for user-data activity icons */
+    .act-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .ui-ico {
+      display: inline-block;
+      vertical-align: -2px;
+      flex-shrink: 0;
+    }
+    .meeting-empty-icon, .msg-empty-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: var(--canvas-2);
+      border: 1px solid var(--border);
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .edit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-2);
+    }
+    .shop-photo-add, .shop-photo-add-inline, .select-all-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .act-ref, .shop-location, .meeting-msg, .exp-note, .settle-even {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .act-ref .ui-ico, .shop-location .ui-ico, .meeting-msg .ui-ico, .exp-note .ui-ico {
+      color: var(--text-3);
+    }
+    .settle-even .ui-ico { color: #236B4E; }
+
     </style>
 </head>
 <body>
@@ -1197,7 +1551,7 @@
 <!-- Meeting Banner (shows on all tabs when meeting is active) -->
 <div class="meeting-banner" id="meeting-banner" onclick="switchTab('meeting')">
   <div class="mb-inner">
-    <span class="mb-icon">🔔</span>
+    <span class="status-indicator-dot" aria-hidden="true"></span>
     <div class="mb-info">
       <div class="mb-countdown" id="banner-countdown"></div>
       <div class="mb-sub" id="banner-sub"></div>
@@ -1357,7 +1711,7 @@
 </script>
 <script>
 // ─── Trip Config (generated) ─────────────────────────────────────
-const _CFG = {"meta":{"title":"東北賞櫻之旅 2026","shortTitle":"東北賞櫻","heading":"🌸 東北賞櫻之旅","subtitle":"仙台・平泉・青森・弘前・松島","datePill":"2026年4月15－22日","year":2026,"durationPill":"8天7夜","peoplePill":"6人同行","themeColor":"#c94b72","themeAccent":"#e06a8a","themeLight":"#f5a3ba","bgColor":"#fff5f8","bgPale":"#ffeef3","pin":"0000","storagePrefix":"tohoku2026","swCacheKey":"tohoku2026-v1"},"firebase":{"apiKey":"AIza-demo-mock","databaseURL":"https://demo-mock.firebaseio.com"},"members":[{"name":"Claire","avatar":"🧡"},{"name":"Tony","avatar":"💙"},{"name":"小明","avatar":"💚"},{"name":"小華","avatar":"💛"},{"name":"阿美","avatar":"💜"},{"name":"LKK","avatar":"🩷"}],"days":[{"day":1,"date":"4/15","wd":"三","theme":"抵達仙台","emoji":"✈️","acts":[{"icon":"✈️","name":"桃園機場集合","sub":"CI118","time":"08:30","geo":"25.07932,121.2346"},{"icon":"🛬","name":"仙台機場抵達","sub":"仙台空港","time":"16:00","map":"仙台空港"},{"icon":"🏨","name":"Check-in 飯店","sub":"ホテル京阪仙台","map":"ホテル京阪仙台"}],"hotel":{"name":"ホテル京阪仙台","note":"¥123,400（含4/16）","paid":false,"map":"ホテル京阪仙台"},"flight":{"label":"去程航班","from":"TPE","fromCity":"桃園","to":"SDJ","toCity":"仙台","boarding":"06:30","dept":"08:25","arr":"16:00","num":"CI 118"}},{"day":2,"date":"4/16","wd":"四","theme":"仙台市區賞櫻","emoji":"🌸","acts":[{"icon":"⛩️","name":"瑞鳳殿","sub":"伊達政宗靈廟・賞櫻","map":"瑞鳳殿"},{"icon":"🌸","name":"榴岡公園","sub":"仙台賞櫻名所","map":"榴岡公園 仙台"},{"icon":"⛩️","name":"仙台東照宮","sub":"賞櫻","map":"仙台東照宮"},{"icon":"🛍️","name":"仙台市區購物","sub":"商店街、藥妝、伴手禮","map":"仙台駅","geo":"38.26035,140.88239"}],"hotel":{"name":"ホテル京阪仙台","note":"¥123,400（含4/15-16 兩晚）","paid":false,"map":"ホテル京阪仙台"}},{"day":3,"date":"4/17","wd":"五","theme":"平泉 & 北上夜櫻","emoji":"🏛️","acts":[{"icon":"🚗","name":"租車出發","sub":"7人座×1 ＋ 5人座×1","time":"09:30","geo":"38.25974,140.87665"},{"icon":"🏛️","name":"中尊寺金色堂","sub":"世界文化遺產・平泉","map":"中尊寺金色堂","geo":"39.00094,141.10207"},{"icon":"🌸","name":"北上展勝地","sub":"夜櫻名所","map":"北上展勝地"}],"hotel":{"name":"ANA Holiday Inn","note":"¥72,750","paid":false,"map":"https://maps.app.goo.gl/iBk1aMndmRVf9up29","geo":"39.2774255,141.1229489"},"parking":{"lots":[{"name":"中尊寺第1駐車場","note":"【中尊寺】最靠近入口","map":"中尊寺第1駐車場 平泉"},{"name":"坂の上駐車場","note":"【中尊寺】備案","map":"坂の上駐車場 平泉"},{"name":"展勝地公園駐車場","note":"【北上展勝地】","map":"展勝地公園駐車場 北上"},{"name":"Rest House 駐車場","note":"【北上展勝地】建議15:00前到","map":"北上展勝地レストハウス"}],"searchQuery":"北上展勝地 駐車場"},"car":{"label":"🚗 取車","note":"7人座×1 ＋ 5人座×1・¥177,182 已付清","bookings":["99921331000","99921336800"]}},{"day":4,"date":"4/18","wd":"六","theme":"青森市區","emoji":"🐟","acts":[{"icon":"🐟","name":"古川魚菜市場","sub":"青森最大早市","map":"青森 古川市場","geo":"40.82591,140.73585"},{"icon":"🏮","name":"ねぶたの家ワ・ラッセ","sub":"睡魔祭博物館","map":"ねぶたの家ワ・ラッセ","geo":"40.82957,140.73595"},{"icon":"🍎","name":"A-FACTORY","sub":"青森蘋果酒廠・購物","map":"A-FACTORY 青森"},{"icon":"🏨","name":"Fantastic Story Check-in","sub":"Airbnb・需在 17:30 前抵達","time":"17:30","map":"弘前市 Fantastic Story Airbnb","reserved":true,"geo":"40.59955,140.48521"}],"hotel":{"name":"Fantastic Story（Airbnb）","note":"¥31,600（含4/19）","paid":false,"map":"弘前市 Fantastic Story Airbnb","geo":"40.59955,140.48521"},"parking":{"lots":[{"name":"Paraca 青森古川第一","note":"【古川市場】","map":"パラカ青森古川第1"},{"name":"周辺P共通停車場","note":"【古川市場】備案","map":"青森市 古川市場 駐車場"},{"name":"A-FACTORY 停車場","note":"【A-FACTORY】消費折抵","map":"A-FACTORY 青森 駐車場"}],"searchQuery":"青森市 駐車場"}},{"day":5,"date":"4/19","wd":"日","theme":"弘前全日賞櫻","emoji":"🌸","acts":[{"icon":"🌸","name":"弘前公園","sub":"日本最盛名賞櫻勝地","map":"弘前公園"},{"icon":"🏮","name":"津輕藩睡魔村","sub":"體驗津輕文化","map":"津軽藩ねぷた村"},{"icon":"🌙","name":"弘前公園夜櫻","sub":"燈光絢麗・夜間特別開放","time":"夜","map":"弘前公園"}],"hotel":{"name":"Fantastic Story（Airbnb）","note":"¥31,600（含4/18-19 兩晚）","paid":false,"map":"弘前市 Fantastic Story Airbnb","geo":"40.59955,140.48521"},"parking":{"lots":[{"name":"弘前市役所駐車場","note":"【弘前公園】最佳選擇・建議08:30前到","map":"弘前市役所 駐車場"},{"name":"市立觀光館地下停車場","note":"【弘前公園】備案","map":"弘前市立観光館 駐車場"},{"name":"文化中心停車場","note":"【弘前公園】備案・近東門","map":"弘前文化センター 駐車場"},{"name":"津軽藩ねぷた村停車場","note":"【睡魔村】消費折抵停車費","map":"津軽藩ねぷた村 駐車場"}],"searchQuery":"弘前公園 駐車場"}},{"day":6,"date":"4/20","wd":"一","theme":"松島溫泉・一之坊","emoji":"♨️","acts":[{"icon":"🚗","name":"前往松島","sub":"沿途欣賞風景","geo":"38.36785,141.059"},{"icon":"♨️","name":"松島一之坊","sub":"入住全包式溫泉度假村","map":"松島一の坊","geo":"38.37695,141.07197"},{"icon":"🛁","name":"溫泉 & 懷石料理","sub":"悠閒放鬆日","geo":"38.37695,141.07197"}],"hotel":{"name":"松島一之坊","note":"","paid":true,"map":"松島一の坊","geo":"38.37695,141.07197"},"parking":{"lots":[],"searchQuery":"松島 駐車場"}},{"day":7,"date":"4/21","wd":"二","theme":"松島巡禮 & 仙台 Outlet","emoji":"⛵","acts":[{"icon":"⛵","name":"松島灣遊船","sub":"日本三景之一","map":"松島海岸"},{"icon":"⛩️","name":"瑞巖寺","sub":"伊達政宗菩提寺","map":"瑞巌寺","geo":"38.37218,141.05956"},{"icon":"🛍️","name":"仙台泉 Outlet & Tapio","sub":"最後採買","map":"仙台泉プレミアム・アウトレット"}],"hotel":{"name":"仙台皇家公園酒店","note":"","paid":true,"map":"仙台ロイヤルパークホテル"},"parking":{"lots":[{"name":"瑞巖寺停車場","note":"¥500/次（MapCode: 110 442 138*54）","map":"瑞巌寺 駐車場 松島"},{"name":"松島公園第1～5停車場","note":"備案","map":"松島公園 駐車場"},{"name":"町営三十刈停車場","note":"⚠️ 避免：上坡且距景點遠","warn":true}],"searchQuery":"松島 駐車場"}},{"day":8,"date":"4/22","wd":"三","theme":"返家","emoji":"🏠","acts":[{"icon":"🍳","name":"早餐","sub":"仙台皇家公園酒店・住宿含早餐","geo":"38.3428,140.83807"},{"icon":"⛽","name":"加油","sub":"還車前加油","time":"14:00","map":"ガソリンスタンド 仙台空港","geo":"38.13779,140.92161"},{"icon":"🚗","name":"還車","sub":"返還租車","time":"14:30","geo":"38.13779,140.92161"},{"icon":"✈️","name":"仙台機場起飛","sub":"CI119 → 桃園 20:50","time":"17:20","map":"仙台空港"}],"hotel":null,"flight":{"label":"回程航班","from":"SDJ","fromCity":"仙台","to":"TPE","toCity":"桃園","boarding":"15:50","dept":"17:20","arr":"20:50","num":"CI 119"},"car":null}],"hotels":[{"nights":["4/15","4/16"],"name":"ホテル京阪仙台","loc":"宮城縣・仙台市","note":"現場付 ¥123,400","paid":false,"map":"ホテル京阪仙台"},{"nights":["4/17"],"name":"ANA Holiday Inn","loc":"岩手縣・北上市","note":"現場付 ¥72,750","paid":false,"map":"https://maps.app.goo.gl/iBk1aMndmRVf9up29"},{"nights":["4/18","4/19"],"name":"Fantastic Story（Airbnb）","loc":"青森縣・弘前市","note":"現場付 ¥31,600","paid":false,"map":"弘前市 Fantastic Story Airbnb"},{"nights":["4/20"],"name":"松島一之坊","loc":"宮城縣・松島","note":"已刷卡付清","paid":true,"map":"松島一の坊"},{"nights":["4/21"],"name":"仙台皇家公園酒店","loc":"宮城縣・仙台","note":"已付款","paid":true,"map":"仙台ロイヤルパークホテル"}],"restaurants":{"1":[{"name":"S-PAL 仙台 B1 美食街","note":"仙台車站地下，到埗當晚覓食方便","map":"S-PAL仙台 B1"},{"name":"成城石井 / NewDays","note":"車站內超市，可買零食、飲料備用","map":"成城石井 仙台駅"}],"2":[{"name":"Evian Café","note":"松島附近咖啡廳，網美打卡好去處","map":"Evian Café 松島"},{"name":"Date Cafe O'rder","note":"仙台在地輕食咖啡","map":"Date Cafe Order 仙台"},{"name":"Mamebo","note":"自家烘焙咖啡廳","map":"Mamebo 仙台"}],"3":[{"name":"Cafe Sekimiya","note":"平泉附近的日式甜點咖啡廳","map":"Cafe Sekimiya 平泉"},{"name":"うなぎの笹船","note":"平泉在地鰻魚飯名店","map":"うなぎの笹船 平泉"},{"name":"平泉芭蕉館","note":"在地料理定食，松尾芭蕉路線附近","map":"平泉芭蕉館"},{"name":"焼鳥居酒屋 島鳥","note":"盛岡燒鳥居酒屋，晚餐推薦","map":"焼鳥居酒屋島鳥 盛岡"},{"name":"枕流亭","note":"盛岡在地日式料理","map":"枕流亭 盛岡"}],"4":[{"name":"UGUISU","note":"青森咖啡廳，使用在地食材，環境清新","map":"UGUISU 青森"},{"name":"おさない","note":"青森老牌洋食店，帆立貝奶油飯必點","map":"おさない 青森"}],"5":[{"name":"PIZZERIA MIA","note":"弘前人氣義式披薩，現烤窯烤","map":"PIZZERIA MIA 弘前"},{"name":"食樂處 櫻家","note":"弘前在地定食，賞櫻季超人氣","map":"食楽処さくら家 弘前"},{"name":"Kikufuji","note":"弘前咖啡老店，復古洋館風格","map":"Kikufuji 弘前"},{"name":"大正浪漫茶室","note":"弘前公園附近，甜點 & 輕食，賞花絕配","map":"大正浪漫茶室 弘前"}],"6":[{"name":"松島一之坊","note":"住宿含早晚餐，海景懷石料理","map":"松島一之坊"}],"7":[{"name":"仙台泉 Outlet / Tapio","note":"購物之餘可於 Outlet 美食廣場用餐","map":"仙台泉プレミアムアウトレット"},{"name":"Mamebo","note":"自家烘焙咖啡廳","map":"Mamebo 仙台"}],"8":[]},"weatherLocs":{"4/15":[{"lat":38.26,"lon":140.88,"label":"仙台","key":"sendai"}],"4/16":[{"lat":38.26,"lon":140.88,"label":"仙台","key":"sendai"}],"4/17":[{"lat":39.29,"lon":141.11,"label":"平泉/北上","key":"kitakami"}],"4/18":[{"lat":40.82,"lon":140.74,"label":"青森","key":"aomori"},{"lat":40.6,"lon":140.47,"label":"弘前","key":"hirosaki"}],"4/19":[{"lat":40.6,"lon":140.47,"label":"弘前","key":"hirosaki"}],"4/20":[{"lat":40.6,"lon":140.47,"label":"弘前","key":"hirosaki"},{"lat":38.37,"lon":141.07,"label":"松島","key":"matsushima"}],"4/21":[{"lat":38.32,"lon":140.88,"label":"仙台泉","key":"izumi","fallbackKey":"sendai","fallbackLabel":"仙台"}],"4/22":[{"lat":38.26,"lon":140.88,"label":"仙台","key":"sendai"}]},"checklist":["護照","駕照正本","日文駕照譯本","Visit Japan Web QR Code","日幣現金","信用卡","國際漫遊開通","換洗衣物（8天）","盥洗用品","個人藥品","口罩","充電器 + 行動電源","雨具","保暖外套"],"presetShopping":["🌙 萩之月（仙台）仙台招牌蛋奶餅乾，造型像月亮","🫛 ずんだ餅（仙台）毛豆口味麻糬，仙台獨有","🐟 笹かまぼこ（仙台）竹葉形白魚魚板真空包","🍎 青森蘋果派（青森）整顆蘋果製作的得獎甜點","🧃 青森蘋果汁（青森）津輕蘋果100%純汁，甘甜無比","🍘 南部せんべい（岩手）南部傳統薄脆餅，多種口味","🦪 松島牡蠣製品（松島）松島特產海鮮伴手禮","🍡 松島もなか（松島）松島名物最中餅"],"removedPresets":[],"notes":[{"icon":"🔌","text":"日本插座電壓 100V，雙孔同台灣，無須轉接頭"},{"icon":"📱","text":"提前完成 Visit Japan Web 申請，截圖 QR Code 備用"},{"icon":"🚗","text":"租車須攜帶駕照正本及日文譯本，兩者缺一不可"},{"icon":"🍱","text":"長輩用餐建議選西京燒、煮付等無刺魚料理"},{"icon":"📶","text":"出發前確認國際漫遊已開通，或準備 SIM 卡"},{"icon":"🚻","text":"長途開車前先如廁，日本休息站通常很乾淨"},{"icon":"🌂","text":"四月東北多雨，建議攜帶折疊傘或輕薄雨衣"}]};
+const _CFG = {"meta":{"title":"東北賞櫻之旅 2026","shortTitle":"東北賞櫻","heading":"東北賞櫻之旅","subtitle":"仙台・平泉・青森・弘前・松島","datePill":"2026年4月15－22日","year":2026,"durationPill":"8天7夜","peoplePill":"6人同行","themeColor":"#8E435A","themeAccent":"#6E3144","themeLight":"#CE8FA3","bgColor":"#F6F6F4","bgPale":"#F2DCE3","pin":"0000","storagePrefix":"tohoku2026","swCacheKey":"tohoku2026-v1"},"firebase":{"apiKey":"AIza-demo-mock","databaseURL":"https://demo-mock.firebaseio.com"},"members":[{"name":"Claire","avatar":"🧡"},{"name":"Tony","avatar":"💙"},{"name":"小明","avatar":"💚"},{"name":"小華","avatar":"💛"},{"name":"阿美","avatar":"💜"},{"name":"LKK","avatar":"🩷"}],"days":[{"day":1,"date":"4/15","wd":"三","theme":"抵達仙台","emoji":"✈️","acts":[{"icon":"✈️","name":"桃園機場集合","sub":"CI118","time":"08:30","geo":"25.07932,121.2346"},{"icon":"🛬","name":"仙台機場抵達","sub":"仙台空港","time":"16:00","map":"仙台空港"},{"icon":"🏨","name":"Check-in 飯店","sub":"ホテル京阪仙台","map":"ホテル京阪仙台"}],"hotel":{"name":"ホテル京阪仙台","note":"¥123,400（含4/16）","paid":false,"map":"ホテル京阪仙台"},"flight":{"label":"去程航班","from":"TPE","fromCity":"桃園","to":"SDJ","toCity":"仙台","boarding":"06:30","dept":"08:25","arr":"16:00","num":"CI 118"}},{"day":2,"date":"4/16","wd":"四","theme":"仙台市區賞櫻","emoji":"🌸","acts":[{"icon":"⛩️","name":"瑞鳳殿","sub":"伊達政宗靈廟・賞櫻","map":"瑞鳳殿"},{"icon":"🌸","name":"榴岡公園","sub":"仙台賞櫻名所","map":"榴岡公園 仙台"},{"icon":"⛩️","name":"仙台東照宮","sub":"賞櫻","map":"仙台東照宮"},{"icon":"🛍️","name":"仙台市區購物","sub":"商店街、藥妝、伴手禮","map":"仙台駅","geo":"38.26035,140.88239"}],"hotel":{"name":"ホテル京阪仙台","note":"¥123,400（含4/15-16 兩晚）","paid":false,"map":"ホテル京阪仙台"}},{"day":3,"date":"4/17","wd":"五","theme":"平泉 & 北上夜櫻","emoji":"🏛️","acts":[{"icon":"🚗","name":"租車出發","sub":"7人座×1 ＋ 5人座×1","time":"09:30","geo":"38.25974,140.87665"},{"icon":"🏛️","name":"中尊寺金色堂","sub":"世界文化遺產・平泉","map":"中尊寺金色堂","geo":"39.00094,141.10207"},{"icon":"🌸","name":"北上展勝地","sub":"夜櫻名所","map":"北上展勝地"}],"hotel":{"name":"ANA Holiday Inn","note":"¥72,750","paid":false,"map":"https://maps.app.goo.gl/iBk1aMndmRVf9up29","geo":"39.2774255,141.1229489"},"parking":{"lots":[{"name":"中尊寺第1駐車場","note":"【中尊寺】最靠近入口","map":"中尊寺第1駐車場 平泉"},{"name":"坂の上駐車場","note":"【中尊寺】備案","map":"坂の上駐車場 平泉"},{"name":"展勝地公園駐車場","note":"【北上展勝地】","map":"展勝地公園駐車場 北上"},{"name":"Rest House 駐車場","note":"【北上展勝地】建議15:00前到","map":"北上展勝地レストハウス"}],"searchQuery":"北上展勝地 駐車場"},"car":{"label":"🚗 取車","note":"7人座×1 ＋ 5人座×1・¥177,182 已付清","bookings":["99921331000","99921336800"]}},{"day":4,"date":"4/18","wd":"六","theme":"青森市區","emoji":"🐟","acts":[{"icon":"🐟","name":"古川魚菜市場","sub":"青森最大早市","map":"青森 古川市場","geo":"40.82591,140.73585"},{"icon":"🏮","name":"ねぶたの家ワ・ラッセ","sub":"睡魔祭博物館","map":"ねぶたの家ワ・ラッセ","geo":"40.82957,140.73595"},{"icon":"🍎","name":"A-FACTORY","sub":"青森蘋果酒廠・購物","map":"A-FACTORY 青森"},{"icon":"🏨","name":"Fantastic Story Check-in","sub":"Airbnb・需在 17:30 前抵達","time":"17:30","map":"弘前市 Fantastic Story Airbnb","reserved":true,"geo":"40.59955,140.48521"}],"hotel":{"name":"Fantastic Story（Airbnb）","note":"¥31,600（含4/19）","paid":false,"map":"弘前市 Fantastic Story Airbnb","geo":"40.59955,140.48521"},"parking":{"lots":[{"name":"Paraca 青森古川第一","note":"【古川市場】","map":"パラカ青森古川第1"},{"name":"周辺P共通停車場","note":"【古川市場】備案","map":"青森市 古川市場 駐車場"},{"name":"A-FACTORY 停車場","note":"【A-FACTORY】消費折抵","map":"A-FACTORY 青森 駐車場"}],"searchQuery":"青森市 駐車場"}},{"day":5,"date":"4/19","wd":"日","theme":"弘前全日賞櫻","emoji":"🌸","acts":[{"icon":"🌸","name":"弘前公園","sub":"日本最盛名賞櫻勝地","map":"弘前公園"},{"icon":"🏮","name":"津輕藩睡魔村","sub":"體驗津輕文化","map":"津軽藩ねぷた村"},{"icon":"🌙","name":"弘前公園夜櫻","sub":"燈光絢麗・夜間特別開放","time":"夜","map":"弘前公園"}],"hotel":{"name":"Fantastic Story（Airbnb）","note":"¥31,600（含4/18-19 兩晚）","paid":false,"map":"弘前市 Fantastic Story Airbnb","geo":"40.59955,140.48521"},"parking":{"lots":[{"name":"弘前市役所駐車場","note":"【弘前公園】最佳選擇・建議08:30前到","map":"弘前市役所 駐車場"},{"name":"市立觀光館地下停車場","note":"【弘前公園】備案","map":"弘前市立観光館 駐車場"},{"name":"文化中心停車場","note":"【弘前公園】備案・近東門","map":"弘前文化センター 駐車場"},{"name":"津軽藩ねぷた村停車場","note":"【睡魔村】消費折抵停車費","map":"津軽藩ねぷた村 駐車場"}],"searchQuery":"弘前公園 駐車場"}},{"day":6,"date":"4/20","wd":"一","theme":"松島溫泉・一之坊","emoji":"♨️","acts":[{"icon":"🚗","name":"前往松島","sub":"沿途欣賞風景","geo":"38.36785,141.059"},{"icon":"♨️","name":"松島一之坊","sub":"入住全包式溫泉度假村","map":"松島一の坊","geo":"38.37695,141.07197"},{"icon":"🛁","name":"溫泉 & 懷石料理","sub":"悠閒放鬆日","geo":"38.37695,141.07197"}],"hotel":{"name":"松島一之坊","note":"","paid":true,"map":"松島一の坊","geo":"38.37695,141.07197"},"parking":{"lots":[],"searchQuery":"松島 駐車場"}},{"day":7,"date":"4/21","wd":"二","theme":"松島巡禮 & 仙台 Outlet","emoji":"⛵","acts":[{"icon":"⛵","name":"松島灣遊船","sub":"日本三景之一","map":"松島海岸"},{"icon":"⛩️","name":"瑞巖寺","sub":"伊達政宗菩提寺","map":"瑞巌寺","geo":"38.37218,141.05956"},{"icon":"🛍️","name":"仙台泉 Outlet & Tapio","sub":"最後採買","map":"仙台泉プレミアム・アウトレット"}],"hotel":{"name":"仙台皇家公園酒店","note":"","paid":true,"map":"仙台ロイヤルパークホテル"},"parking":{"lots":[{"name":"瑞巖寺停車場","note":"¥500/次（MapCode: 110 442 138*54）","map":"瑞巌寺 駐車場 松島"},{"name":"松島公園第1～5停車場","note":"備案","map":"松島公園 駐車場"},{"name":"町営三十刈停車場","note":"⚠️ 避免：上坡且距景點遠","warn":true}],"searchQuery":"松島 駐車場"}},{"day":8,"date":"4/22","wd":"三","theme":"返家","emoji":"🏠","acts":[{"icon":"🍳","name":"早餐","sub":"仙台皇家公園酒店・住宿含早餐","geo":"38.3428,140.83807"},{"icon":"⛽","name":"加油","sub":"還車前加油","time":"14:00","map":"ガソリンスタンド 仙台空港","geo":"38.13779,140.92161"},{"icon":"🚗","name":"還車","sub":"返還租車","time":"14:30","geo":"38.13779,140.92161"},{"icon":"✈️","name":"仙台機場起飛","sub":"CI119 → 桃園 20:50","time":"17:20","map":"仙台空港"}],"hotel":null,"flight":{"label":"回程航班","from":"SDJ","fromCity":"仙台","to":"TPE","toCity":"桃園","boarding":"15:50","dept":"17:20","arr":"20:50","num":"CI 119"},"car":null}],"hotels":[{"nights":["4/15","4/16"],"name":"ホテル京阪仙台","loc":"宮城縣・仙台市","note":"現場付 ¥123,400","paid":false,"map":"ホテル京阪仙台"},{"nights":["4/17"],"name":"ANA Holiday Inn","loc":"岩手縣・北上市","note":"現場付 ¥72,750","paid":false,"map":"https://maps.app.goo.gl/iBk1aMndmRVf9up29"},{"nights":["4/18","4/19"],"name":"Fantastic Story（Airbnb）","loc":"青森縣・弘前市","note":"現場付 ¥31,600","paid":false,"map":"弘前市 Fantastic Story Airbnb"},{"nights":["4/20"],"name":"松島一之坊","loc":"宮城縣・松島","note":"已刷卡付清","paid":true,"map":"松島一の坊"},{"nights":["4/21"],"name":"仙台皇家公園酒店","loc":"宮城縣・仙台","note":"已付款","paid":true,"map":"仙台ロイヤルパークホテル"}],"restaurants":{"1":[{"name":"S-PAL 仙台 B1 美食街","note":"仙台車站地下，到埗當晚覓食方便","map":"S-PAL仙台 B1"},{"name":"成城石井 / NewDays","note":"車站內超市，可買零食、飲料備用","map":"成城石井 仙台駅"}],"2":[{"name":"Evian Café","note":"松島附近咖啡廳，網美打卡好去處","map":"Evian Café 松島"},{"name":"Date Cafe O'rder","note":"仙台在地輕食咖啡","map":"Date Cafe Order 仙台"},{"name":"Mamebo","note":"自家烘焙咖啡廳","map":"Mamebo 仙台"}],"3":[{"name":"Cafe Sekimiya","note":"平泉附近的日式甜點咖啡廳","map":"Cafe Sekimiya 平泉"},{"name":"うなぎの笹船","note":"平泉在地鰻魚飯名店","map":"うなぎの笹船 平泉"},{"name":"平泉芭蕉館","note":"在地料理定食，松尾芭蕉路線附近","map":"平泉芭蕉館"},{"name":"焼鳥居酒屋 島鳥","note":"盛岡燒鳥居酒屋，晚餐推薦","map":"焼鳥居酒屋島鳥 盛岡"},{"name":"枕流亭","note":"盛岡在地日式料理","map":"枕流亭 盛岡"}],"4":[{"name":"UGUISU","note":"青森咖啡廳，使用在地食材，環境清新","map":"UGUISU 青森"},{"name":"おさない","note":"青森老牌洋食店，帆立貝奶油飯必點","map":"おさない 青森"}],"5":[{"name":"PIZZERIA MIA","note":"弘前人氣義式披薩，現烤窯烤","map":"PIZZERIA MIA 弘前"},{"name":"食樂處 櫻家","note":"弘前在地定食，賞櫻季超人氣","map":"食楽処さくら家 弘前"},{"name":"Kikufuji","note":"弘前咖啡老店，復古洋館風格","map":"Kikufuji 弘前"},{"name":"大正浪漫茶室","note":"弘前公園附近，甜點 & 輕食，賞花絕配","map":"大正浪漫茶室 弘前"}],"6":[{"name":"松島一之坊","note":"住宿含早晚餐，海景懷石料理","map":"松島一之坊"}],"7":[{"name":"仙台泉 Outlet / Tapio","note":"購物之餘可於 Outlet 美食廣場用餐","map":"仙台泉プレミアムアウトレット"},{"name":"Mamebo","note":"自家烘焙咖啡廳","map":"Mamebo 仙台"}],"8":[]},"weatherLocs":{"4/15":[{"lat":38.26,"lon":140.88,"label":"仙台","key":"sendai"}],"4/16":[{"lat":38.26,"lon":140.88,"label":"仙台","key":"sendai"}],"4/17":[{"lat":39.29,"lon":141.11,"label":"平泉/北上","key":"kitakami"}],"4/18":[{"lat":40.82,"lon":140.74,"label":"青森","key":"aomori"},{"lat":40.6,"lon":140.47,"label":"弘前","key":"hirosaki"}],"4/19":[{"lat":40.6,"lon":140.47,"label":"弘前","key":"hirosaki"}],"4/20":[{"lat":40.6,"lon":140.47,"label":"弘前","key":"hirosaki"},{"lat":38.37,"lon":141.07,"label":"松島","key":"matsushima"}],"4/21":[{"lat":38.32,"lon":140.88,"label":"仙台泉","key":"izumi","fallbackKey":"sendai","fallbackLabel":"仙台"}],"4/22":[{"lat":38.26,"lon":140.88,"label":"仙台","key":"sendai"}]},"checklist":["護照","駕照正本","日文駕照譯本","Visit Japan Web QR Code","日幣現金","信用卡","國際漫遊開通","換洗衣物（8天）","盥洗用品","個人藥品","口罩","充電器 + 行動電源","雨具","保暖外套"],"presetShopping":["🌙 萩之月（仙台）仙台招牌蛋奶餅乾，造型像月亮","🫛 ずんだ餅（仙台）毛豆口味麻糬，仙台獨有","🐟 笹かまぼこ（仙台）竹葉形白魚魚板真空包","🍎 青森蘋果派（青森）整顆蘋果製作的得獎甜點","🧃 青森蘋果汁（青森）津輕蘋果100%純汁，甘甜無比","🍘 南部せんべい（岩手）南部傳統薄脆餅，多種口味","🦪 松島牡蠣製品（松島）松島特產海鮮伴手禮","🍡 松島もなか（松島）松島名物最中餅"],"removedPresets":[],"notes":[{"icon":"🔌","text":"日本插座電壓 100V，雙孔同台灣，無須轉接頭"},{"icon":"📱","text":"提前完成 Visit Japan Web 申請，截圖 QR Code 備用"},{"icon":"🚗","text":"租車須攜帶駕照正本及日文譯本，兩者缺一不可"},{"icon":"🍱","text":"長輩用餐建議選西京燒、煮付等無刺魚料理"},{"icon":"📶","text":"出發前確認國際漫遊已開通，或準備 SIM 卡"},{"icon":"🚻","text":"長途開車前先如廁，日本休息站通常很乾淨"},{"icon":"🌂","text":"四月東北多雨，建議攜帶折疊傘或輕薄雨衣"}]};
 
 const DAYS           = _CFG.days;
 const HOTELS         = _CFG.hotels;
@@ -1743,6 +2097,22 @@ let editingCheckId     = null;
 const CUSTOM_CHECK_KEY  = _PFX + "-custom-check-v1";
 const CHECK_HIDDEN_KEY  = _PFX + "-check-hidden-v1";  // {idx: true} — 隱藏的固定行前清單項目
 const CHECK_EDITED_KEY  = _PFX + "-check-edited-v1";  // {idx: text} — 固定項目的文字覆寫
+
+// Minimalist 1.75px monochrome line SVG icons for system UI chrome
+const UI_ICO = {
+  pin:     '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  ref:     '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>',
+  edit:    '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  camera:  '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+  clock:   '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  note:    '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+  ok:      '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+  warn:    '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+  checkSq: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><polyline points="9 12 11.5 14.5 16 9.5"/></svg>',
+  bellOff: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.7 3A6 6 0 0 1 18 8c0 2.7.6 4.5 1.3 5.7M6.3 6.3A6 6 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
+  receipt: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>',
+  user:    '<svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+};
 const SHOPPING_KEY      = _PFX + "-shopping-v1";
 const FONT_KEY          = _PFX + "-font-size";
 
@@ -2865,7 +3235,7 @@ function renderItinerary(opts) {
             ${a.time ? `<span class="time-tag">${a.time}</span>` : ""}
           </div>
           ${a.sub ? `<div class="act-sub">${_userVal ? _esc(a.sub) : a.sub}</div>` : ""}
-          ${a.ref ? `<div class="act-ref">📋 ${a.ref}</div>` : ""}
+          ${a.ref ? `<div class="act-ref">${UI_ICO.ref}<span>${a.ref}</span></div>` : ""}
           ${_actions}
         </div>
       </div>`;
@@ -3006,7 +3376,7 @@ function renderItinerary(opts) {
 function _meButtonHtml() {
   const m = _meMember();
   const label = m ? `${m.name}，換人` : (ME === "none" ? "我只是看看，換人" : "你是誰？");
-  const face = m ? _esc(m.avatar || Array.from(m.name)[0] || "👤") : "👤";
+  const face = m ? _esc(m.avatar || Array.from(m.name)[0] || "") || UI_ICO.user : UI_ICO.user;
   return `<button class="me-btn" aria-label="${_esc(label)}" onclick="openWho(true)">${face}</button>`;
 }
 
@@ -4388,11 +4758,11 @@ function _itinWithHtml() {
 function _mapStatusHtml(value, noun) {
   const info = _mapLinkInfo(value);
   switch (info.status) {
-    case "ok": return `✅ 已定位：${_esc(info.name || "地圖上指定的位置")}<br>
+    case "ok": return `${UI_ICO.ok} 已定位：${_esc(info.name || "地圖上指定的位置")}<br>
       <a class="geo-verify-link" href="${_esc(info.url)}" target="_blank" rel="noopener">在 Google 地圖確認</a>`;
-    case "pending": return "⏳ 讀取中…";
-    case "failed":  return "⚠️ 讀不到位置，請確認連結或網路後重新貼上（仍可儲存）";
-    case "noplace": return "⚠️ 這個連結沒有指向單一地點，請在 Google 地圖點選一個地點後再分享";
+    case "pending": return `${UI_ICO.clock} 讀取中…`;
+    case "failed":  return `${UI_ICO.warn} 讀不到位置，請確認連結或網路後重新貼上（仍可儲存）`;
+    case "noplace": return `${UI_ICO.warn} 這個連結沒有指向單一地點，請在 Google 地圖點選一個地點後再分享`;
     case "text":    return `目前只有文字：「地圖」會用這段文字搜尋，但不會查天氣。貼 Google 地圖分享連結，這個${noun}才會有自己的天氣。`;
     default:        return `在 Google 地圖找到地點 → 分享 → 複製連結，貼到上面。貼了這個${noun}才會有自己的天氣；沒貼就沿用當天其他地點的天氣。`;
   }
@@ -4623,7 +4993,7 @@ function renderPacking() {
         <div class="list-item ${c.done ? "done" : ""}" onclick="toggleCheckItem('${c.kind}',${c.id})">
           <div class="list-check"><span class="list-check-mark">✓</span></div>
           <span class="list-label">${_escHtml(c.text)}</span>
-          <button class="edit-btn" onclick="event.stopPropagation();startEditCheckItem('${c.kind}',${c.id})">✏️</button>
+          <button class="edit-btn" aria-label="編輯" onclick="event.stopPropagation();startEditCheckItem('${c.kind}',${c.id})">${UI_ICO.edit}</button>
           <button class="del-btn"  onclick="event.stopPropagation();deleteCheckItem('${c.kind}',${c.id})">✕</button>
         </div>`;
     }
@@ -5034,7 +5404,7 @@ function renderShopping() {
                  placeholder="商品名稱"
                  onkeydown="if(event.key==='Escape'&&!event.isComposing&&event.keyCode!==229)cancelEditShopping()">
           <input class="list-edit-input" id="shop-loc-edit-${s.id}" value="${(s.location||'').replace(/"/g,'&quot;')}"
-                 placeholder="📍 購買地點（選填）"
+                 placeholder="購買地點（選填）"
                  onkeydown="if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229)saveEditShopping(${s.id});if(event.key==='Escape'&&!event.isComposing&&event.keyCode!==229)cancelEditShopping()">
           <div style="display:flex;gap:6px">
             <button class="list-save-btn" style="flex:1" onclick="saveEditShopping(${s.id})">✓ 儲存</button>
@@ -5052,21 +5422,21 @@ function renderShopping() {
                 <button class="shop-thumb-del" onclick="event.stopPropagation();deletePhoto(${s.id},${i})">✕</button>
               </div>`).join("")}
             ${photos.length < 3
-              ? `<button class="shop-photo-add" onclick="event.stopPropagation();openPhotoPicker(${s.id})">📷</button>`
+              ? `<button class="shop-photo-add" aria-label="加照片" onclick="event.stopPropagation();openPhotoPicker(${s.id})">${UI_ICO.camera}</button>`
               : ""}
           </div>`
-        : `<button class="shop-photo-add-inline" onclick="event.stopPropagation();openPhotoPicker(${s.id})">📷 加照片</button>`;
+        : `<button class="shop-photo-add-inline" onclick="event.stopPropagation();openPhotoPicker(${s.id})">${UI_ICO.camera}<span>加照片</span></button>`;
 
       html += `
         <div class="list-item ${s.bought ? "done" : ""}" onclick="toggleShopping(${s.id})">
           <div class="list-check" style="align-self:flex-start;margin-top:2px"><span class="list-check-mark">✓</span></div>
           <div class="shop-content">
             <span class="list-label">${s.text}</span>
-            ${s.location ? `<div class="shop-location">📍 ${s.location}</div>` : ""}
+            ${s.location ? `<div class="shop-location">${UI_ICO.pin}<span>${s.location}</span></div>` : ""}
             ${thumbsHtml}
           </div>
           <div class="shop-actions">
-            <button class="edit-btn" onclick="event.stopPropagation();startEditShopping(${s.id})">✏️</button>
+            <button class="edit-btn" aria-label="編輯" onclick="event.stopPropagation();startEditShopping(${s.id})">${UI_ICO.edit}</button>
           </div>
         </div>`;
     }
@@ -5081,7 +5451,7 @@ function renderShopping() {
               <button class="shop-thumb-del" onclick="deletePendingPhoto(${i})">✕</button>
             </div>`).join("")}
           ${pendingShoppingPhotos.length < 3
-            ? `<button class="shop-photo-add" onclick="openPendingPhotoPicker()">📷</button>`
+            ? `<button class="shop-photo-add" aria-label="加照片" onclick="openPendingPhotoPicker()">${UI_ICO.camera}</button>`
             : ""}
         </div>`
       : "";
@@ -5093,12 +5463,12 @@ function renderShopping() {
                oninput="if(shopNameError){shopNameError=false;document.getElementById('shop-name-err')?.remove()}"
                onkeydown="if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229)document.getElementById('shop-loc-input').focus()">
         ${shopNameError ? `<div class="shop-name-err" id="shop-name-err">請先填商品名稱</div>` : ""}
-        <label class="shop-field-label" for="shop-loc-input">📍 購買地點（選填）</label>
+        <label class="shop-field-label" for="shop-loc-input">購買地點（選填）</label>
         <input id="shop-loc-input" class="shop-add-input" type="text" placeholder="在哪買？例如：新千歲機場"
                onkeydown="if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229)addShopping(document.getElementById('shop-input').value,this.value)">
         <div style="display:flex;align-items:center;gap:8px;margin-top:2px">
           ${pendingShoppingPhotos.length === 0
-            ? `<button class="shop-photo-add-inline" onclick="openPendingPhotoPicker()">📷 加照片</button>`
+            ? `<button class="shop-photo-add-inline" onclick="openPendingPhotoPicker()">${UI_ICO.camera}<span>加照片</span></button>`
             : ""}
           ${pendingThumbsHtml}
         </div>
@@ -5194,10 +5564,10 @@ function renderMeeting() {
           <div class="meeting-label">集合通知</div>
           <div class="meeting-clock${c ? "" : " passed"}" data-mkey="${_esc(m._key)}">${fmtCountdown(c)}</div>
           <div class="meeting-time-row">
-            <span>⏰</span>
+            ${UI_ICO.clock}
             <span>${_esc(m.time)} 集合</span>
           </div>
-          ${m.message ? `<div class="meeting-msg">📍 ${_esc(m.message)}</div>` : ""}
+          ${m.message ? `<div class="meeting-msg">${UI_ICO.pin}<span>${_esc(m.message)}</span></div>` : ""}
           ${byLine(m)}
         </div>
         ${actions(m)}
@@ -5214,7 +5584,7 @@ function renderMeeting() {
             ${_listTagHtml(m.notify)}
             <span class="meeting-mute" role="img" aria-label="不響鈴" title="不響鈴"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 3A6 6 0 0 1 18 8c0 2.7.6 4.5 1.3 5.7M6.3 6.3A6 6 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/><line x1="2" y1="2" x2="22" y2="22"/></svg></span>
           </div>
-          ${m.message ? `<div class="meeting-msg">📍 ${_esc(m.message)}</div>` : ""}
+          ${m.message ? `<div class="meeting-msg">${UI_ICO.pin}<span>${_esc(m.message)}</span></div>` : ""}
           ${byLine(m)}
         </div>
         ${actions(m)}
@@ -5225,7 +5595,7 @@ function renderMeeting() {
   if (!list.length && !showForm) {
     html += `
       <div class="meeting-empty">
-        <div class="meeting-empty-icon">🔕</div>
+        <div class="meeting-empty-icon">${UI_ICO.bellOff}</div>
         <div class="meeting-empty-text">目前無集合通知</div>
         ${IS_GROUPED ? "" : `<div class="meeting-empty-sub">設定後所有人的手機即時顯示倒數</div>`}
       </div>`;
@@ -5324,13 +5694,13 @@ function renderExpenses() {
   if (allExpenses.length === 0) {
     if (!firebaseReady) {
       html += `<div class="msg-empty">
-        <div class="msg-empty-icon">💰</div>
+        <div class="msg-empty-icon">${UI_ICO.receipt}</div>
         <div class="msg-empty-text">記帳需要 Firebase 連線</div>
         <div class="msg-empty-sub">Firebase 連線後即可使用，資料全員共享</div>
       </div>`;
     } else {
       html += `<div class="msg-empty">
-        <div class="msg-empty-icon">💰</div>
+        <div class="msg-empty-icon">${UI_ICO.receipt}</div>
         <div class="msg-empty-text">還沒有記帳</div>
         <div class="msg-empty-sub">記錄大家的消費，旅程結束後一鍵結算</div>
       </div>`;
@@ -5349,15 +5719,15 @@ function renderExpenses() {
       return `
           <div class="exp-card">
             <div class="exp-card-left">
-              <div class="exp-payer">${_esc(payer.member ? (payer.member.avatar || "💬") : "💬")} ${_esc(payer.name)}</div>
+              <div class="exp-payer">${_esc(payer.member ? (payer.member.avatar || "") : "")} ${_esc(payer.name)}</div>
               <div class="exp-for">幫 ${_esc(forLabel)} 付・每人 ${sym}${share.toLocaleString()}</div>
-              ${e.note ? `<div class="exp-note">📝 ${_esc(e.note)}</div>` : ""}
-              ${miss.length ? `<div class="exp-warn">⚠️ 這筆是舊版記的帳，「${_esc(miss.join("、"))}」對不上目前的成員（可能改過代號），結算會把他當成另一個人。按 ✏️ 改選成現在的成員就會併入。</div>` : ""}
+              ${e.note ? `<div class="exp-note">${UI_ICO.note}<span>${_esc(e.note)}</span></div>` : ""}
+              ${miss.length ? `<div class="exp-warn">${UI_ICO.warn} 這筆是舊版記的帳，「${_esc(miss.join("、"))}」對不上目前的成員（可能改過代號），結算會把他當成另一個人。點編輯改選成現在的成員就會併入。</div>` : ""}
             </div>
             <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
               <div class="exp-amount">${sym}${e.amount.toLocaleString()}</div>
               <div style="display:flex;gap:4px">
-                <button class="edit-btn" onclick="editExpense('${k}')">✏️</button>
+                <button class="edit-btn" aria-label="編輯" onclick="editExpense('${k}')">${UI_ICO.edit}</button>
                 <button class="exp-del-btn" onclick="deleteExpense('${k}')">✕</button>
               </div>
             </div>
@@ -5391,7 +5761,7 @@ function renderSettlement(el) {
   }
 
   const nLegacy = allExpenses.filter(e => _expLegacyMiss(e).length).length;
-  if (nLegacy) html += `<div class="exp-warn" style="margin-bottom:12px">⚠️ 有 ${nLegacy} 筆舊版記的帳，名字對不上目前的成員（可能改過代號），下面的結算把他們當成另一個人。回「記帳清單」按那幾筆的 ✏️，改選成現在的成員就會併入。</div>`;
+  if (nLegacy) html += `<div class="exp-warn" style="margin-bottom:12px">${UI_ICO.warn} 有 ${nLegacy} 筆舊版記的帳，名字對不上目前的成員（可能改過代號），下面的結算把他們當成另一個人。回「記帳清單」點那幾筆的編輯，改選成現在的成員就會併入。</div>`;
 
   ["JPY", "TWD"].forEach(currency => {
     const expenses = allExpenses.filter(e => e.currency === currency);
@@ -5400,13 +5770,13 @@ function renderSettlement(el) {
     const label  = currency === "JPY" ? "日圓 JPY 結算" : "台幣 TWD 結算";
     const settled = settleExpenses(expenses, GMEMBERS);
     const txns   = settled.txns;
-    const chip = k => { const w = resolveWho(k, GMEMBERS, null); return `${_esc(w.member ? (w.member.avatar || "💬") : "💬")} ${_esc(w.member ? w.name : (settled.names[k] || k))}`; };
+    const chip = k => { const w = resolveWho(k, GMEMBERS, null); return `${_esc(w.member ? (w.member.avatar || "") : "")} ${_esc(w.member ? w.name : (settled.names[k] || k))}`.trim(); };
     const total  = expenses.reduce((s, e) => s + e.amount, 0);
 
     html += `<div class="settle-card">`;
     html += `<div class="settle-title">${label}・共 ${symbol}${total.toLocaleString()}</div>`;
     if (txns.length === 0) {
-      html += `<div class="settle-even">✅ 大家已平衡，不需轉帳</div>`;
+      html += `<div class="settle-even">${UI_ICO.ok}<span>大家已平衡，不需轉帳</span></div>`;
     } else {
       txns.forEach(t => {
         html += `
@@ -5538,7 +5908,7 @@ function renderExpFormBody(prefill) {
     </div>
     <div class="form-row">
       <div class="form-label">幫誰分擔？</div>
-      <button class="select-all-btn" onclick="selectAllExpForWhom()">${allSel ? "✓ 取消全選" : "☑ 全選"}</button>
+      <button class="select-all-btn" onclick="selectAllExpForWhom()">${allSel ? "✓ 取消全選" : UI_ICO.checkSq + "<span>全選</span>"}</button>
       <div class="for-whom-grid">${forPills}</div>
     </div>
     <div class="form-row">
