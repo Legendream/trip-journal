@@ -3763,12 +3763,16 @@ function _drawQrOnCtx(ctx, url, x, y, size, dark, light) {
   } catch (e) { return false; }
 }
 
-// ─── 海報 v2 版面 ─────────────────────────────────────────────────
-// 規格：docs/design-handoff/showcase-poster/spec.md（數值皆為畫布 px，720×1280）。
-// 文字不直接壓在主題色上：背景用「主題色加深」保證白字對比 ≥ 9:1，主題原色只留在頂部色條。
-const _SC_PAD = 48, _SC_CW = 624, _SC_LIMIT = 1016; // LIMIT = footer 頂 1056 − 40
-const _SC_INK = "#100c0f";
-const _SC_FONT = '-apple-system,BlinkMacSystemFont,"PingFang TC","Hiragino Kaku Gothic ProN","Noto Sans CJK TC",sans-serif';
+// ─── 海報 v3 版面（Design System v1.0 車票感海報）─────────────────────
+// 畫布 720×1280（×2 輸出）。深飽和實色頂部區塊 ＋ 純白行程內文 ＋ 虛線撕票口與半圓缺口。
+// 整趟海報底部附 QR 回訪入口；單日小卡供旅伴群組傳閱，不放生成器邀請（G17）。
+const _SC_CARD_X = 24, _SC_CARD_Y = 24, _SC_CARD_W = 672, _SC_CARD_H = 1232, _SC_CARD_R = 28;
+const _SC_PAD = 64, _SC_CW = 592;
+const _SC_PERF_TRIP = 1044; // 整趟海報撕票口 y（下方 212px 給 QR 票根）
+const _SC_LIMIT = _SC_PERF_TRIP - 26;
+const _SC_INK = "#14171A";
+const _SC_FONT = '"DM Sans","Inter","Noto Sans TC",-apple-system,BlinkMacSystemFont,"PingFang TC","Hiragino Kaku Gothic ProN","Noto Sans CJK TC",sans-serif';
+const _SC_MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace';
 
 function _scRgb(h) {
   h = String(h || "").trim().replace("#", "");
@@ -3788,15 +3792,76 @@ function _scContrast(a, b) {
   const x = _scLum(a), y = _scLum(b);
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
-// 由主題色 A、B 推導背景（加深到白字 ≥ 9:1）與強調色 acc（對較亮的背景 ≥ 5.5:1）
-function _scPalette(A, B) {
-  let k = 0.40;
-  while (Math.min(_scContrast("#ffffff", _scMix(A, _SC_INK, k)), _scContrast("#ffffff", _scMix(B, _SC_INK, k))) < 9 && k < 0.95) k += 0.05;
-  const bgTop = _scMix(A, _SC_INK, k), bgBot = _scMix(B, _SC_INK, k);
-  const brighter = _scLum(bgTop) > _scLum(bgBot) ? bgTop : bgBot;
-  let s = 0.30;
-  while (_scContrast(_scMix(B, "#ffffff", s), brighter) < 5.5 && s < 0.95) s += 0.05;
-  return { bgTop, bgBot, acc: _scMix(B, "#ffffff", s) };
+// 由主題色推導海報色票：新版 7 色本身對白字已 ≥ 5.5:1，直接保留原飽和實色；
+// 若遇到舊版較淺自訂色，自動微幅加深至對白字 ≥ 5.2:1，確保任何行程都清晰好讀。
+function _scPalette(A, B, pale) {
+  let strong = A || "#234582", k = 0;
+  while (_scContrast("#ffffff", strong) < 5.2 && k < 0.85) {
+    k += 0.05;
+    strong = _scMix(A || "#234582", _SC_INK, k);
+  }
+  let accentInk = strong, m = 0;
+  while (_scContrast(accentInk, "#ffffff") < 4.6 && m < 0.85) {
+    m += 0.05;
+    accentInk = _scMix(strong, _SC_INK, m);
+  }
+  const tint = (pale && _scLum(pale) > 0.70) ? pale : _scMix(strong, "#ffffff", 0.86);
+  return { strong, accentInk, tint };
+}
+
+// 繪製品牌「飛鳥與手帖」極簡線條圖記（G20，viewBox 0 0 60 60）
+function _scDrawBirdMark(ctx, x, y, size, color) {
+  const s = size / 60;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.strokeStyle = color;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.lineWidth = 4.2;
+  ctx.beginPath();
+  ctx.moveTo(15, 22);
+  ctx.quadraticCurveTo(22.5, 11, 30, 19);
+  ctx.quadraticCurveTo(37.5, 11, 45, 22);
+  ctx.stroke();
+  ctx.lineWidth = 3.6;
+  ctx.beginPath();
+  ctx.moveTo(8, 40);
+  ctx.quadraticCurveTo(19, 34, 30, 40);
+  ctx.quadraticCurveTo(41, 34, 52, 40);
+  ctx.lineTo(52, 51);
+  ctx.quadraticCurveTo(41, 45, 30, 51);
+  ctx.quadraticCurveTo(19, 45, 8, 51);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(30, 40);
+  ctx.lineTo(30, 51);
+  ctx.stroke();
+  ctx.restore();
+}
+
+// 繪製極簡住宿線條圖示（無彩色 emoji）
+function _scDrawLodgingIcon(ctx, x, y, size, color) {
+  const s = size / 24;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(3, 7); ctx.lineTo(3, 18);
+  ctx.moveTo(3, 14); ctx.lineTo(21, 14);
+  ctx.moveTo(21, 18); ctx.lineTo(21, 11);
+  ctx.quadraticCurveTo(21, 9, 19, 9);
+  ctx.lineTo(11, 9); ctx.lineTo(11, 14);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(7, 11, 1.8, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
 }
 
 // 逐字換行：中日文每個字都可斷，英數詞整個不拆（單詞本身超過一行才逐字拆），
@@ -3848,13 +3913,13 @@ function _scClamp(ctx, text, maxW, maxLines) {
   return lines;
 }
 
-// 照片 cover 填滿 w×h；focus 0 = 上／左、0.5 = 置中、1 = 下／右（只作用在被裁切的那一軸）
-function _scDrawPhotoCover(ctx, img, w, h, focus) {
+// 照片 cover 填滿矩形 (rx, ry, w, h)；focus 0 = 上／左、0.5 = 置中、1 = 下／右
+function _scDrawPhotoCoverRect(ctx, img, rx, ry, w, h, focus) {
   const s = Math.max(w / img.width, h / img.height);
   const dw = img.width * s, dh = img.height * s;
   ctx.save();
-  ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
-  ctx.drawImage(img, -(dw - w) * focus, -(dh - h) * focus, dw, dh);
+  ctx.beginPath(); ctx.rect(rx, ry, w, h); ctx.clip();
+  ctx.drawImage(img, rx - (dw - w) * focus, ry - (dh - h) * focus, dw, dh);
   ctx.restore();
 }
 
@@ -3868,74 +3933,72 @@ async function drawShowcaseCanvas(canvas, scope, day, caption, photoDataUrl, pho
   if (gen !== _showcaseDrawGen) return; // 畫到一半又有更新的重繪請求，這次作廢
 
   const W = SHOWCASE_W, H = SHOWCASE_H, SCALE = 2;
+  const CX = _SC_CARD_X, CY = _SC_CARD_Y, CW_CARD = _SC_CARD_W, CH_CARD = _SC_CARD_H, CR = _SC_CARD_R;
   const PAD = _SC_PAD, CW = _SC_CW, LIMIT = _SC_LIMIT;
   canvas.width  = W * SCALE;
   canvas.height = H * SCALE;
   const ctx = canvas.getContext("2d");
   ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
-  ctx.textBaseline = "middle"; // 文字框頂 + 行高 ÷ 2
+  ctx.textBaseline = "middle";
   ctx.textAlign = "left";
   let photoAxis = null;
 
   const C = _themeColors();
-  const pal = _scPalette(C.pink, C.pink2);
-  const WHITE = "#ffffff", DIM = "rgba(255,255,255,0.78)";
+  const pal = _scPalette(C.pink, C.pink2, C.pinkPale);
+  const MAT = "#F6F6F4", PAPER = "#FFFFFF", STONE = "#EEEEEA";
+  const INK = "#14171A", INK2 = "#525962", INK3 = "#89919B";
+  const LINE = "#E3E5E7", LINE_STRONG = "#D2D6DC";
+  const WHITE = "#FFFFFF", WHITE_DIM = "rgba(255,255,255,0.82)", WHITE_SOFT = "rgba(255,255,255,0.16)";
   const tripTitle = (_CFG.meta && _CFG.meta.title) || "";
 
-  const setFont = (px, weight) => { ctx.font = `${weight} ${px}px ${_SC_FONT}`; };
+  const setFont = (px, weight, mono) => { ctx.font = `${weight} ${px}px ${mono ? _SC_MONO : _SC_FONT}`; };
   const setSpacing = px => { if ("letterSpacing" in ctx) ctx.letterSpacing = px + "px"; };
   const put = (str, x, top, lh, color) => { ctx.fillStyle = color; ctx.fillText(str, x, top + lh / 2); };
-  const clamp = (str, px, weight, maxW, maxLines) => { setFont(px, weight); return _scClamp(ctx, str, maxW, maxLines); };
-  const countLines = (str, px, weight, maxW) => { setFont(px, weight); return _scWrap(ctx, str, maxW).length; };
-  const hline = (x, y, w) => { ctx.fillStyle = "rgba(255,255,255,0.12)"; ctx.fillRect(x, Math.round(y), w, 1); };
+  const clamp = (str, px, weight, maxW, maxLines, mono) => { setFont(px, weight, mono); return _scClamp(ctx, str, maxW, maxLines); };
+  const countLines = (str, px, weight, maxW, mono) => { setFont(px, weight, mono); return _scWrap(ctx, str, maxW).length; };
+  const hline = (x, y, w, color) => { ctx.fillStyle = color || LINE; ctx.fillRect(x, Math.round(y), w, 1); };
 
-  // 背景：加深後的主題色，上 → 下漸層
-  const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, pal.bgTop); bg.addColorStop(1, pal.bgBot);
-  ctx.fillStyle = bg;
+  // 1. Daylight paper mat
+  ctx.fillStyle = MAT;
   ctx.fillRect(0, 0, W, H);
-  const drawBar = () => { // 頂部 10px 主題原色條（有照片版不畫）
-    const g = ctx.createLinearGradient(0, 0, W, 0);
-    g.addColorStop(0, C.pink); g.addColorStop(1, C.pink2);
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, 10);
+
+  // 2. Rounded crisp white ticket card (clipped inside)
+  ctx.save();
+  _roundRect(ctx, CX, CY, CW_CARD, CH_CARD, CR);
+  ctx.fillStyle = PAPER;
+  ctx.fill();
+  ctx.clip();
+
+  // Helper: draw perforated tear-off divider line inside card
+  const perforationYs = [];
+  const markPerforation = y => {
+    const py = Math.round(y);
+    perforationYs.push(py);
+    ctx.save();
+    ctx.strokeStyle = LINE_STRONG;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([8, 8]);
+    ctx.beginPath();
+    ctx.moveTo(CX + 22, py);
+    ctx.lineTo(CX + CW_CARD - 22, py);
+    ctx.stroke();
+    ctx.restore();
   };
 
-  // 主題／旅程標題：最多 2 行；大字級要 3 行以上就改小一級，仍放不下第 2 行尾加「…」
-  const layoutTitle = (str, big, small) => {
-    const [f, lh] = countLines(str, big[0], 900, CW) <= 2 ? big : small;
-    return { f, lh, lines: clamp(str, f, 900, CW, 2) };
+  // Helper: multi-line title fit
+  const layoutTitle = (str, big, small, maxW = CW) => {
+    const [f, lh] = countLines(str, big[0], 800, maxW) <= 2 ? big : small;
+    return { f, lh, lines: clamp(str, f, 800, maxW, 2) };
   };
-  const drawTitle = (t, top) => {
-    setFont(t.f, 900);
-    t.lines.forEach((ln, i) => put(ln, PAD, top + i * t.lh, t.lh, WHITE));
+  const drawTitle = (t, top, color = WHITE) => {
+    setFont(t.f, 800);
+    t.lines.forEach((ln, i) => put(ln, PAD, top + i * t.lh, t.lh, color));
     return top + t.lines.length * t.lh;
   };
 
-  // 同一列、基線對齊的一組文字（DAY 列），日期靠右
-  const drawBaselineRow = (top, h, parts, date) => {
-    const big = parts.reduce((a, b) => (b.px > a.px ? b : a));
-    ctx.textBaseline = "alphabetic"; // 先切基線再量：字形上下緣是相對目前的 textBaseline
-    setFont(big.px, big.weight);
-    const m = ctx.measureText(big.str);
-    const base = top + (h + m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
-    let x = PAD;
-    parts.forEach(p => {
-      setFont(p.px, p.weight); setSpacing(p.spacing || 0);
-      ctx.fillStyle = p.color;
-      ctx.fillText(p.str, x, base);
-      x += ctx.measureText(p.str).width + (p.gap || 0);
-      setSpacing(0);
-    });
-    setFont(date.px, date.weight);
-    ctx.fillStyle = WHITE; ctx.textAlign = "right";
-    ctx.fillText(date.str, PAD + CW, base);
-    ctx.textAlign = "left"; ctx.textBaseline = "middle";
-  };
-
-  // 底部群組（住宿、一句話）由 LIMIT 往上排；回傳上緣與繪製函式
+  // Helper: bottom group (lodging resting-stone card + caption) laid out bottom-up
   const layoutBottom = (hotelName, cap, o) => {
-    let cur = o.limit || LIMIT;
+    let cur = o.limit;
     const ops = [];
     if (cap) {
       const lines = clamp(`「${cap}」`, o.capF, 600, CW, 2);
@@ -3943,216 +4006,413 @@ async function drawShowcaseCanvas(canvas, scope, day, caption, photoDataUrl, pho
       const top = cur;
       ops.push(() => {
         setFont(o.capF, 600);
-        lines.forEach((ln, i) => { // 「」用強調色
+        lines.forEach((ln, i) => {
           const y = top + i * o.capLH;
           let x = PAD, body = ln;
-          if (body.startsWith("「")) { put("「", x, y, o.capLH, pal.acc); x += ctx.measureText("「").width; body = body.slice(1); }
+          if (body.startsWith("「")) { put("「", x, y, o.capLH, pal.accentInk); x += ctx.measureText("「").width; body = body.slice(1); }
           const close = body.endsWith("」");
           if (close) body = body.slice(0, -1);
-          put(body, x, y, o.capLH, WHITE);
-          if (close) put("」", x + ctx.measureText(body).width, y, o.capLH, pal.acc);
+          put(body, x, y, o.capLH, INK);
+          if (close) put("」", x + ctx.measureText(body).width, y, o.capLH, pal.accentInk);
         });
       });
     }
     if (hotelName) {
       if (cap) cur -= o.gap;
-      cur -= o.hotelLH;
+      const boxH = o.hotelLH + 22;
+      cur -= boxH;
       const top = cur;
-      const line = clamp("🏨 " + hotelName, o.hotelF, 600, CW, 1)[0];
-      ops.push(() => { setFont(o.hotelF, 600); put(line, PAD, top, o.hotelLH, WHITE); });
+      const textMaxW = CW - 66;
+      const line = clamp(hotelName, o.hotelF, 600, textMaxW, 1)[0];
+      ops.push(() => {
+        ctx.fillStyle = STONE;
+        _roundRect(ctx, PAD, top, CW, boxH, 14);
+        ctx.fill();
+        ctx.strokeStyle = LINE;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        _scDrawLodgingIcon(ctx, PAD + 18, top + (boxH - 22) / 2, 22, INK2);
+        setFont(o.hotelF, 600);
+        put(line, PAD + 50, top + 11, o.hotelLH, INK);
+      });
     }
     return { top: cur, any: ops.length > 0, draw: () => ops.forEach(fn => fn()) };
   };
 
-  // 景點清單：字級由大到小試，採用第一個「每項最多 2 行時全部放得下」的；
-  // 最小字級仍放不下 → 由上往下放，留最後一行寫「＋N 個景點」
-  const LIST_TEXT_X = PAD + 32, LIST_TEXT_W = CW - 32; // 圓點 12 ＋ 間距 20
-  const listHOf = (a, t) => Math.min(2, countLines(a, t.f, 600, LIST_TEXT_W)) * t.lh;
-  const listNeed = (acts, t) => acts.reduce((s, a) => s + listHOf(a, t), 0) + Math.max(0, acts.length - 1) * t.g;
-  const fitList = (acts, top, limit, tiers) => {
-    const avail = limit - top, n = acts.length;
-    const hOf = listHOf;
-    const need = t => listNeed(acts, t);
+  // Activity list with optional mono time rail
+  const buildActList = (actObjs, top, limit, tiers) => {
+    const hasAnyTime = actObjs.some(a => a.time);
+    const railW = hasAnyTime ? 104 : 30;
+    const textX = PAD + railW, textW = CW - railW;
+    const hOf = (a, t) => Math.min(2, countLines(a.name, t.f, 600, textW)) * t.lh;
+    const need = t => actObjs.reduce((s, a) => s + hOf(a, t), 0) + Math.max(0, actObjs.length - 1) * t.g;
+    const avail = limit - top, n = actObjs.length;
     let tier = tiers.find(t => need(t) <= avail);
     const fits = !!tier;
-    let items = acts.map(text => ({ text, more: false }));
+    let items = actObjs.map(a => ({ name: a.name, time: a.time, more: false }));
     if (!fits) {
       tier = tiers[tiers.length - 1];
       let used = 0, k = 0;
-      while (k < n && used + hOf(acts[k], tier) + tier.g + tier.lh <= avail) { used += hOf(acts[k], tier) + tier.g; k++; }
-      items = acts.slice(0, k).map(text => ({ text, more: false }))
-        .concat([{ text: `＋${n - k} 個景點`, more: true }]);
+      while (k < n && used + hOf(actObjs[k], tier) + tier.g + tier.lh <= avail) { used += hOf(actObjs[k], tier) + tier.g; k++; }
+      items = actObjs.slice(0, k).map(a => ({ name: a.name, time: a.time, more: false }))
+        .concat([{ name: `＋ 還有 ${n - k} 個景點`, time: "", more: true }]);
     }
-    return { fits, tier, items, top };
+    return { fits, tier, items, top, hasAnyTime, railW, textX, textW, need };
   };
-  const drawList = list => {
+  const drawActList = list => {
     const t = list.tier;
     let y = list.top;
-    list.items.forEach(it => {
+    list.items.forEach((it, idx) => {
       if (it.more) {
-        setFont(t.f, 600);
-        put(it.text, LIST_TEXT_X, y, t.lh, pal.acc);
+        setFont(Math.max(22, t.f - 4), 600);
+        put(it.name, list.textX, y, t.lh, pal.accentInk);
         y += t.lh + t.g;
         return;
       }
-      const lines = clamp(it.text, t.f, 600, LIST_TEXT_W, 2);
-      ctx.fillStyle = pal.acc;
-      ctx.beginPath(); ctx.arc(PAD + 6, y + t.lh / 2, 6, 0, Math.PI * 2); ctx.fill();
-      lines.forEach((ln, i) => put(ln, LIST_TEXT_X, y + i * t.lh, t.lh, WHITE));
-      y += lines.length * t.lh + t.g;
+      const lines = clamp(it.name, t.f, 600, list.textW, 2);
+      const itemH = lines.length * t.lh;
+      if (list.hasAnyTime && it.time) {
+        const badgeH = Math.min(34, t.lh - 4);
+        const badgeY = y + (t.lh - badgeH) / 2;
+        ctx.fillStyle = pal.tint;
+        _roundRect(ctx, PAD, badgeY, 84, badgeH, 8);
+        ctx.fill();
+        setFont(Math.min(20, Math.max(17, Math.round(t.f * 0.56))), 700, true);
+        ctx.textAlign = "center";
+        put(it.time, PAD + 42, badgeY, badgeH, pal.accentInk);
+        ctx.textAlign = "left";
+      } else {
+        ctx.fillStyle = pal.accentInk;
+        ctx.beginPath();
+        ctx.arc(PAD + 7, y + t.lh / 2, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      setFont(t.f, 600);
+      lines.forEach((ln, i) => put(ln, list.textX, y + i * t.lh, t.lh, INK));
+      if (idx < list.items.length - 1) {
+        hline(PAD, y + itemH + t.g / 2, CW, "#ECEEEF");
+      }
+      y += itemH + t.g;
     });
   };
 
   if (scope === "day") {
     const d = _cardByKey(day);
-    if (!d) { ctx.setTransform(1, 0, 0, 1, 0, 0); return; }
-    const acts  = _dayMergedActs(d).filter((a, i) => !skip.has(i)).map(a => a.name).filter(Boolean);
+    if (!d) { ctx.restore(); ctx.setTransform(1, 0, 0, 1, 0, 0); return; }
+    const actObjs = _dayMergedActs(d)
+      .filter((a, i) => !skip.has(i))
+      .filter(a => a && a.name)
+      .map(a => ({ name: a.name, time: a.time || "" }));
     const hotel = _dayHotelInfo(d);
-    const hotelName = hotel && hotel.booked !== false && hotel.name;   // 未訂不上圖卡
+    const hotelName = hotel && hotel.booked !== false && hotel.name; // G10: 未訂不上圖卡
     const cap = (caption || "").trim();
+    const dayNumStr = String(_dispDay(d)).padStart(2, "0");
     const dateText = `${d.date}（${d.wd}）`;
-    const totalText = `／ ${_tripDayCount()} 天`;
+    const totalDays = _tripDayCount();
+    const FOOTER_BAR_TOP = CY + CH_CARD - 56; // 單日小卡最底靜謐頁尾（無 QR、無網址，嚴守 G17）
 
     if (!photoImg) {
-      drawBar();
-      setFont(26, 600);
-      put(clamp(tripTitle, 26, 600, CW, 1)[0], PAD, 64, 36, DIM);
-      drawBaselineRow(124, 128, [
-        { str: "DAY", px: 30, weight: 800, color: pal.acc, spacing: 2, gap: 14 },
-        { str: String(_dispDay(d)), px: 128, weight: 900, color: WHITE, spacing: -4, gap: 16 },
-        { str: totalText, px: 30, weight: 600, color: DIM },
-      ], { str: dateText, px: 40, weight: 800 });
-      const title = layoutTitle(_theme(d), [64, 77], [52, 62]);
-      const themeBottom = drawTitle(title, 272);
-      const bottom = layoutBottom(hotelName, cap, { hotelF: 30, hotelLH: 44, capF: 32, capLH: 46, gap: 20 });
-      const list = fitList(acts, themeBottom + 44, bottom.any ? bottom.top - 40 : LIMIT, [
-        { f: 48, lh: 64, g: 24 }, { f: 40, lh: 54, g: 14 }, { f: 34, lh: 48, g: 10 },
-        { f: 30, lh: 42, g: 8 },  { f: 28, lh: 38, g: 6 },
+      // ── 單日・無照片：深飽和實色頂部區塊 ＋ 純白行程 ＋ 票根頁尾 ──
+      const title = layoutTitle(_theme(d), [46, 58], [38, 48]);
+      const headerTop = CY;
+      const themeTop = headerTop + 186;
+      const headerBottom = themeTop + title.lines.length * title.lh + 34;
+
+      // Solid saturated top band
+      ctx.fillStyle = pal.strong;
+      ctx.fillRect(CX, headerTop, CW_CARD, headerBottom - headerTop);
+
+      // Eyebrow: bird-book mark + trip title + date pill
+      _scDrawBirdMark(ctx, PAD, headerTop + 28, 28, WHITE);
+      setFont(20, 600);
+      const dateW = (() => { setFont(20, 700, true); return ctx.measureText(dateText).width; })();
+      setFont(20, 600);
+      put(clamp(tripTitle, 20, 600, CW - dateW - 72, 1)[0], PAD + 38, headerTop + 28, 28, WHITE_DIM);
+      ctx.fillStyle = WHITE_SOFT;
+      _roundRect(ctx, PAD + CW - dateW - 24, headerTop + 24, dateW + 24, 36, 18);
+      ctx.fill();
+      setFont(20, 700, true);
+      ctx.textAlign = "right";
+      put(dateText, PAD + CW - 12, headerTop + 24, 36, WHITE);
+      ctx.textAlign = "left";
+
+      // Hero DAY 02 / 08 row
+      ctx.textBaseline = "alphabetic";
+      const baseY = headerTop + 152;
+      setFont(24, 700, true); setSpacing(2);
+      ctx.fillStyle = WHITE_DIM;
+      ctx.fillText("DAY", PAD, baseY);
+      let rx = PAD + ctx.measureText("DAY").width + 14;
+      setSpacing(0);
+      setFont(82, 800, true); setSpacing(-2);
+      ctx.fillStyle = WHITE;
+      ctx.fillText(dayNumStr, rx, baseY);
+      rx += ctx.measureText(dayNumStr).width + 14;
+      setSpacing(0);
+      setFont(22, 500, true);
+      ctx.fillStyle = WHITE_DIM;
+      ctx.fillText(`/ ${String(totalDays).padStart(2, "0")} DAYS`, rx, baseY);
+      ctx.textBaseline = "middle";
+
+      // Day Theme
+      drawTitle(title, themeTop, WHITE);
+
+      // Bottom lodging/caption area (sits cleanly above quiet bottom bar)
+      const bottom = layoutBottom(hotelName, cap, {
+        hotelF: 25, hotelLH: 34, capF: 27, capLH: 38, gap: 16, limit: FOOTER_BAR_TOP - 26,
+      });
+      const listBottomLimit = bottom.any ? bottom.top - 36 : FOOTER_BAR_TOP - 28;
+      const list = buildActList(actObjs, headerBottom + 32, listBottomLimit, [
+        { f: 34, lh: 46, g: 26 },
+        { f: 30, lh: 42, g: 20 },
+        { f: 27, lh: 38, g: 16 },
+        { f: 24, lh: 34, g: 12 },
+        { f: 22, lh: 30, g: 10 },
       ]);
-      drawList(list);
-      bottom.draw();
-    } else {
-      // 照片高度 P ＝ 放完文字後剩下的最大空間（上限 896＝70%、下限 320＝25%）：
-      // 勾的景點越少照片越大。先用大字級求 P，P 低於下限才換小一級字；最小字級仍放不下才截斷清單。
-      // 單日海報沒有 QR footer，底部只留 80 邊距（整趟海報才需要 LIMIT 以下的空間）。
-      const title = layoutTitle(_theme(d), [56, 67], [48, 58]);
-      const bottom = layoutBottom(hotelName, cap, { hotelF: 28, hotelLH: 40, capF: 30, capLH: 42, gap: 12, limit: H - 80 });
-      const listLimit = bottom.any ? bottom.top - 32 : H - 80;
-      const headH = 80 + title.lines.length * title.lh + 32;
-      const P_MAX = 896, P_MIN = 320;
-      const tiers = [{ f: 36, lh: 50, g: 12 }, { f: 32, lh: 44, g: 8 }, { f: 28, lh: 40, g: 6 }];
-      let P = P_MIN, tier = tiers[tiers.length - 1];
-      for (const t of tiers) {
-        const p = Math.min(P_MAX, Math.floor(listLimit - headH - listNeed(acts, t)));
-        if (p >= P_MIN) { P = p; tier = t; break; }
+      drawActList(list);
+
+      if (bottom.any) {
+        markPerforation(bottom.top - 20);
+        bottom.draw();
+      } else {
+        markPerforation(FOOTER_BAR_TOP - 14);
       }
-      const list = fitList(acts, P + headH, listLimit, [tier]);
-      _scDrawPhotoCover(ctx, photoImg, W, P, photoFocus);
-      // 照片比框更寬 → 左右裁切；否則上下裁切（決定位置按鈕顯示上中下或左中右）
-      photoAxis = photoImg.width / photoImg.height > W / P ? "x" : "y";
-      // 照片底部 160px 漸層融進該 y 位置的背景色
-      const fadeTo = _scMix(pal.bgTop, pal.bgBot, P / H);
-      const fade = ctx.createLinearGradient(0, P - 160, 0, P);
-      fade.addColorStop(0, fadeTo + "00"); fade.addColorStop(1, fadeTo);
-      ctx.fillStyle = fade;
-      ctx.fillRect(0, P - 160, W, 160);
-      // 行程名稱膠囊（照片左上）
-      const pill = clamp(tripTitle, 24, 700, CW - 40, 1)[0];
-      setFont(24, 700);
-      ctx.fillStyle = pal.bgTop;
-      _roundRect(ctx, PAD, 48, ctx.measureText(pill).width + 40, 44, 22); ctx.fill();
-      put(pill, PAD + 20, 48, 44, WHITE);
-      drawBaselineRow(P + 28, 40, [
-        { str: `DAY ${_dispDay(d)}`, px: 32, weight: 900, color: pal.acc, gap: 12 },
-        { str: totalText, px: 26, weight: 600, color: DIM },
-      ], { str: dateText, px: 32, weight: 800 });
-      drawTitle(title, P + 80);
-      drawList(list);
-      bottom.draw();
+
+      // Quiet bottom stub bar (no URL, no generator invite — G17)
+      setFont(16, 600, true);
+      put(`DAY ${dayNumStr} · ${dateText}`, PAD, FOOTER_BAR_TOP + 8, 28, INK3);
+      setFont(16, 600);
+      ctx.textAlign = "right";
+      put("旅人手帖", PAD + CW, FOOTER_BAR_TOP + 8, 28, INK3);
+      ctx.textAlign = "left";
+    } else {
+      // ── 單日・有照片：頂部照片 ＋ 深飽和實色條 ＋ 純白行程 ──
+      const title = layoutTitle(_theme(d), [38, 48], [32, 42]);
+      const bottom = layoutBottom(hotelName, cap, {
+        hotelF: 23, hotelLH: 32, capF: 25, capLH: 36, gap: 12, limit: FOOTER_BAR_TOP - 20,
+      });
+      const listLimit = bottom.any ? bottom.top - 28 : FOOTER_BAR_TOP - 20;
+      const bandH = 44 + title.lines.length * title.lh + 22;
+      const headTotal = bandH + 22;
+      const P_MAX = 720, P_MIN = 300;
+      const tiers = [{ f: 30, lh: 42, g: 18 }, { f: 26, lh: 36, g: 14 }, { f: 23, lh: 32, g: 10 }];
+      let P = P_MIN, chosenTier = tiers[tiers.length - 1];
+      for (const t of tiers) {
+        const probe = buildActList(actObjs, 0, 9999, [t]);
+        const p = Math.min(P_MAX, Math.floor(listLimit - CY - headTotal - probe.need(t)));
+        if (p >= P_MIN) { P = p; chosenTier = t; break; }
+      }
+      const bandTop = CY + P;
+      const list = buildActList(actObjs, bandTop + headTotal, listLimit, [chosenTier]);
+
+      // Cover photo clipped inside top of ticket card
+      _scDrawPhotoCoverRect(ctx, photoImg, CX, CY, CW_CARD, P, photoFocus);
+      photoAxis = photoImg.width / photoImg.height > CW_CARD / P ? "x" : "y";
+
+      // Trip title pill on top-left of photo
+      const pill = clamp(tripTitle, 20, 700, CW - 40, 1)[0];
+      setFont(20, 700);
+      const pillW = ctx.measureText(pill).width + 34;
+      ctx.fillStyle = pal.strong;
+      _roundRect(ctx, PAD, CY + 28, pillW, 40, 20);
+      ctx.fill();
+      put(pill, PAD + 17, CY + 28, 40, WHITE);
+
+      // Solid saturated header strip directly below photo
+      ctx.fillStyle = pal.strong;
+      ctx.fillRect(CX, bandTop, CW_CARD, bandH);
+      setFont(19, 700, true);
+      put(`DAY ${dayNumStr} / ${String(totalDays).padStart(2, "0")}`, PAD, bandTop + 14, 24, WHITE_DIM);
+      ctx.textAlign = "right";
+      put(dateText, PAD + CW, bandTop + 14, 24, WHITE);
+      ctx.textAlign = "left";
+      drawTitle(title, bandTop + 42, WHITE);
+
+      drawActList(list);
+      if (bottom.any) {
+        markPerforation(bottom.top - 16);
+        bottom.draw();
+      } else {
+        markPerforation(FOOTER_BAR_TOP - 12);
+      }
+
+      setFont(16, 600, true);
+      put(`DAY ${dayNumStr} · ${dateText}`, PAD, FOOTER_BAR_TOP + 8, 28, INK3);
+      setFont(16, 600);
+      ctx.textAlign = "right";
+      put("旅人手帖", PAD + CW, FOOTER_BAR_TOP + 8, 28, INK3);
+      ctx.textAlign = "left";
     }
   } else {
+    // ── 整趟行程 9:16 海報：深飽和實色頂部 ＋ 純白行程總覽 ＋ 虛線撕票口 QR 票根 ──
     const days = _showcaseDaysWithContent();
     const n = days.length;
     const _vc = _viewCards(), first = _vc[0], last = _vc[_vc.length - 1];
-    drawBar();
-    const title = layoutTitle(tripTitle, [56, 67], [48, 58]);
-    const subY = drawTitle(title, 64) + 12;
-    const sub = first && last ? `${first.date}（${first.wd}）→ ${last.date}（${last.wd}）・${_tripDayCount()} 天` : `${_tripDayCount()} 天`;
-    setFont(26, 600);
-    put(clamp(sub, 26, 600, CW, 1)[0], PAD, subY, 36, DIM);
-    const top = subY + 76, avail = LIMIT - top;
+    const totalDays = _tripDayCount();
+    const title = layoutTitle(tripTitle, [46, 56], [38, 48]);
+    const headerTop = CY;
+    const titleTop = headerTop + 76;
+    const subY = titleTop + title.lines.length * title.lh + 10;
+    const headerBottom = subY + 34 + 28;
 
-    // 一列：D 編號與 emoji 對齊名稱第一行
-    const drawRow = (x, y, rowH, g, label, labelColor, emoji, nameLines, nameColor, dateStr, border) => {
-      const blockH = nameLines.length * g.lh + (dateStr ? 28 : 0);
+    // Solid saturated top band
+    ctx.fillStyle = pal.strong;
+    ctx.fillRect(CX, headerTop, CW_CARD, headerBottom - headerTop);
+
+    // Eyebrow: bird-and-book mark + TRIP JOURNAL · 旅人手帖 + N DAYS pill
+    _scDrawBirdMark(ctx, PAD, headerTop + 26, 28, WHITE);
+    setFont(16, 600, true); setSpacing(1.4);
+    put("TRIP JOURNAL", PAD + 38, headerTop + 28, 24, WHITE_DIM);
+    setSpacing(0);
+    const dayTag = `${totalDays} DAYS`;
+    setFont(16, 700, true);
+    const tagW = ctx.measureText(dayTag).width + 24;
+    ctx.fillStyle = WHITE_SOFT;
+    _roundRect(ctx, PAD + CW - tagW, headerTop + 24, tagW, 32, 16);
+    ctx.fill();
+    ctx.textAlign = "center";
+    put(dayTag, PAD + CW - tagW / 2, headerTop + 24, 32, WHITE);
+    ctx.textAlign = "left";
+
+    // Trip Title + Date range subtitle
+    drawTitle(title, titleTop, WHITE);
+    const sub = first && last
+      ? `${first.date}（${first.wd}）→ ${last.date}（${last.wd}）`
+      : `${totalDays} 天行程`;
+    setFont(22, 500, true);
+    put(clamp(sub, 22, 500, CW, 1, true)[0], PAD, subY, 34, WHITE_DIM);
+
+    // Pure white schedule body
+    const top = headerBottom + 20, avail = LIMIT - top;
+
+    const drawDayRow = (x, y, rowH, g, dayNum, nameLines, dateStr, border, compact) => {
+      const blockH = nameLines.length * g.lh + (dateStr ? 26 : 0);
       const cTop = y + (rowH - blockH) / 2;
-      setFont(g.dF, 800); put(label, x, cTop, g.lh, labelColor);
-      if (emoji) { setFont(g.eF, 400); put(emoji, x + g.dW, cTop, g.lh, WHITE); }
+      if (compact) {
+        setFont(g.dF, 700, true);
+        put(dayNum, x, cTop, g.lh, pal.accentInk);
+      } else {
+        const pillH = Math.min(34, g.lh - 4);
+        const pillY = cTop + (g.lh - pillH) / 2;
+        ctx.fillStyle = pal.tint;
+        _roundRect(ctx, x, pillY, g.dW - 16, pillH, 8);
+        ctx.fill();
+        setFont(g.dF, 700, true);
+        ctx.textAlign = "center";
+        put(dayNum, x + (g.dW - 16) / 2, pillY, pillH, pal.accentInk);
+        ctx.textAlign = "left";
+      }
       setFont(g.f, 700);
-      nameLines.forEach((ln, i) => put(ln, x + g.dW + g.eW, cTop + i * g.lh, g.lh, nameColor));
-      if (dateStr) { setFont(22, 500); put(dateStr, x + g.dW + g.eW, cTop + nameLines.length * g.lh, 28, DIM); }
-      if (border) hline(x, y + rowH, g.w);
+      nameLines.forEach((ln, i) => put(ln, x + g.dW, cTop + i * g.lh, g.lh, INK));
+      if (dateStr) {
+        setFont(19, 500, true);
+        put(dateStr, x + g.dW, cTop + nameLines.length * g.lh + 2, 24, INK3);
+      }
+      if (border) hline(x, y + rowH, g.w, "#ECEEEF");
     };
 
     if (n <= 14) {
-      // 單欄：名稱最多 2 行，列高依內容而定；每列留白至少 16，不夠就換下一級字級
       const tiers = n <= 9
-        ? [{ f: 36, lh: 44, date: true }, { f: 32, lh: 40, date: true }, { f: 30, lh: 38, date: false }, { f: 28, lh: 36, date: false }]
-        : [{ f: 34, lh: 44, date: false }, { f: 30, lh: 40, date: false }, { f: 28, lh: 36, date: false }];
+        ? [{ f: 30, lh: 38, date: true }, { f: 27, lh: 35, date: true }, { f: 26, lh: 34, date: false }, { f: 24, lh: 32, date: false }]
+        : [{ f: 28, lh: 36, date: false }, { f: 25, lh: 33, date: false }, { f: 23, lh: 30, date: false }];
       const geo = t => n <= 9
-        ? { ...t, w: CW, dW: 76, eW: 0, dF: 28, eF: 40 }      // eW＝emoji 欄寬；每天的 emoji 已移除（activity-icons I9）
-        : { ...t, w: CW, dW: Math.round(t.f * 2.4), eW: 0, dF: Math.round(t.f * 0.8), eF: Math.round(t.f * 1.1) };
-      const heights = (t, maxL) => { const g = geo(t); return days.map(d => Math.min(maxL, countLines(_theme(d), t.f, 700, CW - g.dW - g.eW)) * t.lh + (t.date ? 28 : 0)); };
+        ? { ...t, w: CW, dW: 84, dF: 19 }
+        : { ...t, w: CW, dW: 74, dF: 17 };
+      const heights = (t, maxL) => {
+        const g = geo(t);
+        return days.map(d => Math.min(maxL, countLines(_theme(d), t.f, 700, CW - g.dW)) * t.lh + (t.date ? 26 : 0));
+      };
       const sum = a => a.reduce((s, v) => s + v, 0);
       let maxL = 2, tier = tiers.find(t => sum(heights(t, 2)) + n * 16 <= avail);
       if (!tier) { tier = tiers[tiers.length - 1]; maxL = 1; }
       const g = geo(tier), hs = heights(tier, maxL);
-      const pad = Math.min((avail - sum(hs)) / n, n <= 9 ? 32 : 36);
+      const pad = Math.min((avail - sum(hs)) / n, n <= 9 ? 28 : 26);
       let y = top;
       days.forEach((d, i) => {
         const rowH = hs[i] + pad;
-        const lines = clamp(_theme(d), g.f, 700, CW - g.dW - g.eW, maxL);
-        drawRow(PAD, y, rowH, g, `D${_dispDay(d)}`, pal.acc, "", lines, WHITE, g.date ? `${d.date}（${d.wd}）` : "", i < n - 1);
+        const lines = clamp(_theme(d), g.f, 700, CW - g.dW, maxL);
+        const label = `D${String(_dispDay(d)).padStart(2, "0")}`;
+        drawDayRow(PAD, y, rowH, g, label, lines, g.date ? `${d.date}（${d.wd}）` : "", i < n - 1, false);
         y += rowH;
       });
     } else {
-      // 15 天以上：兩欄（欄寬 296、欄距 32），先排滿左欄；超過 30 天第 30 格寫「還有 N 天」
       const over = n > 30;
       const cells = over ? days.slice(0, 29) : days;
       const m = over ? 30 : n, per = Math.ceil(m / 2), rh = avail / per;
-      const two = rh >= 70;
-      const f = two ? 26 : Math.max(22, Math.min(28, Math.floor(rh * 0.5)));
-      const g = { f, lh: two ? 32 : Math.round(f * 1.3), w: 296, dW: Math.round(f * 2.3), dF: Math.round(f * 0.85), eW: 0, eF: Math.round(f * 1.05) };
-      const nameW = 296 - g.dW - g.eW;
-      const cellAt = i => ({ x: PAD + Math.floor(i / per) * (296 + 32), y: top + (i % per) * rh, border: (i % per) < per - 1 && i < m - 1 });
+      const two = rh >= 66;
+      const f = two ? 23 : Math.max(19, Math.min(24, Math.floor(rh * 0.48)));
+      const colW = 282, colGap = 28;
+      const g = { f, lh: two ? 29 : Math.round(f * 1.28), w: colW, dW: Math.round(f * 2.3), dF: Math.round(f * 0.78) };
+      const nameW = colW - g.dW;
+      const cellAt = i => ({
+        x: PAD + Math.floor(i / per) * (colW + colGap),
+        y: top + (i % per) * rh,
+        border: (i % per) < per - 1 && i < m - 1,
+      });
       cells.forEach((d, i) => {
         const c = cellAt(i);
-        drawRow(c.x, c.y, rh, g, `D${_dispDay(d)}`, pal.acc, "", clamp(_theme(d), f, 700, nameW, two ? 2 : 1), WHITE, "", c.border);
+        const label = `D${_dispDay(d)}`;
+        drawDayRow(c.x, c.y, rh, g, label, clamp(_theme(d), f, 700, nameW, two ? 2 : 1), "", c.border, true);
       });
       if (over) {
         const c = cellAt(29);
-        drawRow(c.x, c.y, rh, g, "…", pal.acc, "", clamp(`還有 ${n - 29} 天`, f, 700, nameW, 1), pal.acc, "", false);
+        drawDayRow(c.x, c.y, rh, g, "…", clamp(`還有 ${n - 29} 天`, f, 700, nameW, 1), "", false, true);
       }
     }
+
+    // ── Tear-off QR Ticket Stub (ONLY for scope === "trip", G17) ──
+    markPerforation(_SC_PERF_TRIP);
+    ctx.fillStyle = "#FAFAF8";
+    ctx.fillRect(CX, _SC_PERF_TRIP + 1, CW_CARD, CY + CH_CARD - (_SC_PERF_TRIP + 1));
+
+    const stubY = _SC_PERF_TRIP + 34;
+    let textX = PAD;
+    if (typeof qrcode !== "undefined") {
+      ctx.fillStyle = PAPER;
+      _roundRect(ctx, PAD, stubY, 144, 144, 14);
+      ctx.fill();
+      ctx.strokeStyle = LINE;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      if (_drawQrOnCtx(ctx, SHOWCASE_HOMEPAGE_URL, PAD + 8, stubY + 8, 128, INK, null)) textX = PAD + 168;
+    }
+    setFont(15, 700, true); setSpacing(1.2);
+    put("BOARDING PASS · 旅人手帖", textX, stubY + 14, 24, pal.accentInk);
+    setSpacing(0);
+    setFont(28, 800);
+    put("也來排一趟自己的行程", textX, stubY + 52, 38, INK);
+    setFont(20, 500, true);
+    put(SHOWCASE_HOMEPAGE_URL.replace(/^https?:\/\//, "").replace(/\/$/, ""), textX, stubY + 102, 28, INK2);
   }
 
-  // ── 回訪入口 footer：QR ＋ 標語 ＋ 網址，皆為靜態圖片內容，不可點擊 ──
-  // 只在整趟海報顯示：這是給非同行者看的「來做一份自己的」入口。
-  // 單日海報是傳給同行旅伴看今天的行程，不需要邀請對方去用生成器。
-  if (scope === "trip") {
-    ctx.fillStyle = "rgba(255,255,255,0.08)";
-    _roundRect(ctx, PAD, 1056, CW, 176, 24); ctx.fill();
-    let textX = PAD + 24;
-    if (typeof qrcode !== "undefined") {
-      ctx.fillStyle = "#ffffff";
-      _roundRect(ctx, 64, 1072, 144, 144, 12); ctx.fill();
-      if (_drawQrOnCtx(ctx, SHOWCASE_HOMEPAGE_URL, 70, 1078, 132, "#1e0d12", null)) textX = 232;
-    }
-    setFont(30, 800);
-    put("也來排一趟自己的行程", textX, 1100, 40, WHITE);
-    setFont(24, 500);
-    put(SHOWCASE_HOMEPAGE_URL.replace(/^https?:\/\//, "").replace(/\/$/, ""), textX, 1148, 32, DIM);
-  }
+  ctx.restore(); // end clip inside rounded ticket card
+
+  // 3. Ticket outer hairline border
+  _roundRect(ctx, CX, CY, CW_CARD, CH_CARD, CR);
+  ctx.strokeStyle = LINE;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // 4. Semicircular ticket-stub side notches along each perforation
+  perforationYs.forEach(py => {
+    const r = 16;
+    // Left notch
+    ctx.beginPath();
+    ctx.arc(CX, py, r, -Math.PI / 2, Math.PI / 2);
+    ctx.fillStyle = MAT;
+    ctx.fill();
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    // Right notch
+    ctx.beginPath();
+    ctx.arc(CX + CW_CARD, py, r, Math.PI / 2, (Math.PI * 3) / 2);
+    ctx.fillStyle = MAT;
+    ctx.fill();
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  });
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   return { photoAxis };
