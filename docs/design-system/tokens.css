@@ -1,0 +1,136 @@
+/* ==========================================================================
+   旅人手帖 (Trip Journal) — Design System Tokens v1.0
+   100% Native Vanilla CSS Custom Properties · Zero external dependencies
+   Brand Signature: 深釉藍 Ceramic Cobalt (#234582)
+   ========================================================================== */
+
+:root {
+  /* ── 1. Neutral Daylight Surfaces ────────────────────────────────────── */
+  --tj-canvas:        #F6F6F4;   /* 頁面底色：微暖日光灰白 */
+  --tj-canvas-subtle: #EEEEEA;   /* 收尾住宿卡、次級區塊背景 */
+  --tj-surface:       #FFFFFF;   /* 主要卡片與工作台純白層 */
+
+  /* ── 2. Ink Hierarchy ────────────────────────────────────────────────── */
+  --tj-ink:           #14171A;   /* 主標題與核心閱讀文字 (對白底 17.8:1) */
+  --tj-ink-2:         #525962;   /* 說明內文、次要資訊 (對白底 7.0:1) */
+  --tj-ink-3:         #89919B;   /* 輔助註記、日期代碼、非啟用狀態 */
+
+  /* ── 3. Structural Hairlines (取代厚重陰影) ──────────────────────────── */
+  --tj-line:          #E3E5E7;   /* 標準 1px 卡片與列表分隔線 */
+  --tj-line-strong:   #C9CDD2;   /* 表單輸入框、航班卡、票根虛線 */
+
+  /* ── 4. Brand Signature: 深釉藍 Ceramic Cobalt ───────────────────────── */
+  --tj-brand:         #234582;   /* 封面頁、產生器主按鈕、品牌 Icon (對白字 9.3:1) */
+  --tj-brand-hover:   #1A3566;
+  --tj-brand-soft:    #EBF0FA;   /* 淡標籤背景 */
+  --tj-brand-tint:    #DCE6F5;   /* 柔和實色平塗底色 */
+  --tj-brand-ink:     #122446;   /* 柔和實色上的深文字 */
+
+  /* ── 5. Semantic Status Colors ───────────────────────────────────────── */
+  --tj-ok:            #236B4E;   /* 已預訂、已自動儲存、座標就緒 */
+  --tj-ok-soft:       #E9F5EF;
+  --tj-warn:          #9E6312;   /* 集合倒數、未訂住宿警示 */
+  --tj-warn-soft:     #FDF5E4;
+  --tj-warn-line:     #EAD7B0;
+  --tj-err:           #B33A2E;   /* 錯誤、刪除動作 */
+  --tj-err-soft:      #FDECEB;
+
+  /* ── 6. Active Trip Theme Tokens (預設為 01 藍釉青瓷，可由 7 款主題覆寫) ── */
+  --tj-theme-strong:  #234582;   /* 選中日期膠囊、時間軸圓點、按鈕、海報表頭 */
+  --tj-theme-tint:    #DCE6F5;   /* 手機行程 App 頂部「柔和實色平塗」摘要卡 */
+  --tj-theme-soft:    #EBF0FA;   /* 航班編號、倒數天數微標籤 */
+  --tj-theme-ink:     #122446;   /* 柔和實色摘要卡上的深色文字 */
+
+  /* ── 7. Typography (純現代無襯線 + 等寬數據) ─────────────────────────── */
+  --tj-font-sans: "DM Sans", "Inter", -apple-system, BlinkMacSystemFont,
+                  "PingFang TC", "Noto Sans TC", sans-serif;
+  --tj-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Type Scale — Desktop */
+  --tj-fs-display:    clamp(28px, 3.4vw, 40px);
+  --tj-fs-h1:         26px;
+  --tj-fs-h2:         20px;
+  --tj-fs-h3:         16px;
+  --tj-fs-body:       15px;
+  --tj-fs-caption:    13px;
+  --tj-fs-mono-sm:    11.5px;
+
+  /* ── 8. Spacing & Radii ──────────────────────────────────────────────── */
+  --tj-space-1:       4px;
+  --tj-space-2:       8px;
+  --tj-space-3:       12px;
+  --tj-space-4:       16px;
+  --tj-space-5:       20px;
+  --tj-space-6:       24px;
+  --tj-space-8:       32px;
+
+  --tj-radius-sm:     8px;       /* 輸入框、小按鈕、步驟標籤 */
+  --tj-radius-md:     13px;      /* 行程卡片、摘要卡 */
+  --tj-radius-lg:     20px;      /* 區塊外框、分享海報 */
+  --tj-radius-pill:   999px;     /* 日期切換、行動膠囊、狀態標籤 */
+
+  /* ── 9. Motion ───────────────────────────────────────────────────────── */
+  --tj-ease:          cubic-bezier(0.2, 0, 0, 1);
+  --tj-dur-fast:      150ms;
+  --tj-dur-base:      220ms;
+}
+
+/* ==========================================================================
+   7 Curated Mineral Trip Themes (一淺一深配對 · 全數通過 WCAG AA 對比檢核)
+   ========================================================================== */
+
+/* 01. 藍釉青瓷 Ceramic Cobalt (預設) */
+[data-trip-theme="cobalt"] {
+  --tj-theme-strong: #234582;
+  --tj-theme-tint:   #DCE6F5;
+  --tj-theme-soft:   #EBF0FA;
+  --tj-theme-ink:    #122446;
+}
+
+/* 02. 深松青瓷 Viridian Pine */
+[data-trip-theme="viridian"] {
+  --tj-theme-strong: #1E4644;
+  --tj-theme-tint:   #D7E7E4;
+  --tj-theme-soft:   #E8F1F0;
+  --tj-theme-ink:    #112B2A;
+}
+
+/* 03. 陶土赤釉 Terracotta */
+[data-trip-theme="terracotta"] {
+  --tj-theme-strong: #B34734;
+  --tj-theme-tint:   #F4DDD7;
+  --tj-theme-soft:   #FCEEEB;
+  --tj-theme-ink:    #471B13;
+}
+
+/* 04. 鼠尾草釉 Sage Celadon */
+[data-trip-theme="sage"] {
+  --tj-theme-strong: #3F6345;
+  --tj-theme-tint:   #DCEADB;
+  --tj-theme-soft:   #EDF4EE;
+  --tj-theme-ink:    #1D3321;
+}
+
+/* 05. 暮梅玫瑰 Plum Rose */
+[data-trip-theme="rose"] {
+  --tj-theme-strong: #8E435A;
+  --tj-theme-tint:   #F2DCE3;
+  --tj-theme-soft:   #FAEEF2;
+  --tj-theme-ink:    #421926;
+}
+
+/* 06. 暖金琥珀 Sunlit Ochre */
+[data-trip-theme="ochre"] {
+  --tj-theme-strong: #8F6016;
+  --tj-theme-tint:   #F3E5C5;
+  --tj-theme-soft:   #FBF3E1;
+  --tj-theme-ink:    #3D2808;
+}
+
+/* 07. 紫陽青霧 Hydrangea Slate */
+[data-trip-theme="hydrangea"] {
+  --tj-theme-strong: #534A87;
+  --tj-theme-tint:   #E3DFF4;
+  --tj-theme-soft:   #F1EFFA;
+  --tj-theme-ink:    #241F42;
+}
