@@ -305,23 +305,19 @@ function updateSunPosition() {
   const sun = document.getElementById('mountain-sun');
   if (!sun) return;
   const step = state.step || 0;
-  const total = (typeof STEPS !== 'undefined' && STEPS.length) ? STEPS.length - 1 : 4;
+  const total = (typeof STEPS !== 'undefined' && STEPS.length) ? STEPS.length - 1 : 3;
   const progress = Math.max(0, Math.min(1, step / total));    // 0..1
-  // Horizontal: 20 → 180 in viewBox(0 0 200 60)
-  const cx = 20 + progress * 160;
-  // Vertical arc: sin curve, peaks at progress=0.5 (smaller y = higher in SVG)
-  const cy = 24 - 12 * Math.sin(progress * Math.PI);
-  // Opacity peaks at noon for a「正午」感
-  const op = 0.32 + 0.32 * Math.sin(progress * Math.PI);
-  // Stroke colour: 黎明的灰墨 → 正午溫暖 → 夕陽朱紅
-  let stroke = '#5a5247';
-  if (progress <= 0.4)        stroke = '#5a5247';                // dawn ink
-  else if (progress < 0.6)    stroke = '#a8362f';                // noon terracotta
-  else                         stroke = '#a8362f';                // sunset, same warm tone
+  // Horizontal: 42 → 870 in viewBox(0 0 920 34), aligned above steps 01–04
+  const cx = 42 + progress * 828;
+  // Vertical arc: sin curve, peaks at progress=0.5 (y=9 at noon, y=21 at horizon)
+  const cy = 21 - 12 * Math.sin(progress * Math.PI);
+  const op = 0.78 + 0.22 * Math.sin(progress * Math.PI);
+  // Deep Cobalt spectrum: dawn sky-cobalt → noon Cobalt → dusk deep Cobalt
+  const fill = progress <= 0.34 ? '#4A6FA5' : (progress < 0.7 ? '#234582' : '#1A3566');
   sun.setAttribute('cx', cx.toFixed(1));
   sun.setAttribute('cy', cy.toFixed(1));
   sun.setAttribute('opacity', op.toFixed(2));
-  sun.setAttribute('stroke', stroke);
+  sun.setAttribute('fill', fill);
 }
 
 function renderStepper() {
@@ -1500,7 +1496,14 @@ function setItemMap(di, idx, value) {
 
 // 地點狀態：連結型→讀出的地點名稱／讀取中／讀不到；名稱型→提示「貼連結才有天氣」；空白→不顯示
 // （天氣只用使用者指定的位置，地名文字不查天氣；見 docs/use-cases/map-link-location.md）
-const MAP_HOWTO = 'Google 地圖找到地點 → 分享 → 複製連結 → 貼回左邊 📍 欄位。';
+const UI_SVG = {
+  pin:  '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  ref:  '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>',
+  ok:   '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+  warn: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+  wait: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+};
+const MAP_HOWTO = 'Google 地圖找到地點 → 分享 → 複製連結 → 貼回左邊地圖欄位。';
 function mapInfoHtml(label, text) {
   return ` <span class="map-info-wrap"><button type="button" class="map-info" aria-label="${escHtml(label)}" aria-expanded="false" onclick="toggleMapInfo(event,this)">${escHtml(label)}</button><span class="map-info-pop" role="tooltip">${escHtml(text)}</span></span>`;
 }
@@ -1508,11 +1511,11 @@ function mapStatusHtml(di, idx, it) {
   const loc = it.location || {};
   if (loc.url) {
     const info = locLinkInfo(loc);
-    if (info.status === 'pending') { setTimeout(() => ensureLocResolved(di, idx), 0); return '<span class="map-badge wait">⏳ 讀取中…</span>'; }
-    if (info.status === 'failed')  return '<span class="map-badge warn">⚠️ 讀不到位置</span>' + mapInfoHtml('ⓘ 怎麼辦？', '確認連結沒有貼錯、網路正常後，重新貼上一次。' + MAP_HOWTO);
-    if (info.status === 'noplace') return '<span class="map-badge warn">⚠️ 沒有指向單一地點</span>' + mapInfoHtml('ⓘ 怎麼辦？', '這個連結是搜尋結果或路線。請在 Google 地圖點選一個地點，再按「分享 → 複製連結」貼回來。');
+    if (info.status === 'pending') { setTimeout(() => ensureLocResolved(di, idx), 0); return `<span class="map-badge wait">${UI_SVG.wait} 讀取中…</span>`; }
+    if (info.status === 'failed')  return `<span class="map-badge warn">${UI_SVG.warn} 讀不到位置</span>` + mapInfoHtml('ⓘ 怎麼辦？', '確認連結沒有貼錯、網路正常後，重新貼上一次。' + MAP_HOWTO);
+    if (info.status === 'noplace') return `<span class="map-badge warn">${UI_SVG.warn} 沒有指向單一地點</span>` + mapInfoHtml('ⓘ 怎麼辦？', '這個連結是搜尋結果或路線。請在 Google 地圖點選一個地點，再按「分享 → 複製連結」貼回來。');
     const nm = info.name || '已定位';
-    return `<span class="map-badge ok" title="已定位：${escHtml(nm)}（天氣會用這個地點）">✅ ${escHtml(nm)}</span>`;
+    return `<span class="map-badge ok" title="已定位：${escHtml(nm)}（天氣會用這個地點）">${UI_SVG.ok} ${escHtml(nm)}</span>`;
   }
   if (!loc.query) return '';                 // 空白：不顯示
   return mapInfoHtml('ⓘ 貼連結才有天氣', '只填地名不會查天氣（「查看地圖」仍可用）。貼地圖分享連結才會有這個地點的天氣：' + MAP_HOWTO);
@@ -1694,13 +1697,13 @@ function renderDays() {
         </div>
         ${gctx ? itemWhoHtml(gctx, d, i, it, idx) : ''}
         <div class="act-row2">
-          <span class="map-label">📍</span>
+          <span class="map-label" title="地圖連結或地名">${UI_SVG.pin}</span>
           <input class="act-map-i" value="${escHtml(mapStr)}" placeholder="地圖連結或地名" oninput="setItemMap(${i},${idx},this.value)">
           <a class="map-verify" id="map-verify-${i}-${idx}" href="${mapPreviewUrl(mapStr || it.title)}" target="_blank" rel="noopener" title="${escHtml(mapPreviewTitle(it))}">查看地圖 ↗</a>
           <span class="map-status" id="map-status-${i}-${idx}">${mapStatusHtml(i, idx, it)}</span>
         </div>
         <div class="act-row2">
-          <span class="map-label">📋</span>
+          <span class="map-label" title="訂位號碼">${UI_SVG.ref}</span>
           <input class="act-map-i" value="${escHtml(it.ref || '')}" placeholder="訂位號碼（選填）" oninput="state.days[${i}].items[${idx}].ref=this.value;saveState()">
         </div>
       </div>`;
@@ -1749,7 +1752,7 @@ function renderDays() {
             <input value="${escHtml(fd.toTerminal || '')}" placeholder="抵達航廈（選填）" oninput="state.days[${i}].items[${idx}].data.toTerminal=this.value;saveState()">
           </div>`}
           <div class="act-row2">
-            <span class="map-label">📋</span>
+            <span class="map-label" title="訂位號碼">${UI_SVG.ref}</span>
             <input class="act-map-i" value="${escHtml(it.ref || '')}" placeholder="訂位號碼（選填）" oninput="state.days[${i}].items[${idx}].ref=this.value;saveState()">
           </div>
         </div>`;
@@ -1783,13 +1786,13 @@ function renderDays() {
           </div>
           ${gctx ? itemWhoHtml(gctx, d, i, it, idx) : ''}
           <div class="act-row2">
-            <span class="map-label">📍</span>
+            <span class="map-label" title="地圖連結或地名">${UI_SVG.pin}</span>
             <input class="act-map-i" value="${escHtml(hMap)}" placeholder="地圖連結或地名" oninput="setItemMap(${i},${idx},this.value)" onchange="onHotelCommit(${i},${idx})">
             <a class="map-verify" id="map-verify-${i}-${idx}" href="${mapPreviewUrl(hMap || it.title)}" target="_blank" rel="noopener" title="${escHtml(mapPreviewTitle(it))}">查看地圖 ↗</a>
             <span class="map-status" id="map-status-${i}-${idx}">${mapStatusHtml(i, idx, it)}</span>
           </div>
           <div class="act-row2">
-            <span class="map-label">📋</span>
+            <span class="map-label" title="備註">${UI_SVG.ref}</span>
             <input class="act-map-i" value="${escHtml(ld.note || '')}" placeholder="備註（選填）例：現場付／11/1 刷尾款，先換卡方案" oninput="state.days[${i}].items[${idx}].data.note=this.value;saveState()" onchange="onHotelCommit(${i},${idx})">
           </div>
         </div>`;
@@ -1831,7 +1834,7 @@ function renderDays() {
           </div>
         </div>
         ${selfDriveRow}
-        <div class="card-label">景點 <span style="font-weight:400;color:var(--ink-3);text-transform:none;letter-spacing:0;">— 📍 欄位貼 Google 地圖的分享連結（地圖上找到地點 → 分享 → 複製連結），才會有這個地點的天氣；只填地名也行，但不查天氣</span></div>
+        <div class="card-label">景點 <span style="font-weight:400;color:var(--ink-3);text-transform:none;letter-spacing:0;">— 地點欄位貼 Google 地圖的分享連結（地圖上找到地點 → 分享 → 複製連結），才會有這個地點的天氣；只填地名也行，但不查天氣</span></div>
         <div class="act-list">${acts || '<div class="muted" style="padding:6px 0;">尚無景點</div>'}</div>
         <button class="btn btn-secondary btn-block btn-sm" onclick="addAct(${i})">＋ 新增景點</button>
         ${addFlightBtn}
@@ -2284,7 +2287,7 @@ function updateMissingSummary() {
     const more = rest > 0 ? `<span class="more">⋯ 還有 ${rest} 項</span>` : '';
     el.innerHTML = `
       <div class="alert-banner-head">
-        <span class="mark">⚠</span>
+        <span class="mark">${UI_SVG.warn}</span>
         <span class="lede">還有 <span class="count">${issues.length}</span> 處待補</span>
         <span class="sub">補齊後就能下一步</span>
       </div>
@@ -2921,7 +2924,7 @@ async function generateShareUrl({ refreshed = false } = {}) {
     const sizeKb = (url.length / 1024).toFixed(1);
     let warn = '';
     if (url.length > 8000) {
-      warn = ' <span style="color:var(--warn);">⚠ 連結較長（' + sizeKb + ' KB），LINE 仍可貼但部分 QR 掃描可能困難。</span>';
+      warn = ' <span style="color:var(--warn);">' + UI_SVG.warn + ' 連結較長（' + sizeKb + ' KB），LINE 仍可貼但部分 QR 掃描可能困難。</span>';
     }
     const via = '<strong>顯示 QR Code</strong>' + (navigator.share ? ' 或 <strong>傳送給旅伴</strong>' : '');
     const lead = refreshed

@@ -1594,10 +1594,28 @@
     background: var(--tj-canvas);
     background-image: none;
   }
-  /* Remove retro paper margin rules & ornamental flourishes */
+  /* Remove retro paper margin rules & ornamental flourishes (and .mountain-band) */
   body::before, body::after,
   .masthead-birds, .mountain-band, .fleuron-row, .panel-head .sprig {
     display: none !important;
+  }
+  .act-row2 .map-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    color: var(--tj-ink-3);
+    flex-shrink: 0;
+  }
+  .map-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .ui-ico {
+    display: inline-block;
+    vertical-align: -2px;
+    flex-shrink: 0;
   }
 
   /* Crisp modern topbar */
@@ -1755,14 +1773,44 @@
     border-color: var(--tj-ink);
   }
 
-  /* Path tabs & Segmented Switcher */
-  .path-tab, .seg-tab, .checklist-subtab {
-    border-radius: 10px;
+  /* Path tabs, Checklist subtabs & Segmented Switcher */
+  .path-tabs, .checklist-subtabs {
+    border: 1px solid var(--tj-line-strong);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+    background: var(--tj-canvas);
+  }
+  .path-tab, .checklist-subtab {
+    border: none;
+    border-right: none;
+    border-radius: 9px;
+    font-family: var(--tj-font-sans);
+    background: transparent;
+    color: var(--tj-ink-2);
+  }
+  .path-tab:hover, .checklist-subtab:hover {
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--tj-ink);
+  }
+  .path-tab.active, .checklist-subtab.active {
+    background: var(--tj-brand);
+    color: #FFFFFF;
+  }
+  .path-tab.active:hover, .checklist-subtab.active:hover {
+    background: var(--tj-brand);
+    color: #FFFFFF;
+  }
+  .path-tab .tab-sub { color: var(--tj-ink-3); }
+  .path-tab.active .tab-sub { color: rgba(255, 255, 255, 0.85); }
+  .seg-tab {
+    border-radius: 12px;
     font-family: var(--tj-font-sans);
   }
-  .path-tab.active, .seg-tab.active {
+  .seg-tab.active {
     background: var(--tj-brand-soft);
     border-color: var(--tj-brand);
+    box-shadow: none;
   }
   .seg-tab-title { font-family: var(--tj-font-sans); font-weight: 700; }
 
@@ -1901,18 +1949,6 @@
       </div>
     </div>
   </div>
-</div>
-
-<!-- Mountain band, decorative -->
-<div class="mountain-band" aria-hidden="true">
-  <svg viewBox="0 0 200 60" preserveAspectRatio="xMidYMid meet">
-    <path d="M0 60 L30 32 L42 42 L62 18 L78 30 L92 22 L114 44 L138 14 L160 38 L180 28 L200 50 L200 60 Z"
-      fill="none" stroke="#5a5247" stroke-width="1.1" stroke-linejoin="round"/>
-    <path d="M0 60 L30 32 L42 42 L62 18 L78 30 L92 22 L114 44 L138 14 L160 38 L180 28 L200 50 L200 60 Z"
-      fill="#5a5247" opacity="0.06"/>
-    <path d="M58 22 L62 18 L66 22 Z M134 18 L138 14 L142 18 Z" fill="#5a5247" opacity="0.5"/>
-    <circle id="mountain-sun" cx="20" cy="24" r="9" fill="none" stroke="#5a5247" stroke-width="0.7" opacity="0.4"/>
-  </svg>
 </div>
 
 <input type="file" id="import-progress-input" accept=".json,application/json" style="display:none" onchange="importProgress(event)">
