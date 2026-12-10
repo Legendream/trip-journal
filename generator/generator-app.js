@@ -116,32 +116,23 @@ let state = {
     'f-region': '日本',        // 目的地地區 → 決定停車場搜尋用詞（駐車場/停車場/…）
     'f-pin': '', 'f-storage-prefix': '',
     'f-firebase': '',
-    'f-theme-color': '#a8362f', 'f-theme-accent': '#c45a4f',
-    'f-theme-light': '#e3a89c', 'f-bg-color': '#faf2ec', 'f-bg-pale': '#f3e3d8',
+    'f-theme-color': '#234582', 'f-theme-accent': '#1A3566',
+    'f-theme-light': '#8BA7D6', 'f-bg-color': '#F6F6F4', 'f-bg-pale': '#DCE6F5',
   },
 };
 
-// 和の色 — Japanese traditional palette, low chroma, paper-friendly.
-// Each row tested for white-text-on-color legibility (used in deployed app's PIN overlay gradient).
-// References: shudei / matcha / asagi / sakura / konjō / rikyū from 日本の伝統色 dictionaries.
-// name = 易懂中文主名（卡片大字）；wa = 對應的正式日本傳統色名（小字副標）
-// 註：原本「朱泥赭/淺蔥青/紺青藍…」非正式和色名（多為和色字根外掛顏色字、
-//     且「朱泥」其實是陶土名），使用者反應困惑，故改為易懂主名＋正式和色副標。
+// Design System v1.0 — 7 款礦物實色主題對（一淺一深配對，全數通過 WCAG AA ≥ 4.5:1 對比檢核）
+// color = 深飽和實色（選中膠囊、按鈕、圓點、分享海報表頭）
+// pale  = 柔和實色平塗（手機 App 頂部摘要卡、淡底標籤）
+// ink   = 柔和實色上的高對比深色字
 const THEMES = [
-  // 朱色 shuiro — vermilion terracotta，和 generator 主色同調、預設選項
-  { name: '赭紅',     wa: '朱色',   color: '#a8362f', accent: '#c45a4f', light: '#e3a89c', bg: '#faf2ec', pale: '#f3e3d8' },
-  // 抹茶色 matcha — muted matcha green
-  { name: '抹茶綠',   wa: '抹茶色', color: '#5d7242', accent: '#7d8f5d', light: '#b5c193', bg: '#f3f2e6', pale: '#e2e3c8' },
-  // 浅葱色 asagi — Edo 期常見的淺青（藍綠調）
-  { name: '湖水綠',   wa: '浅葱色', color: '#2e6e72', accent: '#4f9094', light: '#94b8b9', bg: '#edf3f2', pale: '#d4e1de' },
-  // 桜色 sakura — 櫻花粉
-  { name: '櫻花粉',   wa: '桜色',   color: '#a6586a', accent: '#c87d8a', light: '#e3b6bb', bg: '#faf0ee', pale: '#f1d8da' },
-  // 紺青 konjō — deep ink-navy blue，明治文人色
-  { name: '靛藍',     wa: '紺青',   color: '#2c456c', accent: '#4d6791', light: '#92a4c2', bg: '#ecf0f6', pale: '#d4dde9' },
-  // 藤色 fuji — muted wisteria purple
-  { name: '藤紫',     wa: '藤色',   color: '#6a5897', accent: '#8a7ab2', light: '#b8aed1', bg: '#f0eef6', pale: '#ddd8e8' },
-  // 山吹色 yamabuki — warm ochre / kerria yellow
-  { name: '琥珀黃',   wa: '山吹色', color: '#b8842a', accent: '#d4a04c', light: '#e8c98a', bg: '#f7f0dd', pale: '#ecdcb6' },
+  { name: '靛藍',   wa: 'Cobalt',    color: '#234582', accent: '#1A3566', light: '#8BA7D6', bg: '#F6F6F4', pale: '#DCE6F5', ink: '#122446' },
+  { name: '墨綠',   wa: 'Viridian',  color: '#1E4644', accent: '#143230', light: '#7EA8A5', bg: '#F6F6F4', pale: '#D7E7E4', ink: '#112B2A' },
+  { name: '磚紅',   wa: 'Terracotta',color: '#B34734', accent: '#8F3626', light: '#DE9282', bg: '#F6F6F4', pale: '#F4DDD7', ink: '#471B13' },
+  { name: '草綠',   wa: 'Sage',      color: '#3F6345', accent: '#2E4B33', light: '#8FB295', bg: '#F6F6F4', pale: '#DCEADB', ink: '#1D3321' },
+  { name: '玫瑰粉', wa: 'Rose',      color: '#8E435A', accent: '#6E3144', light: '#CE8FA3', bg: '#F6F6F4', pale: '#F2DCE3', ink: '#421926' },
+  { name: '琥珀黃', wa: 'Ochre',     color: '#8F6016', accent: '#704A0E', light: '#D4AD66', bg: '#F6F6F4', pale: '#F3E5C5', ink: '#3D2808' },
+  { name: '藤紫',   wa: 'Hydrangea', color: '#534A87', accent: '#3E3769', light: '#9E96C9', bg: '#F6F6F4', pale: '#E3DFF4', ink: '#241F42' },
 ];
 
 // 目的地地區 → 當地「停車場」用詞（解決日本要搜「駐車場」才有資料的痛點）
@@ -1151,11 +1142,11 @@ function extractLegacyConfig(html) {
       durationPill: pick(/\d+\s*天\s*\d+\s*夜/),
       peoplePill: pick(/\d+\s*人同行/) || pick(/\d+\s*人/),
       pin: (html.match(/(?:TRIP_)?PIN\w*\s*=\s*["'](\d{3,6})["']/) || [])[1] || '',
-      themeColor: _legacyColor(html, ['accent', 'pink', 'main'], '#a8362f'),
-      themeAccent: _legacyColor(html, ['pink-2', 'accent-2'], '#c45a4f'),
-      themeLight: _legacyColor(html, ['pink-3', 'accent-3'], '#e3a89c'),
-      bgColor: _legacyColor(html, ['pink-bg', 'bg'], '#faf2ec'),
-      bgPale: _legacyColor(html, ['pink-pale', 'bg-pale'], '#f3e3d8'),
+      themeColor: _legacyColor(html, ['accent', 'pink', 'main'], '#234582'),
+      themeAccent: _legacyColor(html, ['pink-2', 'accent-2'], '#1A3566'),
+      themeLight: _legacyColor(html, ['pink-3', 'accent-3'], '#8BA7D6'),
+      bgColor: _legacyColor(html, ['pink-bg', 'bg'], '#F6F6F4'),
+      bgPale: _legacyColor(html, ['pink-pale', 'bg-pale'], '#DCE6F5'),
     },
     firebase: {},
     members: parseJsVar(html, 'MEMBERS') || [],
@@ -1208,11 +1199,11 @@ function importLoadedConfig(cfg) {
     guessRegion(JSON.stringify(cfg.days || [])) || '日本';
   state.fields['f-pin'] = m.pin || '';
   state.fields['f-storage-prefix'] = m.storagePrefix || '';
-  state.fields['f-theme-color'] = m.themeColor || '#a8362f';
-  state.fields['f-theme-accent'] = m.themeAccent || '#c45a4f';
-  state.fields['f-theme-light'] = m.themeLight || '#e3a89c';
-  state.fields['f-bg-color'] = m.bgColor || '#faf2ec';
-  state.fields['f-bg-pale'] = m.bgPale || '#f3e3d8';
+  state.fields['f-theme-color'] = m.themeColor || '#234582';
+  state.fields['f-theme-accent'] = m.themeAccent || '#1A3566';
+  state.fields['f-theme-light'] = m.themeLight || '#8BA7D6';
+  state.fields['f-bg-color'] = m.bgColor || '#F6F6F4';
+  state.fields['f-bg-pale'] = m.bgPale || '#DCE6F5';
   const matchIdx = THEMES.findIndex(t =>
     t.color.toLowerCase() === (m.themeColor || '').toLowerCase() &&
     t.accent.toLowerCase() === (m.themeAccent || '').toLowerCase()
@@ -2401,7 +2392,7 @@ async function testFirebase() {
 
 // ── Theme ──────────────────────────────────────────────────────────
 function renderThemeStep() {
-  document.getElementById('tp-title').textContent = state.fields['f-title'] || '✈️ 我的旅程';
+  document.getElementById('tp-title').textContent = state.fields['f-title'] || '我的旅程';
   document.getElementById('tp-sub').textContent = state.fields['f-subtitle'] || '';
   document.getElementById('tp-date').textContent = state.fields['f-date-pill'] || '';
   document.getElementById('tp-dur').textContent = state.fields['f-duration-pill'] || '';
@@ -2409,7 +2400,10 @@ function renderThemeStep() {
   const tc = document.getElementById('theme-cards');
   tc.innerHTML = THEMES.map((t, i) =>
     `<div class="theme-card${i === state.activeTheme ? ' active' : ''}" onclick="selectTheme(${i})">
-      <div class="theme-card-preview" style="background:linear-gradient(135deg,${t.color},${t.accent})"></div>
+      <div class="theme-card-preview">
+        <div style="background:${t.color}" title="深實色 ${t.color}"></div>
+        <div style="background:${t.pale}" title="柔色平塗 ${t.pale}"></div>
+      </div>
       <div class="theme-card-label">${t.name}</div>
     </div>`
   ).join('');
@@ -2433,9 +2427,20 @@ function selectTheme(i) {
 }
 
 function applyTheme() {
-  const c = state.fields['f-theme-color'];
-  const a = state.fields['f-theme-accent'];
-  document.getElementById('tp-header').style.background = `linear-gradient(135deg,${c},${a})`;
+  const c = state.fields['f-theme-color'] || '#234582';
+  const pale = state.fields['f-bg-pale'] || '#DCE6F5';
+  const matched = THEMES[state.activeTheme];
+  const ink = (matched && matched.ink) ? matched.ink : '#14171A';
+  const hd = document.getElementById('tp-header');
+  if (hd) {
+    hd.style.background = pale;
+    hd.style.color = ink;
+  }
+  const activeTab = document.querySelector('.tp-nav .tp-active');
+  if (activeTab) {
+    activeTab.style.color = c;
+    activeTab.style.borderTopColor = c;
+  }
 }
 
 // ── Step 5: summary / generate ─────────────────────────────────────
@@ -2599,18 +2604,17 @@ function buildPreviewHtml(syncMode) {
 // trip's theme colour. Brand-consistent and never squashes a long title; the
 // theme-colour background still distinguishes trips at a glance.
 function buildTripIconSvg(cfg) {
-  const bg = cfg.meta.themeColor || '#a8362f';
-  const fg = cfg.meta.bgPale    || '#fdf6ef';
+  const bg = cfg.meta.themeColor || '#234582';
+  const fg = '#ffffff';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" fill="${bg}"/>
-  <rect x="28" y="28" width="456" height="456" rx="10" fill="none" stroke="${fg}" stroke-width="2" opacity="0.3"/>
-  <g transform="translate(256 246) scale(7.3)" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-15 -9 Q-7.5 -20 0 -12 Q7.5 -20 15 -9" stroke-width="4.2"/>
-    <path d="M-22 9 Q-11 3 0 9 Q11 3 22 9 V20 Q11 14 0 20 Q-11 14 -22 20 Z" stroke-width="3.6"/>
-    <path d="M0 9 V20" stroke-width="3.6"/>
+  <g transform="translate(256 244) scale(7.2)" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-15 -10 Q-7.5 -21 0 -13 Q7.5 -21 15 -10" stroke-width="4.2"/>
+    <path d="M-22 8 Q-11 2 0 8 Q11 2 22 8 V19 Q11 13 0 19 Q-11 13 -22 19 Z" stroke-width="3.8"/>
+    <path d="M0 8 V19" stroke-width="3.6"/>
   </g>
-  <text x="256" y="476" font-size="22" font-family="'Songti TC',serif" font-style="italic"
-        fill="${fg}" opacity="0.6" text-anchor="middle" letter-spacing="5">TRIP JOURNAL</text>
+  <text x="256" y="468" font-size="20" font-family="'DM Sans','Inter',sans-serif" font-weight="600"
+        fill="${fg}" opacity="0.72" text-anchor="middle" letter-spacing="6">TRIP JOURNAL</text>
 </svg>`;
 }
 
@@ -2618,14 +2622,14 @@ function buildTripIconSvg(cfg) {
 // （約半徑 40%）。所以這版把品牌圖記縮小置中、拿掉底部 TRIP JOURNAL 文字（那行字正是
 // 之前被裁掉的原因），底色滿版出血。一般（非 maskable）情境仍用上面的完整版。
 function buildTripIconMaskableSvg(cfg) {
-  const bg = cfg.meta.themeColor || '#a8362f';
-  const fg = cfg.meta.bgPale    || '#fdf6ef';
+  const bg = cfg.meta.themeColor || '#234582';
+  const fg = '#ffffff';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" fill="${bg}"/>
   <g transform="translate(256 256) scale(4.8)" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-15 -9 Q-7.5 -20 0 -12 Q7.5 -20 15 -9" stroke-width="4.2"/>
-    <path d="M-22 9 Q-11 3 0 9 Q11 3 22 9 V20 Q11 14 0 20 Q-11 14 -22 20 Z" stroke-width="3.6"/>
-    <path d="M0 9 V20" stroke-width="3.6"/>
+    <path d="M-15 -10 Q-7.5 -21 0 -13 Q7.5 -21 15 -10" stroke-width="4.2"/>
+    <path d="M-22 8 Q-11 2 0 8 Q11 2 22 8 V19 Q11 13 0 19 Q-11 13 -22 19 Z" stroke-width="3.8"/>
+    <path d="M0 8 V19" stroke-width="3.6"/>
   </g>
 </svg>`;
 }
