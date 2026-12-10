@@ -102,43 +102,41 @@
   .topbar-cta:hover { background: var(--tj-brand-hover); }
   @media (max-width: 520px) { .topbar-tag { display: none; } }
 
-  /* ── Shared Section Headers (左對齊 G19) ─────────────────────── */
+  /* ── Shared Section Headers (左對齊 G19，移除重複雙線) ─────────── */
   .section-header {
     text-align: left;
-    margin-bottom: 34px;
-    padding-top: 18px;
-    border-top: 1px solid var(--tj-line-strong);
+    margin-bottom: 24px;
   }
   .section-eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     font-family: var(--tj-font-mono);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     letter-spacing: 0.08em;
     color: var(--tj-brand);
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
   .section-eyebrow::before {
     content: "";
-    width: 18px;
+    width: 14px;
     height: 1.5px;
     background: var(--tj-brand);
     display: block;
     flex-shrink: 0;
   }
   .section-title {
-    font-size: clamp(24px, 3vw, 31px);
+    font-size: clamp(22px, 2.8vw, 28px);
     font-weight: 700;
     letter-spacing: -0.025em;
     line-height: 1.3;
     color: var(--tj-ink);
   }
   .section-desc {
-    font-size: 15px;
+    font-size: 14.5px;
     color: var(--tj-ink-2);
-    margin-top: 8px;
+    margin-top: 6px;
     max-width: 620px;
   }
 
@@ -146,34 +144,34 @@
   .hero {
     background: #FFFFFF;
     border-bottom: 1px solid var(--tj-line);
-    padding: 68px 0 60px;
+    padding: 44px 0 40px;
   }
-  @media (max-width: 650px) { .hero { padding: 44px 0 42px; } }
+  @media (max-width: 650px) { .hero { padding: 30px 0 28px; } }
   .hero-kicker {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     font-family: var(--tj-font-mono);
     font-size: 11.5px;
     font-weight: 600;
     letter-spacing: 0.12em;
     color: var(--tj-brand);
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
   .hero-kicker::before {
     content: "";
-    width: 18px;
+    width: 14px;
     height: 1.5px;
     background: var(--tj-brand);
     display: block;
   }
   .hero-title {
-    font-size: clamp(26px, 6.2vw, 48px);
+    font-size: clamp(26px, 6.2vw, 44px);
     font-weight: 700;
     letter-spacing: 0.2em;
-    line-height: 1.25;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--tj-line-strong);
+    line-height: 1.2;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--tj-line);
     color: var(--tj-ink);
     white-space: nowrap;
   }
@@ -181,13 +179,13 @@
     .hero-title { font-size: clamp(22px, 6.6vw, 32px); letter-spacing: 0.12em; }
   }
   .hero-tagline {
-    font-size: 18px;
+    font-size: 17px;
     color: var(--tj-ink-2);
-    line-height: 1.8;
+    line-height: 1.75;
     max-width: 640px;
-    margin: 22px 0 28px;
+    margin: 16px 0 20px;
   }
-  @media (max-width: 650px) { .hero-tagline { font-size: 16px; } }
+  @media (max-width: 650px) { .hero-tagline { font-size: 15.5px; } }
   .hero-badges {
     display: flex;
     gap: 9px;
@@ -209,13 +207,14 @@
 
   /* ── 2. 成品展示 Showcase ────────────────────────────────────── */
   .sample-showcase {
-    padding: 76px 0;
+    padding: 48px 0;
     border-bottom: 1px solid var(--tj-line);
   }
+  @media (max-width: 650px) { .sample-showcase { padding: 36px 0; } }
   .sample-showcase-inner {
     display: grid;
-    grid-template-columns: 1fr 360px;
-    gap: 52px;
+    grid-template-columns: 1fr 356px;
+    gap: 44px;
     align-items: center;
   }
   @media (max-width: 880px) { .sample-showcase-inner { grid-template-columns: 1fr; gap: 36px; } }
@@ -435,31 +434,32 @@
   .m-nav-btn svg { width: 16px; height: 16px; }
 
   /* ── 3. 核心功能 Features ────────────────────────────────────── */
-  .features-section { padding: 76px 0; border-bottom: 1px solid var(--tj-line); }
-  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .features-section { padding: 48px 0; border-bottom: 1px solid var(--tj-line); }
+  @media (max-width: 650px) { .features-section { padding: 36px 0; } }
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   @media (max-width: 900px) { .features-grid { grid-template-columns: 1fr; } }
   .feature-card {
     background: #FFFFFF;
     border: 1px solid var(--tj-line);
     border-radius: var(--tj-radius-md);
-    padding: 24px 22px;
+    padding: 20px 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
   .feature-icon {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     border-radius: 9px;
     background: var(--tj-brand-soft);
     color: var(--tj-brand);
     display: grid;
     place-items: center;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
-  .feature-title { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.4; margin-bottom: 10px; }
-  .feature-desc { font-size: 14px; color: var(--tj-ink-2); line-height: 1.72; }
-  .micro-ui-wrap { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--tj-line); }
+  .feature-title { font-size: 17px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.4; margin-bottom: 8px; }
+  .feature-desc { font-size: 13.8px; color: var(--tj-ink-2); line-height: 1.68; }
+  .micro-ui-wrap { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--tj-line); }
   .micro-spot-card {
     display: flex;
     align-items: center;
@@ -504,14 +504,15 @@
 
   /* ── 4. 旅行海報成果展 ───────────────────────────────────────── */
   .poster-showcase-section {
-    padding: 76px 0;
+    padding: 48px 0;
     background: #FFFFFF;
     border-bottom: 1px solid var(--tj-line);
   }
+  @media (max-width: 650px) { .poster-showcase-section { padding: 36px 0; } }
   .poster-showcase-inner {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
-    gap: 44px;
+    gap: 36px;
     align-items: center;
   }
   @media (max-width: 900px) { .poster-showcase-inner { grid-template-columns: 1fr; } }
@@ -576,8 +577,9 @@
   .poster-img:hover { transform: translateY(-3px); }
 
   /* ── 5. How It Works 四步驟 ──────────────────────────────────── */
-  .how-section { padding: 76px 0; border-bottom: 1px solid var(--tj-line); }
-  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: stretch; }
+  .how-section { padding: 48px 0; border-bottom: 1px solid var(--tj-line); }
+  @media (max-width: 650px) { .how-section { padding: 36px 0; } }
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
   @media (max-width: 960px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 580px) { .steps-grid { grid-template-columns: 1fr; } }
 
@@ -585,7 +587,7 @@
     background: #FFFFFF;
     border: 1px solid var(--tj-line);
     border-radius: var(--tj-radius-md);
-    padding: 22px 20px;
+    padding: 18px 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -634,14 +636,15 @@
   .step-swatch-dots { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
   /* ── 6. 隱私與開源 Trust ─────────────────────────────────────── */
-  .trust-section { padding: 76px 0; background: #FFFFFF; border-bottom: 1px solid var(--tj-line); }
-  .trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .trust-section { padding: 48px 0; background: #FFFFFF; border-bottom: 1px solid var(--tj-line); }
+  @media (max-width: 650px) { .trust-section { padding: 36px 0; } }
+  .trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   @media (max-width: 720px) { .trust-grid { grid-template-columns: 1fr; } }
   .trust-card {
     background: var(--tj-canvas);
-    border: 1px solid var(--tj-line-strong);
+    border: 1px solid var(--tj-line);
     border-radius: var(--tj-radius-md);
-    padding: 28px 26px;
+    padding: 22px 22px;
   }
   .trust-badge-label {
     display: inline-block;
@@ -653,66 +656,67 @@
     color: #FFFFFF;
     padding: 3px 9px;
     border-radius: 5px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
-  .trust-title { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 12px; }
-  .trust-desc { font-size: 14.5px; color: var(--tj-ink-2); line-height: 1.82; }
+  .trust-title { font-size: 18.5px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 10px; }
+  .trust-desc { font-size: 14px; color: var(--tj-ink-2); line-height: 1.75; }
 
   /* ── 7. 編者的話 Story ───────────────────────────────────────── */
-  .story-section { padding: 76px 0; border-bottom: 1px solid var(--tj-line); }
+  .story-section { padding: 48px 0; border-bottom: 1px solid var(--tj-line); }
+  @media (max-width: 650px) { .story-section { padding: 36px 0; } }
   .story-box {
     max-width: 740px;
     margin: 0 auto;
     background: #FFFFFF;
     border: 1px solid var(--tj-line);
     border-radius: var(--tj-radius-lg);
-    padding: 40px 38px;
+    padding: 28px 30px;
   }
-  @media (max-width: 560px) { .story-box { padding: 28px 22px; } }
+  @media (max-width: 560px) { .story-box { padding: 22px 18px; } }
   .story-title {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
     letter-spacing: -0.02em;
-    margin-bottom: 20px;
-    padding-bottom: 14px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
     border-bottom: 1px solid var(--tj-line);
   }
-  .story-body p { font-size: 15px; color: var(--tj-ink-2); line-height: 1.85; margin-bottom: 15px; }
-  .story-sign-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--tj-line); }
+  .story-body p { font-size: 14.5px; color: var(--tj-ink-2); line-height: 1.78; margin-bottom: 12px; }
+  .story-sign-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--tj-line); }
   .story-mark { color: var(--tj-brand); display: inline-flex; }
   .story-sign { font-size: 13.5px; color: var(--tj-ink-3); }
 
   /* ── 8. CTA & 近期更新 (CTA 維持置中 G19) ─────────────────────── */
-  .cta-section { padding: 72px 0 48px; text-align: center; }
+  .cta-section { padding: 48px 0 36px; text-align: center; }
   .cta-btn {
     display: inline-block;
     background: var(--tj-brand);
     color: #FFFFFF;
-    padding: 15px 40px;
-    font-size: 18px;
+    padding: 14px 36px;
+    font-size: 17px;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-decoration: none;
     border-radius: var(--tj-radius-sm);
     transition: background var(--tj-dur-fast) var(--tj-ease);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .cta-btn:hover { background: var(--tj-brand-hover); }
   .cta-sub { font-size: 13.5px; color: var(--tj-ink-3); }
 
   .updates {
     max-width: 740px;
-    margin: 42px auto 0;
-    padding: 24px 28px;
+    margin: 28px auto 0;
+    padding: 20px 24px;
     background: #FFFFFF;
     border: 1px solid var(--tj-line);
     border-radius: var(--tj-radius-md);
     text-align: left;
   }
   .updates h3 {
-    font-size: 16.5px;
+    font-size: 16px;
     font-weight: 700;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -724,26 +728,26 @@
     border-radius: 50%;
     background: var(--tj-brand);
   }
-  .upd { display: grid; grid-template-columns: 104px 1fr; gap: 14px; padding: 13px 0; border-top: 1px solid var(--tj-line); }
+  .upd { display: grid; grid-template-columns: 104px 1fr; gap: 14px; padding: 11px 0; border-top: 1px solid var(--tj-line); }
   .upd time { white-space: nowrap; font-family: var(--tj-font-mono); font-size: 12px; color: var(--tj-ink-3); padding-top: 3px; }
-  .upd-title { font-size: 15px; font-weight: 700; color: var(--tj-ink); line-height: 1.45; }
-  .upd-desc { font-size: 13.5px; color: var(--tj-ink-2); line-height: 1.7; margin-top: 3px; }
+  .upd-title { font-size: 14.5px; font-weight: 700; color: var(--tj-ink); line-height: 1.45; }
+  .upd-desc { font-size: 13.5px; color: var(--tj-ink-2); line-height: 1.65; margin-top: 2px; }
   @media (max-width: 520px) {
     .upd { grid-template-columns: 1fr; gap: 3px; }
-    .updates { padding: 20px 18px; }
+    .updates { padding: 18px 16px; }
   }
 
   /* ── Colophon Footer ─────────────────────────────────────────── */
   .colophon {
-    padding: 32px 0 40px;
+    padding: 24px 0 30px;
     border-top: 1px solid var(--tj-line);
     font-size: 12.5px;
     color: var(--tj-ink-3);
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 12px 20px;
-    margin-top: 36px;
+    gap: 10px 20px;
+    margin-top: 24px;
   }
 </style>
 </head>
@@ -791,7 +795,7 @@
 <section class="sample-showcase">
   <div class="wrapper sample-showcase-inner">
     <div>
-      <h2 class="sample-headline">把行程變成手機桌面上的小本子</h2>
+      <h2 class="sample-headline">加到手機桌面，跟旅伴共享同一份行程</h2>
       <p class="sample-body">
         照著四個步驟做，就能把行程放進手機桌面，打開就像一般 App。把連結傳給旅伴就能一起看，裡面有每日時間軸、Google 地圖導航、航班住宿，以及清單裡的打包與購物項目；需要多人同步時，開進階版就能加上即時記帳和集合倒數。
       </p>
@@ -807,7 +811,7 @@
     <!-- Design System v1.0 互動手機預覽（保留原始東北賞櫻文案） -->
     <div class="phone-col">
       <div class="phone-theme-bar">
-        <span class="phone-theme-lbl" id="phoneThemeName">藍釉青瓷</span>
+        <span class="phone-theme-lbl" id="phoneThemeName">靛藍</span>
         <div class="phone-theme-dots" id="phoneThemeDots" aria-label="切換 7 款行程主題色"></div>
       </div>
 
@@ -917,8 +921,8 @@
   <div class="wrapper">
     <div class="section-header">
       <div class="section-eyebrow">核心功能</div>
-      <h2 class="section-title">出國現場最常遇到的幾件小事</h2>
-      <p class="section-desc">找路、找車位、查天氣，都留在同一個畫面裡處理。</p>
+      <h2 class="section-title">查路線、看天氣、找車位，都在行程頁裡直接完成</h2>
+      <p class="section-desc">不用在文件、地圖和群組之間來回切換。</p>
     </div>
 
     <div class="features-grid">
@@ -927,7 +931,7 @@
           <div class="feature-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           </div>
-          <h3 class="feature-title">點一下就開導航，不用現場複製地址</h3>
+          <h3 class="feature-title">點一下景點直接開導航，不用現場複製地址</h3>
           <p class="feature-desc">事先把 Google 地圖連結貼進景點，到了當地點一下直接開地圖導航。</p>
         </div>
         <div class="micro-ui-wrap">
@@ -971,7 +975,7 @@
           <div class="feature-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
           </div>
-          <h3 class="feature-title">自駕直接搜附近停車場，不用打外文</h3>
+          <h3 class="feature-title">自駕直接搜景點附近停車場，不用打外文</h3>
           <p class="feature-desc">快到景點時點一下停車鈕，會用當地語言搜尋景點附近的停車場，不用現場切鍵盤打字。</p>
         </div>
         <div class="micro-ui-wrap">
@@ -1027,7 +1031,7 @@
   <div class="wrapper">
     <div class="section-header">
       <div class="section-eyebrow">製作流程</div>
-      <h2 class="section-title">四個步驟，大概 10 分鐘能做完</h2>
+      <h2 class="section-title">四個步驟，10 分鐘建立你的專屬行程網頁</h2>
       <p class="section-desc">不用學新工具，把原本排好的筆記直接轉成行程頁。</p>
     </div>
 
@@ -1110,7 +1114,7 @@
   <div class="wrapper">
     <div class="section-header">
       <div class="section-eyebrow">Trust &amp; Open Source</div>
-      <h2 class="section-title">隱私與開源</h2>
+      <h2 class="section-title">行程不存伺服器，程式碼完全開源</h2>
       <p class="section-desc">一個人做來自己用的小工具，重點只有兩件。</p>
     </div>
 
@@ -1167,7 +1171,7 @@
     <div>
       <a href="./generator/" class="cta-btn">翻 開 手 帖 →</a>
     </div>
-    <div class="cta-sub">四個步驟，大概 10 分鐘能做完，不用註冊</div>
+    <div class="cta-sub">不用註冊，10 分鐘做出你的第一份行程網頁</div>
 
     <!-- 近期更新：最新 3 則直接顯示，第 4 則起放進下方 <details>（新的加在最上面） -->
     <div class="updates">
@@ -1192,13 +1196,13 @@
 
 <script>
   const THEMES = [
-    { key: 'cobalt',     name: '藍釉青瓷', strong: '#234582' },
-    { key: 'viridian',   name: '深松青瓷', strong: '#1E4644' },
-    { key: 'terracotta', name: '陶土赤釉', strong: '#B34734' },
-    { key: 'sage',       name: '鼠尾草釉', strong: '#3F6345' },
-    { key: 'rose',       name: '暮梅玫瑰', strong: '#8E435A' },
-    { key: 'ochre',      name: '暖金琥珀', strong: '#8F6016' },
-    { key: 'hydrangea',  name: '紫陽青霧', strong: '#534A87' }
+    { key: 'cobalt',     name: '靛藍',   strong: '#234582' },
+    { key: 'viridian',   name: '墨綠',   strong: '#1E4644' },
+    { key: 'terracotta', name: '磚紅',   strong: '#B34734' },
+    { key: 'sage',       name: '草綠',   strong: '#3F6345' },
+    { key: 'rose',       name: '玫瑰粉', strong: '#8E435A' },
+    { key: 'ochre',      name: '琥珀黃', strong: '#8F6016' },
+    { key: 'hydrangea',  name: '藤紫',   strong: '#534A87' }
   ];
 
   const dotsHtml = THEMES.map((t, i) =>
