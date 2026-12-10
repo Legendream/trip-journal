@@ -148,17 +148,24 @@ test('1-10b 內部旗標不流進匯出設定檔（unsure、withUnknown）', () 
 // ── 1-2、1-3：規則 7（沒分組跟改前一樣）──────────────────────────
 // 3-1：匯出一律多了 members[].id（2026-10-10 定案）；拿掉它以後要與改前基準一字不差
 const stripMemberIds = txt => { const c = JSON.parse(txt); c.members.forEach(m => delete m.id); return JSON.stringify(c, null, 2) + '\n'; };
-test('3-1 沒分組：schema-example.json 匯入→匯出，拿掉 members[].id 後與改前基準一字不差（AI 匯入的景點圖示依分類正規化除外）；每位成員都有 id', () => {
+test('3-1 沒分組：schema-example.json 匯入→匯出，拿掉 members[].id 後與改前基準一字不差（AI 匯入的景點圖示正規化與新版預設主題除外）；每位成員都有 id', () => {
   const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'gt-'));
   capture(path.join(root, 'generator/generator-app.js'), tmp);
   // 2026-11-13 activity-icons I2：AI 匯入時，分類清單以外的景點圖示換成 📍（刻意改動）；還原設定檔不受影響
+  // 2026-12-11 Design System v1.0：AI 匯入預設主題從舊赭紅改為藍釉青瓷（刻意改動）；還原舊設定檔不受影響
   const g = loadGenerator();
-  const normIcons = txt => { const c = JSON.parse(txt); (c.days || []).forEach(d => (d.acts || []).forEach(a => { a.icon = g.run(`normalizeAiIcon(${JSON.stringify(a.icon)})`); })); return JSON.stringify(c, null, 2) + '\n'; };
+  const defTheme = JSON.parse(JSON.stringify(g.run('THEMES[0]')));
+  const normAiImport = txt => {
+    const c = JSON.parse(txt);
+    (c.days || []).forEach(d => (d.acts || []).forEach(a => { a.icon = g.run(`normalizeAiIcon(${JSON.stringify(a.icon)})`); }));
+    Object.assign(c.meta, { themeColor: defTheme.color, themeAccent: defTheme.accent, themeLight: defTheme.light, bgColor: defTheme.bg, bgPale: defTheme.pale });
+    return JSON.stringify(c, null, 2) + '\n';
+  };
   for (const f of ['schema-example.export.json', 'schema-example.ai-import.export.json']) {
     const now = fs.readFileSync(path.join(tmp, f), 'utf8');
     JSON.parse(now).members.forEach(m => assert.ok(m.id, f + '：成員沒有 id'));
     const base = fs.readFileSync(path.join(FIX, f), 'utf8');
-    const expected = f.includes('ai-import') ? normIcons(base) : base;
+    const expected = f.includes('ai-import') ? normAiImport(base) : base;
     assert.strictEqual(stripMemberIds(now), expected, f + ' 與基準不同');
   }
 });

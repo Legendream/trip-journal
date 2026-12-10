@@ -11,45 +11,46 @@
 <script src="generator-template.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../docs/design-system/tokens.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    /* Editorial palette — warm paper + terracotta accent */
-    --paper: #f6f0e3;
-    --paper-deep: #ede5d2;
-    --paper-light: #faf6ec;
-    --card: #fbf6e9;
-    --ink: #1c1815;
-    --ink-2: #5a5247;
-    --ink-3: #9a8f7e;
-    --ink-4: #b8b0a0;
-    --rule: #d8cfb8;
-    --rule-soft: #e6dfc9;
-    --line: #d8cfb8;          /* alias for legacy selectors */
-    --line-2: #e6dfc9;        /* alias */
-    --bg: var(--paper);       /* alias */
-    --bg-2: var(--paper-deep);/* alias */
-    --accent: #a8362f;        /* terracotta red */
-    --accent-2: #c75c54;
-    --accent-soft: #faecea;   /* very pale terracotta wash */
-    --accent-line: #e8c8c4;
-    --accent-bg: #faecea;
-    --accent-pale: #f3d8d4;
-    --ok: #4a6b3a;
-    --ok-soft: #ecf0e2;
-    --warn: #8a6a1f;
-    --warn-soft: #f5edd6;
-    --err: #a8362f;
-    --err-soft: #f9e7e4;
-    --radius: 4px;
-    --radius-lg: 6px;
-    --shadow-sm: 0 1px 0 rgba(28,24,21,.04);
-    --shadow: 0 2px 0 rgba(28,24,21,.05);
-    --font-serif: "Noto Serif TC", "Songti TC", "Source Han Serif TC", serif;
-    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue",
-                 "PingFang TC", "Noto Sans CJK TC", sans-serif;
-    --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+    /* Design System v1.0 — Daylight White-Paper Workbench + Ceramic Cobalt */
+    --paper: #F6F6F4;
+    --paper-deep: #EEEEEA;
+    --paper-light: #FFFFFF;
+    --card: #FFFFFF;
+    --ink: #14171A;
+    --ink-2: #525962;
+    --ink-3: #89919B;
+    --ink-4: #B4BAC2;
+    --rule: #E3E5E7;
+    --rule-soft: #ECEEEF;
+    --line: #E3E5E7;
+    --line-2: #ECEEEF;
+    --bg: var(--paper);
+    --bg-2: var(--paper-deep);
+    --bg-pale: #F6F6F4;
+    --accent: #234582;        /* Ceramic Cobalt */
+    --accent-2: #1A3566;
+    --accent-soft: #EBF0FA;
+    --accent-line: #C7D6EE;
+    --accent-bg: #EBF0FA;
+    --accent-pale: #DCE6F5;
+    --ok: #236B4E;
+    --ok-soft: #E9F5EF;
+    --warn: #9E6312;
+    --warn-soft: #FDF5E4;
+    --err: #B33A2E;
+    --err-soft: #FDECEB;
+    --radius: 8px;
+    --radius-lg: 14px;
+    --shadow-sm: none;
+    --shadow: none;
+    --font-serif: var(--tj-font-sans);
+    --font-sans: var(--tj-font-sans);
+    --font-mono: var(--tj-font-mono);
     /* ── Type scale（全站字體階層；功能性閱讀文字一律 ≥ Fine 15px） ── */
     --fs-h1:   38px;  /* 步驟大標 */
     --fs-h2:   23px;  /* 卡片／區塊標題 */
@@ -1585,6 +1586,320 @@
     .nav-hint em { display: none; }
     .nav-actions .btn { padding: 8px 14px; font-size: var(--fs-fine); }
   }
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     Design System v1.0 Workbench Refinements (Calm White-Paper Workbench)
+     ═══════════════════════════════════════════════════════════════════════ */
+  body {
+    background: var(--tj-canvas);
+    background-image: none;
+  }
+  /* Remove retro paper margin rules & ornamental flourishes (and .mountain-band) */
+  body::before, body::after,
+  .masthead-birds, .mountain-band, .fleuron-row, .panel-head .sprig {
+    display: none !important;
+  }
+  .act-row2 .map-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    color: var(--tj-ink-3);
+    flex-shrink: 0;
+  }
+  .map-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .ui-ico {
+    display: inline-block;
+    vertical-align: -2px;
+    flex-shrink: 0;
+  }
+
+  /* Crisp modern topbar */
+  .topbar {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--tj-line);
+    padding: 10px 28px;
+  }
+  .topbar-actions { margin-top: 2px; }
+  .topbar-inner { align-items: center; }
+  .masthead-home-link { gap: 12px; }
+  .masthead-mark {
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    border-radius: 9px;
+    background: var(--tj-brand);
+    color: #FFFFFF;
+  }
+  .masthead-kicker {
+    font-family: var(--tj-font-mono);
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--tj-brand);
+    margin-bottom: 3px;
+  }
+  .masthead-title {
+    font-family: var(--tj-font-sans);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+  .masthead-edition {
+    font-family: var(--tj-font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    margin-bottom: 4px;
+  }
+  .masthead-doctitle {
+    font-family: var(--tj-font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .masthead-doctitle.empty { font-style: normal; }
+  .save-indicator {
+    font-family: var(--tj-font-sans);
+    font-style: normal;
+    font-size: 13px;
+  }
+
+  /* Clean dropdown & toast (no brutalist sharp shadows) */
+  .menu-pop {
+    background: #FFFFFF;
+    border: 1px solid var(--tj-line-strong);
+    border-radius: 11px;
+    box-shadow: 0 10px 28px rgba(20, 23, 26, 0.08);
+    padding: 6px;
+  }
+  .menu-item { border-radius: 7px; }
+  .menu-section { font-family: var(--tj-font-mono); font-size: 11px; letter-spacing: 0.06em; }
+  .toast {
+    background: var(--tj-ink);
+    color: #FFFFFF;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 32px rgba(20, 23, 26, 0.18);
+  }
+  .toast .toast-title, .toast-action-btn { font-family: var(--tj-font-sans); border-radius: 7px; }
+
+  /* Stepper — crisp mono numerals, never clipped under topbar */
+  .stepper {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--tj-line);
+    box-shadow: none;
+    padding: 12px 28px;
+    position: relative;
+    top: auto;
+  }
+  .step-circle {
+    font-family: var(--tj-font-mono);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .step-circle::after { height: 2px; margin-top: 4px; }
+  .step-label {
+    font-family: var(--tj-font-sans);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  /* Panel headings & white-paper cards */
+  .panel-head { text-align: left; padding: 0 0 16px; border-bottom: 1px solid var(--tj-line); margin-bottom: 22px; }
+  .panel-title {
+    font-family: var(--tj-font-sans);
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  .panel-desc { font-style: normal; color: var(--tj-ink-2); }
+
+  .card {
+    background: #FFFFFF;
+    border: 1px solid var(--tj-line);
+    border-radius: var(--tj-radius-lg);
+    box-shadow: none;
+  }
+  .card::before { display: none; }
+  .card-title {
+    font-family: var(--tj-font-sans);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .card-desc, .hint { font-style: normal; }
+
+  /* Inputs, selects, textareas & buttons */
+  input[type="text"], input[type="time"], input[type="number"], select, textarea {
+    background: #FFFFFF;
+    border: 1px solid var(--tj-line-strong);
+    border-radius: var(--tj-radius-sm);
+    font-family: var(--tj-font-sans);
+    transition: border-color var(--tj-dur-fast), box-shadow var(--tj-dur-fast);
+  }
+  input[type="text"]:focus, input[type="time"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--tj-brand);
+    box-shadow: 0 0 0 3px var(--tj-brand-soft);
+  }
+  .btn {
+    border-radius: var(--tj-radius-sm);
+    font-family: var(--tj-font-sans);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .btn-primary {
+    background: var(--tj-brand);
+    border-color: var(--tj-brand);
+    color: #FFFFFF;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--tj-brand-hover);
+    border-color: var(--tj-brand-hover);
+  }
+  .btn-secondary {
+    background: #FFFFFF;
+    border: 1px solid var(--tj-line-strong);
+    color: var(--tj-ink);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--tj-canvas);
+    border-color: var(--tj-ink);
+  }
+
+  /* Path tabs, Checklist subtabs & Segmented Switcher */
+  .path-tabs, .checklist-subtabs {
+    border: 1px solid var(--tj-line-strong);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+    background: var(--tj-canvas);
+  }
+  .path-tab, .checklist-subtab {
+    border: none;
+    border-right: none;
+    border-radius: 9px;
+    font-family: var(--tj-font-sans);
+    background: transparent;
+    color: var(--tj-ink-2);
+  }
+  .path-tab:hover, .checklist-subtab:hover {
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--tj-ink);
+  }
+  .path-tab.active, .checklist-subtab.active {
+    background: var(--tj-brand);
+    color: #FFFFFF;
+  }
+  .path-tab.active:hover, .checklist-subtab.active:hover {
+    background: var(--tj-brand);
+    color: #FFFFFF;
+  }
+  .path-tab .tab-sub { color: var(--tj-ink-3); }
+  .path-tab.active .tab-sub { color: rgba(255, 255, 255, 0.85); }
+  .seg-tab {
+    border-radius: 12px;
+    font-family: var(--tj-font-sans);
+  }
+  .seg-tab.active {
+    background: var(--tj-brand-soft);
+    border-color: var(--tj-brand);
+    box-shadow: none;
+  }
+  .seg-tab-title { font-family: var(--tj-font-sans); font-weight: 700; }
+
+  /* Step 3: Two-tone mineral swatch cards & soft-flat solid preview */
+  .theme-card {
+    background: #FFFFFF;
+    border: 1px solid var(--tj-line);
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 0;
+  }
+  .theme-card.active {
+    border-color: var(--tj-ink);
+    box-shadow: 0 0 0 1px var(--tj-ink);
+  }
+  .theme-card-preview {
+    height: 52px;
+    border-radius: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .theme-card-label {
+    font-family: var(--tj-font-sans);
+    font-weight: 600;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    text-align: center;
+  }
+  .theme-preview {
+    border: 1px solid var(--tj-line-strong);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #FFFFFF;
+    box-shadow: none;
+  }
+  .tp-header {
+    margin: 14px 14px 10px;
+    border-radius: 13px;
+    padding: 16px 18px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .tp-title {
+    font-family: var(--tj-font-sans);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .tp-pill {
+    font-family: var(--tj-font-mono);
+    background: rgba(255, 255, 255, 0.78);
+    color: inherit;
+    border-radius: 999px;
+  }
+  .tp-nav {
+    background: #FFFFFF;
+    border-top: 1px solid var(--tj-line);
+  }
+
+  /* Bottom navigation bar */
+  .nav-bar {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--tj-line);
+  }
+
+  /* Screenshot note camera icon */
+  .ai-screenshot-note {
+    background: var(--tj-canvas);
+    border: 1px solid var(--tj-line);
+    border-radius: 10px;
+  }
+  .ai-screenshot-note .scr-emoji {
+    color: var(--tj-brand);
+    display: inline-flex;
+    align-items: center;
+    padding-top: 2px;
+  }
+
+  @media (max-width: 600px) {
+    .topbar { padding: 11px 16px; }
+    .masthead-mark { width: 32px; height: 32px; padding: 5px; }
+    .masthead-title { font-size: 17px; letter-spacing: 0.06em; }
+    .stepper { top: 61px; padding: 10px 16px; }
+  }
+  @media (max-width: 420px) {
+    .masthead-title { font-size: 15.5px; letter-spacing: 0.04em; }
+    .masthead-kicker { display: none; }
+    .stepper { top: 55px; }
+  }
 </style>
 </head>
 <body>
@@ -1634,18 +1949,6 @@
       </div>
     </div>
   </div>
-</div>
-
-<!-- Mountain band, decorative -->
-<div class="mountain-band" aria-hidden="true">
-  <svg viewBox="0 0 200 60" preserveAspectRatio="xMidYMid meet">
-    <path d="M0 60 L30 32 L42 42 L62 18 L78 30 L92 22 L114 44 L138 14 L160 38 L180 28 L200 50 L200 60 Z"
-      fill="none" stroke="#5a5247" stroke-width="1.1" stroke-linejoin="round"/>
-    <path d="M0 60 L30 32 L42 42 L62 18 L78 30 L92 22 L114 44 L138 14 L160 38 L180 28 L200 50 L200 60 Z"
-      fill="#5a5247" opacity="0.06"/>
-    <path d="M58 22 L62 18 L66 22 Z M134 18 L138 14 L142 18 Z" fill="#5a5247" opacity="0.5"/>
-    <circle id="mountain-sun" cx="20" cy="24" r="9" fill="none" stroke="#5a5247" stroke-width="0.7" opacity="0.4"/>
-  </svg>
 </div>
 
 <input type="file" id="import-progress-input" accept=".json,application/json" style="display:none" onchange="importProgress(event)">
@@ -1728,7 +2031,7 @@
           <span style="font-size:var(--fs-fine);color:var(--ink-3);text-decoration:underline;cursor:pointer;" onclick="togglePromptPreview()">▸ 先看看指令內容</span>
         </div>
         <div class="ai-screenshot-note">
-          <span class="scr-emoji">📸</span>
+          <span class="scr-emoji" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
           <span><strong>有機票或訂房截圖？</strong>送出指令後，直接把截圖貼進同一個 AI 對話——AI 會自動抓出班機時刻與訂位代號，省下手打時間。</span>
         </div>
         <div id="prompt-preview" style="display:none;margin-top:10px;">
@@ -1968,11 +2271,11 @@
     <div class="card-title">主題色</div>
     <div class="card-desc">點一下就套用。</div>
     <div class="theme-cards" id="theme-cards" style="margin-top:16px;"></div>
-    <input type="hidden" id="f-theme-color" value="#a8362f">
-    <input type="hidden" id="f-theme-accent" value="#c45a4f">
-    <input type="hidden" id="f-theme-light" value="#e3a89c">
-    <input type="hidden" id="f-bg-color" value="#faf2ec">
-    <input type="hidden" id="f-bg-pale" value="#f3e3d8">
+    <input type="hidden" id="f-theme-color" value="#234582">
+    <input type="hidden" id="f-theme-accent" value="#1A3566">
+    <input type="hidden" id="f-theme-light" value="#8BA7D6">
+    <input type="hidden" id="f-bg-color" value="#F6F6F4">
+    <input type="hidden" id="f-bg-pale" value="#DCE6F5">
   </div>
 
   <div class="card">
@@ -1980,7 +2283,7 @@
     <div class="card-desc">用你填的旅程名稱、日期和成員顯示。</div>
     <div class="theme-preview" style="margin-top:16px;">
       <div class="tp-header" id="tp-header">
-        <div class="tp-title" id="tp-title">✈️ 我的旅程</div>
+        <div class="tp-title" id="tp-title">我的旅程</div>
         <div class="tp-sub" id="tp-sub"></div>
         <div class="tp-pills">
           <span class="tp-pill" id="tp-date"></span>

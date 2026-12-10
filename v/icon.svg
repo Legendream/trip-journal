@@ -1,15 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Paper background -->
-  <rect width="512" height="512" fill="#f6f0e3"/>
-  <!-- Subtle outer border -->
-  <rect x="18" y="18" width="476" height="476" rx="8" fill="none" stroke="#d8cfb8" stroke-width="1.5" opacity="0.7"/>
-  <!-- 品牌圖記「飛鳥與手帖」：與產生器頂部 .masthead-mark 同一圖形，置中於 (256,256) -->
-  <g transform="translate(256 256) scale(7.3)" fill="none" stroke="#a8362f" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Design System v1.0: 深釉藍 Ceramic Cobalt (#234582) 圓角方形底 -->
+  <rect width="512" height="512" rx="112" fill="#234582"/>
+  <!-- 品牌圖記「飛鳥與手帖」（G20）：純白線條置中 -->
+  <g transform="translate(256 260) scale(7.2)" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
     <!-- 飛鳥 -->
-    <path d="M-15 -9 Q-7.5 -20 0 -12 Q7.5 -20 15 -9" stroke-width="4.2"/>
+    <path d="M-15 -10 Q-7.5 -21 0 -13 Q7.5 -21 15 -10" stroke-width="4.2"/>
     <!-- 翻開的手帖 -->
-    <path d="M-22 9 Q-11 3 0 9 Q11 3 22 9 V20 Q11 14 0 20 Q-11 14 -22 20 Z" stroke-width="3.6"/>
+    <path d="M-22 8 Q-11 2 0 8 Q11 2 22 8 V19 Q11 13 0 19 Q-11 13 -22 19 Z" stroke-width="3.8"/>
     <!-- 書脊 -->
-    <path d="M0 9 V20" stroke-width="3.6"/>
+    <path d="M0 8 V19" stroke-width="3.6"/>
   </g>
 </svg>

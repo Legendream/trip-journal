@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-26 -26 52 52">
-  <!-- 瀏覽器分頁用的小尺寸品牌圖記：線條加粗、省略書脊，16px 也看得出鳥和書 -->
-  <g fill="none" stroke="#a8362f" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-15 -9 Q-7.5 -20 0 -12 Q7.5 -20 15 -9" stroke-width="5.6"/>
-    <path d="M-22 9 Q-11 3 0 9 Q11 3 22 9 V20 Q11 14 0 20 Q-11 14 -22 20 Z" stroke-width="4.8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 瀏覽器分頁小尺寸品牌圖記（G20）：深釉藍圓角實底＋加粗純白飛鳥與手帖，淺色／深色分頁皆清晰 -->
+  <rect width="64" height="64" rx="15" fill="#234582"/>
+  <g transform="translate(32 33) scale(0.92)" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-14 -10 Q-7 -20 0 -12 Q7 -20 14 -10" stroke-width="5.4"/>
+    <path d="M-20 8 Q-10 2 0 8 Q10 2 20 8 V19 Q10 13 0 19 Q-10 13 -20 19 Z" stroke-width="4.8"/>
   </g>
 </svg>

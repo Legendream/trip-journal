@@ -116,32 +116,23 @@ let state = {
     'f-region': '日本',        // 目的地地區 → 決定停車場搜尋用詞（駐車場/停車場/…）
     'f-pin': '', 'f-storage-prefix': '',
     'f-firebase': '',
-    'f-theme-color': '#a8362f', 'f-theme-accent': '#c45a4f',
-    'f-theme-light': '#e3a89c', 'f-bg-color': '#faf2ec', 'f-bg-pale': '#f3e3d8',
+    'f-theme-color': '#234582', 'f-theme-accent': '#1A3566',
+    'f-theme-light': '#8BA7D6', 'f-bg-color': '#F6F6F4', 'f-bg-pale': '#DCE6F5',
   },
 };
 
-// 和の色 — Japanese traditional palette, low chroma, paper-friendly.
-// Each row tested for white-text-on-color legibility (used in deployed app's PIN overlay gradient).
-// References: shudei / matcha / asagi / sakura / konjō / rikyū from 日本の伝統色 dictionaries.
-// name = 易懂中文主名（卡片大字）；wa = 對應的正式日本傳統色名（小字副標）
-// 註：原本「朱泥赭/淺蔥青/紺青藍…」非正式和色名（多為和色字根外掛顏色字、
-//     且「朱泥」其實是陶土名），使用者反應困惑，故改為易懂主名＋正式和色副標。
+// Design System v1.0 — 7 款礦物實色主題對（一淺一深配對，全數通過 WCAG AA ≥ 4.5:1 對比檢核）
+// color = 深飽和實色（選中膠囊、按鈕、圓點、分享海報表頭）
+// pale  = 柔和實色平塗（手機 App 頂部摘要卡、淡底標籤）
+// ink   = 柔和實色上的高對比深色字
 const THEMES = [
-  // 朱色 shuiro — vermilion terracotta，和 generator 主色同調、預設選項
-  { name: '赭紅',     wa: '朱色',   color: '#a8362f', accent: '#c45a4f', light: '#e3a89c', bg: '#faf2ec', pale: '#f3e3d8' },
-  // 抹茶色 matcha — muted matcha green
-  { name: '抹茶綠',   wa: '抹茶色', color: '#5d7242', accent: '#7d8f5d', light: '#b5c193', bg: '#f3f2e6', pale: '#e2e3c8' },
-  // 浅葱色 asagi — Edo 期常見的淺青（藍綠調）
-  { name: '湖水綠',   wa: '浅葱色', color: '#2e6e72', accent: '#4f9094', light: '#94b8b9', bg: '#edf3f2', pale: '#d4e1de' },
-  // 桜色 sakura — 櫻花粉
-  { name: '櫻花粉',   wa: '桜色',   color: '#a6586a', accent: '#c87d8a', light: '#e3b6bb', bg: '#faf0ee', pale: '#f1d8da' },
-  // 紺青 konjō — deep ink-navy blue，明治文人色
-  { name: '靛藍',     wa: '紺青',   color: '#2c456c', accent: '#4d6791', light: '#92a4c2', bg: '#ecf0f6', pale: '#d4dde9' },
-  // 藤色 fuji — muted wisteria purple
-  { name: '藤紫',     wa: '藤色',   color: '#6a5897', accent: '#8a7ab2', light: '#b8aed1', bg: '#f0eef6', pale: '#ddd8e8' },
-  // 山吹色 yamabuki — warm ochre / kerria yellow
-  { name: '琥珀黃',   wa: '山吹色', color: '#b8842a', accent: '#d4a04c', light: '#e8c98a', bg: '#f7f0dd', pale: '#ecdcb6' },
+  { name: '靛藍',   wa: 'Cobalt',    color: '#234582', accent: '#1A3566', light: '#8BA7D6', bg: '#F6F6F4', pale: '#DCE6F5', ink: '#122446' },
+  { name: '墨綠',   wa: 'Viridian',  color: '#1E4644', accent: '#143230', light: '#7EA8A5', bg: '#F6F6F4', pale: '#D7E7E4', ink: '#112B2A' },
+  { name: '磚紅',   wa: 'Terracotta',color: '#B34734', accent: '#8F3626', light: '#DE9282', bg: '#F6F6F4', pale: '#F4DDD7', ink: '#471B13' },
+  { name: '草綠',   wa: 'Sage',      color: '#3F6345', accent: '#2E4B33', light: '#8FB295', bg: '#F6F6F4', pale: '#DCEADB', ink: '#1D3321' },
+  { name: '玫瑰粉', wa: 'Rose',      color: '#8E435A', accent: '#6E3144', light: '#CE8FA3', bg: '#F6F6F4', pale: '#F2DCE3', ink: '#421926' },
+  { name: '琥珀黃', wa: 'Ochre',     color: '#8F6016', accent: '#704A0E', light: '#D4AD66', bg: '#F6F6F4', pale: '#F3E5C5', ink: '#3D2808' },
+  { name: '藤紫',   wa: 'Hydrangea', color: '#534A87', accent: '#3E3769', light: '#9E96C9', bg: '#F6F6F4', pale: '#E3DFF4', ink: '#241F42' },
 ];
 
 // 目的地地區 → 當地「停車場」用詞（解決日本要搜「駐車場」才有資料的痛點）
@@ -314,23 +305,19 @@ function updateSunPosition() {
   const sun = document.getElementById('mountain-sun');
   if (!sun) return;
   const step = state.step || 0;
-  const total = (typeof STEPS !== 'undefined' && STEPS.length) ? STEPS.length - 1 : 4;
+  const total = (typeof STEPS !== 'undefined' && STEPS.length) ? STEPS.length - 1 : 3;
   const progress = Math.max(0, Math.min(1, step / total));    // 0..1
-  // Horizontal: 20 → 180 in viewBox(0 0 200 60)
-  const cx = 20 + progress * 160;
-  // Vertical arc: sin curve, peaks at progress=0.5 (smaller y = higher in SVG)
-  const cy = 24 - 12 * Math.sin(progress * Math.PI);
-  // Opacity peaks at noon for a「正午」感
-  const op = 0.32 + 0.32 * Math.sin(progress * Math.PI);
-  // Stroke colour: 黎明的灰墨 → 正午溫暖 → 夕陽朱紅
-  let stroke = '#5a5247';
-  if (progress <= 0.4)        stroke = '#5a5247';                // dawn ink
-  else if (progress < 0.6)    stroke = '#a8362f';                // noon terracotta
-  else                         stroke = '#a8362f';                // sunset, same warm tone
+  // Horizontal: 42 → 870 in viewBox(0 0 920 34), aligned above steps 01–04
+  const cx = 42 + progress * 828;
+  // Vertical arc: sin curve, peaks at progress=0.5 (y=9 at noon, y=21 at horizon)
+  const cy = 21 - 12 * Math.sin(progress * Math.PI);
+  const op = 0.78 + 0.22 * Math.sin(progress * Math.PI);
+  // Deep Cobalt spectrum: dawn sky-cobalt → noon Cobalt → dusk deep Cobalt
+  const fill = progress <= 0.34 ? '#4A6FA5' : (progress < 0.7 ? '#234582' : '#1A3566');
   sun.setAttribute('cx', cx.toFixed(1));
   sun.setAttribute('cy', cy.toFixed(1));
   sun.setAttribute('opacity', op.toFixed(2));
-  sun.setAttribute('stroke', stroke);
+  sun.setAttribute('fill', fill);
 }
 
 function renderStepper() {
@@ -1151,11 +1138,11 @@ function extractLegacyConfig(html) {
       durationPill: pick(/\d+\s*天\s*\d+\s*夜/),
       peoplePill: pick(/\d+\s*人同行/) || pick(/\d+\s*人/),
       pin: (html.match(/(?:TRIP_)?PIN\w*\s*=\s*["'](\d{3,6})["']/) || [])[1] || '',
-      themeColor: _legacyColor(html, ['accent', 'pink', 'main'], '#a8362f'),
-      themeAccent: _legacyColor(html, ['pink-2', 'accent-2'], '#c45a4f'),
-      themeLight: _legacyColor(html, ['pink-3', 'accent-3'], '#e3a89c'),
-      bgColor: _legacyColor(html, ['pink-bg', 'bg'], '#faf2ec'),
-      bgPale: _legacyColor(html, ['pink-pale', 'bg-pale'], '#f3e3d8'),
+      themeColor: _legacyColor(html, ['accent', 'pink', 'main'], '#234582'),
+      themeAccent: _legacyColor(html, ['pink-2', 'accent-2'], '#1A3566'),
+      themeLight: _legacyColor(html, ['pink-3', 'accent-3'], '#8BA7D6'),
+      bgColor: _legacyColor(html, ['pink-bg', 'bg'], '#F6F6F4'),
+      bgPale: _legacyColor(html, ['pink-pale', 'bg-pale'], '#DCE6F5'),
     },
     firebase: {},
     members: parseJsVar(html, 'MEMBERS') || [],
@@ -1208,11 +1195,11 @@ function importLoadedConfig(cfg) {
     guessRegion(JSON.stringify(cfg.days || [])) || '日本';
   state.fields['f-pin'] = m.pin || '';
   state.fields['f-storage-prefix'] = m.storagePrefix || '';
-  state.fields['f-theme-color'] = m.themeColor || '#a8362f';
-  state.fields['f-theme-accent'] = m.themeAccent || '#c45a4f';
-  state.fields['f-theme-light'] = m.themeLight || '#e3a89c';
-  state.fields['f-bg-color'] = m.bgColor || '#faf2ec';
-  state.fields['f-bg-pale'] = m.bgPale || '#f3e3d8';
+  state.fields['f-theme-color'] = m.themeColor || '#234582';
+  state.fields['f-theme-accent'] = m.themeAccent || '#1A3566';
+  state.fields['f-theme-light'] = m.themeLight || '#8BA7D6';
+  state.fields['f-bg-color'] = m.bgColor || '#F6F6F4';
+  state.fields['f-bg-pale'] = m.bgPale || '#DCE6F5';
   const matchIdx = THEMES.findIndex(t =>
     t.color.toLowerCase() === (m.themeColor || '').toLowerCase() &&
     t.accent.toLowerCase() === (m.themeAccent || '').toLowerCase()
@@ -1509,7 +1496,14 @@ function setItemMap(di, idx, value) {
 
 // 地點狀態：連結型→讀出的地點名稱／讀取中／讀不到；名稱型→提示「貼連結才有天氣」；空白→不顯示
 // （天氣只用使用者指定的位置，地名文字不查天氣；見 docs/use-cases/map-link-location.md）
-const MAP_HOWTO = 'Google 地圖找到地點 → 分享 → 複製連結 → 貼回左邊 📍 欄位。';
+const UI_SVG = {
+  pin:  '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  ref:  '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>',
+  ok:   '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+  warn: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+  wait: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+};
+const MAP_HOWTO = 'Google 地圖找到地點 → 分享 → 複製連結 → 貼回左邊地圖欄位。';
 function mapInfoHtml(label, text) {
   return ` <span class="map-info-wrap"><button type="button" class="map-info" aria-label="${escHtml(label)}" aria-expanded="false" onclick="toggleMapInfo(event,this)">${escHtml(label)}</button><span class="map-info-pop" role="tooltip">${escHtml(text)}</span></span>`;
 }
@@ -1517,11 +1511,11 @@ function mapStatusHtml(di, idx, it) {
   const loc = it.location || {};
   if (loc.url) {
     const info = locLinkInfo(loc);
-    if (info.status === 'pending') { setTimeout(() => ensureLocResolved(di, idx), 0); return '<span class="map-badge wait">⏳ 讀取中…</span>'; }
-    if (info.status === 'failed')  return '<span class="map-badge warn">⚠️ 讀不到位置</span>' + mapInfoHtml('ⓘ 怎麼辦？', '確認連結沒有貼錯、網路正常後，重新貼上一次。' + MAP_HOWTO);
-    if (info.status === 'noplace') return '<span class="map-badge warn">⚠️ 沒有指向單一地點</span>' + mapInfoHtml('ⓘ 怎麼辦？', '這個連結是搜尋結果或路線。請在 Google 地圖點選一個地點，再按「分享 → 複製連結」貼回來。');
+    if (info.status === 'pending') { setTimeout(() => ensureLocResolved(di, idx), 0); return `<span class="map-badge wait">${UI_SVG.wait} 讀取中…</span>`; }
+    if (info.status === 'failed')  return `<span class="map-badge warn">${UI_SVG.warn} 讀不到位置</span>` + mapInfoHtml('ⓘ 怎麼辦？', '確認連結沒有貼錯、網路正常後，重新貼上一次。' + MAP_HOWTO);
+    if (info.status === 'noplace') return `<span class="map-badge warn">${UI_SVG.warn} 沒有指向單一地點</span>` + mapInfoHtml('ⓘ 怎麼辦？', '這個連結是搜尋結果或路線。請在 Google 地圖點選一個地點，再按「分享 → 複製連結」貼回來。');
     const nm = info.name || '已定位';
-    return `<span class="map-badge ok" title="已定位：${escHtml(nm)}（天氣會用這個地點）">✅ ${escHtml(nm)}</span>`;
+    return `<span class="map-badge ok" title="已定位：${escHtml(nm)}（天氣會用這個地點）">${UI_SVG.ok} ${escHtml(nm)}</span>`;
   }
   if (!loc.query) return '';                 // 空白：不顯示
   return mapInfoHtml('ⓘ 貼連結才有天氣', '只填地名不會查天氣（「查看地圖」仍可用）。貼地圖分享連結才會有這個地點的天氣：' + MAP_HOWTO);
@@ -1703,13 +1697,13 @@ function renderDays() {
         </div>
         ${gctx ? itemWhoHtml(gctx, d, i, it, idx) : ''}
         <div class="act-row2">
-          <span class="map-label">📍</span>
+          <span class="map-label" title="地圖連結或地名">${UI_SVG.pin}</span>
           <input class="act-map-i" value="${escHtml(mapStr)}" placeholder="地圖連結或地名" oninput="setItemMap(${i},${idx},this.value)">
           <a class="map-verify" id="map-verify-${i}-${idx}" href="${mapPreviewUrl(mapStr || it.title)}" target="_blank" rel="noopener" title="${escHtml(mapPreviewTitle(it))}">查看地圖 ↗</a>
           <span class="map-status" id="map-status-${i}-${idx}">${mapStatusHtml(i, idx, it)}</span>
         </div>
         <div class="act-row2">
-          <span class="map-label">📋</span>
+          <span class="map-label" title="訂位號碼">${UI_SVG.ref}</span>
           <input class="act-map-i" value="${escHtml(it.ref || '')}" placeholder="訂位號碼（選填）" oninput="state.days[${i}].items[${idx}].ref=this.value;saveState()">
         </div>
       </div>`;
@@ -1758,7 +1752,7 @@ function renderDays() {
             <input value="${escHtml(fd.toTerminal || '')}" placeholder="抵達航廈（選填）" oninput="state.days[${i}].items[${idx}].data.toTerminal=this.value;saveState()">
           </div>`}
           <div class="act-row2">
-            <span class="map-label">📋</span>
+            <span class="map-label" title="訂位號碼">${UI_SVG.ref}</span>
             <input class="act-map-i" value="${escHtml(it.ref || '')}" placeholder="訂位號碼（選填）" oninput="state.days[${i}].items[${idx}].ref=this.value;saveState()">
           </div>
         </div>`;
@@ -1792,13 +1786,13 @@ function renderDays() {
           </div>
           ${gctx ? itemWhoHtml(gctx, d, i, it, idx) : ''}
           <div class="act-row2">
-            <span class="map-label">📍</span>
+            <span class="map-label" title="地圖連結或地名">${UI_SVG.pin}</span>
             <input class="act-map-i" value="${escHtml(hMap)}" placeholder="地圖連結或地名" oninput="setItemMap(${i},${idx},this.value)" onchange="onHotelCommit(${i},${idx})">
             <a class="map-verify" id="map-verify-${i}-${idx}" href="${mapPreviewUrl(hMap || it.title)}" target="_blank" rel="noopener" title="${escHtml(mapPreviewTitle(it))}">查看地圖 ↗</a>
             <span class="map-status" id="map-status-${i}-${idx}">${mapStatusHtml(i, idx, it)}</span>
           </div>
           <div class="act-row2">
-            <span class="map-label">📋</span>
+            <span class="map-label" title="備註">${UI_SVG.ref}</span>
             <input class="act-map-i" value="${escHtml(ld.note || '')}" placeholder="備註（選填）例：現場付／11/1 刷尾款，先換卡方案" oninput="state.days[${i}].items[${idx}].data.note=this.value;saveState()" onchange="onHotelCommit(${i},${idx})">
           </div>
         </div>`;
@@ -1840,7 +1834,7 @@ function renderDays() {
           </div>
         </div>
         ${selfDriveRow}
-        <div class="card-label">景點 <span style="font-weight:400;color:var(--ink-3);text-transform:none;letter-spacing:0;">— 📍 欄位貼 Google 地圖的分享連結（地圖上找到地點 → 分享 → 複製連結），才會有這個地點的天氣；只填地名也行，但不查天氣</span></div>
+        <div class="card-label">景點 <span style="font-weight:400;color:var(--ink-3);text-transform:none;letter-spacing:0;">— 地點欄位貼 Google 地圖的分享連結（地圖上找到地點 → 分享 → 複製連結），才會有這個地點的天氣；只填地名也行，但不查天氣</span></div>
         <div class="act-list">${acts || '<div class="muted" style="padding:6px 0;">尚無景點</div>'}</div>
         <button class="btn btn-secondary btn-block btn-sm" onclick="addAct(${i})">＋ 新增景點</button>
         ${addFlightBtn}
@@ -2293,7 +2287,7 @@ function updateMissingSummary() {
     const more = rest > 0 ? `<span class="more">⋯ 還有 ${rest} 項</span>` : '';
     el.innerHTML = `
       <div class="alert-banner-head">
-        <span class="mark">⚠</span>
+        <span class="mark">${UI_SVG.warn}</span>
         <span class="lede">還有 <span class="count">${issues.length}</span> 處待補</span>
         <span class="sub">補齊後就能下一步</span>
       </div>
@@ -2401,7 +2395,7 @@ async function testFirebase() {
 
 // ── Theme ──────────────────────────────────────────────────────────
 function renderThemeStep() {
-  document.getElementById('tp-title').textContent = state.fields['f-title'] || '✈️ 我的旅程';
+  document.getElementById('tp-title').textContent = state.fields['f-title'] || '我的旅程';
   document.getElementById('tp-sub').textContent = state.fields['f-subtitle'] || '';
   document.getElementById('tp-date').textContent = state.fields['f-date-pill'] || '';
   document.getElementById('tp-dur').textContent = state.fields['f-duration-pill'] || '';
@@ -2409,7 +2403,10 @@ function renderThemeStep() {
   const tc = document.getElementById('theme-cards');
   tc.innerHTML = THEMES.map((t, i) =>
     `<div class="theme-card${i === state.activeTheme ? ' active' : ''}" onclick="selectTheme(${i})">
-      <div class="theme-card-preview" style="background:linear-gradient(135deg,${t.color},${t.accent})"></div>
+      <div class="theme-card-preview">
+        <div style="background:${t.color}" title="深實色 ${t.color}"></div>
+        <div style="background:${t.pale}" title="柔色平塗 ${t.pale}"></div>
+      </div>
       <div class="theme-card-label">${t.name}</div>
     </div>`
   ).join('');
@@ -2433,9 +2430,20 @@ function selectTheme(i) {
 }
 
 function applyTheme() {
-  const c = state.fields['f-theme-color'];
-  const a = state.fields['f-theme-accent'];
-  document.getElementById('tp-header').style.background = `linear-gradient(135deg,${c},${a})`;
+  const c = state.fields['f-theme-color'] || '#234582';
+  const pale = state.fields['f-bg-pale'] || '#DCE6F5';
+  const matched = THEMES[state.activeTheme];
+  const ink = (matched && matched.ink) ? matched.ink : '#14171A';
+  const hd = document.getElementById('tp-header');
+  if (hd) {
+    hd.style.background = pale;
+    hd.style.color = ink;
+  }
+  const activeTab = document.querySelector('.tp-nav .tp-active');
+  if (activeTab) {
+    activeTab.style.color = c;
+    activeTab.style.borderTopColor = c;
+  }
 }
 
 // ── Step 5: summary / generate ─────────────────────────────────────
@@ -2599,18 +2607,17 @@ function buildPreviewHtml(syncMode) {
 // trip's theme colour. Brand-consistent and never squashes a long title; the
 // theme-colour background still distinguishes trips at a glance.
 function buildTripIconSvg(cfg) {
-  const bg = cfg.meta.themeColor || '#a8362f';
-  const fg = cfg.meta.bgPale    || '#fdf6ef';
+  const bg = cfg.meta.themeColor || '#234582';
+  const fg = '#ffffff';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" fill="${bg}"/>
-  <rect x="28" y="28" width="456" height="456" rx="10" fill="none" stroke="${fg}" stroke-width="2" opacity="0.3"/>
-  <g transform="translate(256 246) scale(7.3)" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-15 -9 Q-7.5 -20 0 -12 Q7.5 -20 15 -9" stroke-width="4.2"/>
-    <path d="M-22 9 Q-11 3 0 9 Q11 3 22 9 V20 Q11 14 0 20 Q-11 14 -22 20 Z" stroke-width="3.6"/>
-    <path d="M0 9 V20" stroke-width="3.6"/>
+  <g transform="translate(256 244) scale(7.2)" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-15 -10 Q-7.5 -21 0 -13 Q7.5 -21 15 -10" stroke-width="4.2"/>
+    <path d="M-22 8 Q-11 2 0 8 Q11 2 22 8 V19 Q11 13 0 19 Q-11 13 -22 19 Z" stroke-width="3.8"/>
+    <path d="M0 8 V19" stroke-width="3.6"/>
   </g>
-  <text x="256" y="476" font-size="22" font-family="'Songti TC',serif" font-style="italic"
-        fill="${fg}" opacity="0.6" text-anchor="middle" letter-spacing="5">TRIP JOURNAL</text>
+  <text x="256" y="468" font-size="20" font-family="'DM Sans','Inter',sans-serif" font-weight="600"
+        fill="${fg}" opacity="0.72" text-anchor="middle" letter-spacing="6">TRIP JOURNAL</text>
 </svg>`;
 }
 
@@ -2618,14 +2625,14 @@ function buildTripIconSvg(cfg) {
 // （約半徑 40%）。所以這版把品牌圖記縮小置中、拿掉底部 TRIP JOURNAL 文字（那行字正是
 // 之前被裁掉的原因），底色滿版出血。一般（非 maskable）情境仍用上面的完整版。
 function buildTripIconMaskableSvg(cfg) {
-  const bg = cfg.meta.themeColor || '#a8362f';
-  const fg = cfg.meta.bgPale    || '#fdf6ef';
+  const bg = cfg.meta.themeColor || '#234582';
+  const fg = '#ffffff';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" fill="${bg}"/>
   <g transform="translate(256 256) scale(4.8)" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-15 -9 Q-7.5 -20 0 -12 Q7.5 -20 15 -9" stroke-width="4.2"/>
-    <path d="M-22 9 Q-11 3 0 9 Q11 3 22 9 V20 Q11 14 0 20 Q-11 14 -22 20 Z" stroke-width="3.6"/>
-    <path d="M0 9 V20" stroke-width="3.6"/>
+    <path d="M-15 -10 Q-7.5 -21 0 -13 Q7.5 -21 15 -10" stroke-width="4.2"/>
+    <path d="M-22 8 Q-11 2 0 8 Q11 2 22 8 V19 Q11 13 0 19 Q-11 13 -22 19 Z" stroke-width="3.8"/>
+    <path d="M0 8 V19" stroke-width="3.6"/>
   </g>
 </svg>`;
 }
@@ -2917,7 +2924,7 @@ async function generateShareUrl({ refreshed = false } = {}) {
     const sizeKb = (url.length / 1024).toFixed(1);
     let warn = '';
     if (url.length > 8000) {
-      warn = ' <span style="color:var(--warn);">⚠ 連結較長（' + sizeKb + ' KB），LINE 仍可貼但部分 QR 掃描可能困難。</span>';
+      warn = ' <span style="color:var(--warn);">' + UI_SVG.warn + ' 連結較長（' + sizeKb + ' KB），LINE 仍可貼但部分 QR 掃描可能困難。</span>';
     }
     const via = '<strong>顯示 QR Code</strong>' + (navigator.share ? ' 或 <strong>傳送給旅伴</strong>' : '');
     const lead = refreshed

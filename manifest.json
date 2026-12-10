@@ -4,8 +4,8 @@
   "description": "把 AI 整理好的行程打包成可分享的旅遊 App，零部署、即刻分享",
   "start_url": "/generator/",
   "display": "standalone",
-  "background_color": "#f6f0e3",
-  "theme_color": "#a8362f",
+  "background_color": "#F6F6F4",
+  "theme_color": "#234582",
   "orientation": "portrait",
   "lang": "zh-TW",
   "icons": [

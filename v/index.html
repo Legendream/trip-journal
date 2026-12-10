@@ -15,54 +15,55 @@
      after the trip loads (so the home-screen name uses the trip title) -->
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
-<meta name="theme-color" content="#a8362f">
+<meta name="theme-color" content="#234582">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+    font-family: "DM Sans", "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont,
                  "PingFang TC", "Noto Sans CJK TC", sans-serif;
-    background: #f6f0e3; color: #1c1815; min-height: 100vh;
+    background: #F6F6F4; color: #14171A; min-height: 100vh;
     display: flex; align-items: center; justify-content: center;
     padding: 24px;
     -webkit-font-smoothing: antialiased;
   }
-  .loading { text-align: center; color: #5a5247; font-size: 14px; }
+  .loading { text-align: center; color: #525962; font-size: 14px; }
   .spinner {
     width: 32px; height: 32px;
-    border: 3px solid #d8cfb8; border-top-color: #a8362f;
+    border: 3px solid #E3E5E7; border-top-color: #234582;
     border-radius: 50%; animation: spin .8s linear infinite;
     margin: 0 auto 14px;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
   .err-box {
     max-width: 480px; text-align: center;
-    background: #fbf6e9; border: 1px solid #d8cfb8;
+    background: #FFFFFF; border: 1px solid #E3E5E7;
+    border-radius: 14px;
     padding: 36px 28px;
   }
   .err-box h1 {
-    font-family: "Songti TC", "Source Han Serif TC", serif;
-    font-size: 24px; font-weight: 700; margin-bottom: 14px;
-    color: #1c1815; letter-spacing: .04em;
+    font-size: 22px; font-weight: 700; margin-bottom: 14px;
+    color: #14171A; letter-spacing: -0.02em;
   }
   .err-box p {
-    color: #5a5247; line-height: 1.7; font-size: 14px;
+    color: #525962; line-height: 1.7; font-size: 14px;
     margin-bottom: 22px;
   }
   .err-box .err-code {
     font-family: ui-monospace, monospace; font-size: 12px;
-    background: #ede5d2; padding: 8px 12px; margin: 12px 0;
-    color: #8a6a1f; text-align: left; overflow-wrap: anywhere;
+    background: #F6F6F4; border: 1px solid #E3E5E7; border-radius: 8px;
+    padding: 8px 12px; margin: 12px 0;
+    color: #8F6016; text-align: left; overflow-wrap: anywhere;
   }
   .err-box a {
     display: inline-block;
-    background: #a8362f; color: #faf6ec;
+    background: #234582; color: #FFFFFF;
     padding: 11px 26px; text-decoration: none;
-    font-weight: 600; font-size: 13px;
-    letter-spacing: .12em; border: 1.5px solid #a8362f;
+    font-weight: 600; font-size: 14px; border-radius: 8px;
+    border: 1.5px solid #234582;
   }
-  .err-box a:hover { background: #c45a4f; }
+  .err-box a:hover { background: #1A3566; border-color: #1A3566; }
 </style>
 </head>
 <body>
@@ -170,18 +171,17 @@ async function renderTripApp(html) {
 // the quick-share app and the downloaded app share one clean icon — the theme
 // colour distinguishes trips without ever squashing a long title.
 function generateIconSvg(cfg) {
-  const bg = cfg.meta.themeColor || '#a8362f';
-  const fg = cfg.meta.bgPale || cfg.meta.bgColor || '#fdf6ef';
+  const bg = cfg.meta.themeColor || '#234582';
+  const fg = '#ffffff';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
     <rect width="512" height="512" fill="${bg}"/>
-    <rect x="28" y="28" width="456" height="456" rx="10" fill="none" stroke="${fg}" stroke-width="2" opacity="0.3"/>
-    <g transform="translate(256 246) scale(7.3)" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M-15 -9 Q-7.5 -20 0 -12 Q7.5 -20 15 -9" stroke-width="4.2"/>
-      <path d="M-22 9 Q-11 3 0 9 Q11 3 22 9 V20 Q11 14 0 20 Q-11 14 -22 20 Z" stroke-width="3.6"/>
-      <path d="M0 9 V20" stroke-width="3.6"/>
+    <g transform="translate(256 244) scale(7.2)" fill="none" stroke="${fg}" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-15 -10 Q-7.5 -21 0 -13 Q7.5 -21 15 -10" stroke-width="4.2"/>
+      <path d="M-22 8 Q-11 2 0 8 Q11 2 22 8 V19 Q11 13 0 19 Q-11 13 -22 19 Z" stroke-width="3.8"/>
+      <path d="M0 8 V19" stroke-width="3.6"/>
     </g>
-    <text x="256" y="476" font-size="22" font-family="'Songti TC',serif" font-style="italic"
-          fill="${fg}" opacity="0.6" text-anchor="middle" letter-spacing="5">TRIP JOURNAL</text>
+    <text x="256" y="468" font-size="20" font-family="'DM Sans','Inter',sans-serif" font-weight="600"
+          fill="${fg}" opacity="0.72" text-anchor="middle" letter-spacing="6">TRIP JOURNAL</text>
   </svg>`;
 }
 
@@ -231,8 +231,8 @@ async function installPwaManifest(cfg) {
     scope: location.pathname,
     display: 'standalone',
     orientation: 'portrait',
-    background_color: cfg.meta.bgColor || '#f6f0e3',
-    theme_color: cfg.meta.themeColor || '#a8362f',
+    background_color: cfg.meta.bgColor || '#F6F6F4',
+    theme_color: cfg.meta.themeColor || '#234582',
     icons: [
       { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any' },
       { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
@@ -269,7 +269,7 @@ async function installPwaManifest(cfg) {
     themeMeta.name = 'theme-color';
     document.head.appendChild(themeMeta);
   }
-  themeMeta.content = cfg.meta.themeColor || '#a8362f';
+  themeMeta.content = cfg.meta.themeColor || '#234582';
 }
 
 // Small dismissible banner shown to mobile visitors who aren't already in
@@ -363,11 +363,11 @@ async function buildHtml(cfg) {
   const replacements = {
     '__TRIP_TITLE__':    cfg.meta.title || '',
     '__SHORT_TITLE__':   cfg.meta.shortTitle || '',
-    '__THEME_COLOR__':   cfg.meta.themeColor || '#a8362f',
-    '__THEME_ACCENT__':  cfg.meta.themeAccent || '#c45a4f',
-    '__THEME_LIGHT__':   cfg.meta.themeLight || '#e3a89c',
-    '__BG_COLOR__':      cfg.meta.bgColor || '#faf2ec',
-    '__BG_PALE__':       cfg.meta.bgPale || '#f3e3d8',
+    '__THEME_COLOR__':   cfg.meta.themeColor || '#234582',
+    '__THEME_ACCENT__':  cfg.meta.themeAccent || '#1A3566',
+    '__THEME_LIGHT__':   cfg.meta.themeLight || '#89A8D6',
+    '__BG_COLOR__':      cfg.meta.bgColor || '#F6F6F4',
+    '__BG_PALE__':       cfg.meta.bgPale || '#DCE6F5',
     '__TRIP_HEADING__':  cfg.meta.heading || cfg.meta.title || '',
     '__TRIP_SUBTITLE__': cfg.meta.subtitle || '',
     '__DATE_PILL__':     cfg.meta.datePill || '',
