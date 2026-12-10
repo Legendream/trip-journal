@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旅人手帖 · Design System Living Style Guide v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--tj-font-sans);
+    background: var(--tj-canvas);
+    color: var(--tj-ink);
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 96px;
+  }
+
+  /* ── Top Spec Bar ────────────────────────────────────────── */
+  .spec-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--tj-line);
+    padding: 12px 24px;
+  }
+  .spec-nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--tj-ink);
+    white-space: nowrap;
+  }
+  .brand-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--tj-brand);
+    color: #FFFFFF;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .spec-ver {
+    font-family: var(--tj-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--tj-brand);
+    background: var(--tj-brand-soft);
+    padding: 3px 9px;
+    border-radius: var(--tj-radius-pill);
+  }
+  .spec-links {
+    display: flex;
+    gap: 18px;
+    font-size: 13px;
+    color: var(--tj-ink-2);
+    flex-wrap: wrap;
+  }
+  .spec-links a { text-decoration: none; color: inherit; font-weight: 500; }
+  .spec-links a:hover { color: var(--tj-brand); }
+
+  /* Inline 7-Theme Quick Switcher (Sticky bar & Section 04) */
+  .theme-bar-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--tj-canvas);
+    border: 1px solid var(--tj-line);
+  }
+  .theme-bar-lbl { font-size: 11.5px; font-weight: 600; color: var(--tj-ink-2); white-space: nowrap; }
+  .th-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    transition: transform 0.15s;
+    padding: 0;
+  }
+  .th-dot:hover { transform: scale(1.16); }
+  .th-dot.active { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px var(--tj-ink); }
+
+  .d-tab { cursor: pointer; }
+
+  /* ── Layout & Section Chrome ─────────────────────────────── */
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  .doc-header {
+    padding: 36px 0 28px;
+    border-bottom: 1px solid var(--tj-line);
+    margin-bottom: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .doc-kicker {
+    font-family: var(--tj-font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--tj-brand);
+    margin-bottom: 8px;
+  }
+  .doc-title {
+    font-size: clamp(26px, 3.2vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  .doc-sub {
+    font-size: 14.5px;
+    color: var(--tj-ink-2);
+    margin-top: 8px;
+    max-width: 660px;
+    line-height: 1.65;
+  }
+  .doc-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .doc-pill {
+    font-family: var(--tj-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 7px;
+    background: var(--tj-surface);
+    border: 1px solid var(--tj-line);
+    color: var(--tj-ink-2);
+  }
+
+  .section { margin-bottom: 56px; scroll-margin-top: 72px; }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .sec-title {
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-num {
+    font-family: var(--tj-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--tj-brand);
+    background: var(--tj-brand-soft);
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+  .sec-hint { font-size: 12.5px; color: var(--tj-ink-3); }
+
+  .card {
+    background: var(--tj-surface);
+    border: 1px solid var(--tj-line);
+    border-radius: var(--tj-radius-md);
+    padding: 20px;
+  }
+  .card-kicker {
+    font-family: var(--tj-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tj-ink-3);
+    margin-bottom: 14px;
+  }
+
+  /* ── 01. Colors & 7 Themes ───────────────────────────────── */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 900px) { .color-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 520px) { .color-grid { grid-template-columns: repeat(2, 1fr); } }
+  .swatch {
+    background: var(--tj-surface);
+    border: 1px solid var(--tj-line);
+    border-radius: 11px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color var(--tj-dur-fast);
+  }
+  .swatch:hover { border-color: var(--tj-ink); }
+  .sw-fill { height: 52px; position: relative; }
+  .sw-meta { padding: 9px 10px; }
+  .sw-name { font-size: 12.5px; font-weight: 600; color: var(--tj-ink); }
+  .sw-hex { font-family: var(--tj-font-mono); font-size: 11px; color: var(--tj-ink-3); margin-top: 2px; }
+
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 960px) { .theme-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 520px) { .theme-grid { grid-template-columns: repeat(2, 1fr); } }
+  .th-card {
+    background: var(--tj-surface);
+    border: 1px solid var(--tj-line);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color var(--tj-dur-fast), transform var(--tj-dur-fast);
+  }
+  .th-card:hover { transform: translateY(-2px); border-color: var(--tj-line-strong); }
+  .th-card.active { border-color: var(--tj-ink); box-shadow: 0 0 0 1px var(--tj-ink); }
+  .th-pair { height: 54px; display: grid; grid-template-columns: 1fr 1fr; }
+  .th-body { padding: 9px 10px; }
+  .th-cn { font-size: 12.5px; font-weight: 700; color: var(--tj-ink); }
+  .th-codes { font-family: var(--tj-font-mono); font-size: 10px; color: var(--tj-ink-3); margin-top: 3px; line-height: 1.4; }
+
+  /* ── 02. Type & Components Grid ──────────────────────────── */
+  .two-col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+  @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+
+  .type-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--tj-line);
+  }
+  .type-row:first-child { padding-top: 0; }
+  .type-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .type-spec { font-family: var(--tj-font-mono); font-size: 11px; color: var(--tj-ink-3); white-space: nowrap; }
+
+  .comp-stack { display: flex; flex-direction: column; gap: 16px; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn-brand {
+    border: none;
+    background: var(--tj-brand);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: var(--tj-radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .btn-brand:hover { background: var(--tj-brand-hover); }
+  .btn-outline {
+    border: 1px solid var(--tj-line-strong);
+    background: #FFFFFF;
+    color: var(--tj-ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 9px 16px;
+    border-radius: var(--tj-radius-sm);
+    cursor: pointer;
+  }
+  .btn-soft {
+    border: none;
+    background: var(--tj-brand-soft);
+    color: var(--tj-brand);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 15px;
+    border-radius: var(--tj-radius-sm);
+    cursor: pointer;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--tj-radius-pill);
+  }
+  .badge-ok { background: var(--tj-ok-soft); color: var(--tj-ok); }
+  .badge-warn { background: var(--tj-warn-soft); color: var(--tj-warn); border: 1px solid var(--tj-warn-line); }
+  .badge-err { background: var(--tj-err-soft); color: var(--tj-err); }
+  .badge-neutral { background: var(--tj-canvas); color: var(--tj-ink-2); border: 1px solid var(--tj-line); }
+
+  .status-indicator-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #B47814;
+    box-shadow: 0 0 0 3px rgba(180, 120, 20, 0.22);
+    flex-shrink: 0;
+    animation: pulse-dot 2s infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(180, 120, 20, 0.24); }
+    50% { box-shadow: 0 0 0 6px rgba(180, 120, 20, 0.05); }
+  }
+
+  .icon-row {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 640px) { .icon-row { grid-template-columns: repeat(4, 1fr); } }
+  .ico-box {
+    background: var(--tj-canvas);
+    border: 1px solid var(--tj-line);
+    border-radius: 9px;
+    padding: 10px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: var(--tj-ink);
+  }
+  .ico-box span { font-size: 10.5px; color: var(--tj-ink-2); }
+
+  /* ── 03. Landing Hero Preview ────────────────────────────── */
+  .hero-shell {
+    background: #FFFFFF;
+    border: 1px solid var(--tj-line-strong);
+    border-radius: var(--tj-radius-lg);
+    padding: 24px 32px 34px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--tj-line);
+    margin-bottom: 30px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 32px;
+    align-items: center;
+  }
+  @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--tj-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--tj-brand);
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+  .hero-eyebrow::before { content: ""; width: 18px; height: 1.5px; background: var(--tj-brand); }
+  .hero-h1 {
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.22;
+    text-wrap: balance;
+    margin-bottom: 12px;
+  }
+  .hero-p { font-size: 14.5px; color: var(--tj-ink-2); line-height: 1.7; max-width: 460px; margin-bottom: 22px; }
+  .hero-stats {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--tj-line);
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--tj-ink-3);
+  }
+  .hero-stats strong { color: var(--tj-ink); margin-right: 4px; }
+
+  .deck { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 500px) { .deck { grid-template-columns: 1fr; } }
+  .tile {
+    border-radius: 14px;
+    border: 1px solid rgba(20, 23, 26, 0.07);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 126px;
+    cursor: pointer;
+    transition: transform var(--tj-dur-fast), border-color var(--tj-dur-fast);
+  }
+  .tile:hover { transform: translateY(-2px); border-color: rgba(20, 23, 26, 0.22); }
+  .tile.span-2 { grid-column: span 2; min-height: 108px; }
+  @media (max-width: 500px) { .tile.span-2 { grid-column: span 1; } }
+  .tile-top { display: flex; justify-content: space-between; align-items: center; }
+  .tile-code { font-family: var(--tj-font-mono); font-size: 10.5px; font-weight: 600; opacity: 0.72; }
+  .tile-tag { font-family: var(--tj-font-mono); font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.75); }
+  .tile-name { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; margin-top: 8px; }
+  .tile-sub { font-size: 12px; opacity: 0.78; margin-top: 3px; }
+
+  /* ── 04. Product Surfaces (Phone Flat-Soft + Poster Deep-Solid + Workbench) ── */
+  .product-grid {
+    display: grid;
+    grid-template-columns: 396px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  @media (max-width: 960px) { .product-grid { grid-template-columns: 1fr; } }
+
+  /* Phone Frame — LOCKED: Soft Flat Fill Header + Single-Theme Hairline Timeline */
+  .phone {
+    background: #FFFFFF;
+    border-radius: 38px;
+    border: 7px solid #1A1D21;
+    overflow: hidden;
+  }
+  .phone-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 22px 6px;
+    font-family: var(--tj-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .phone-notch { width: 76px; height: 18px; background: #1A1D21; border-radius: 999px; }
+
+  .phone-top { padding: 6px 16px 13px; border-bottom: 1px solid var(--tj-line); background: #FFFFFF; }
+  .phone-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+  .phone-brand {
+    font-family: var(--tj-font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--tj-ink-3);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .phone-brand-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--tj-theme-strong); }
+  .phone-cd {
+    font-family: var(--tj-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--tj-theme-soft);
+    color: var(--tj-theme-strong);
+  }
+
+  /* LOCKED: Soft Flat Solid Summary Card */
+  .summary-card {
+    background: var(--tj-theme-tint);
+    color: var(--tj-theme-ink);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    transition: background var(--tj-dur-base), color var(--tj-dur-base);
+  }
+  .summary-title { font-size: 19px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
+  .summary-sub { font-family: var(--tj-font-mono); font-size: 11px; opacity: 0.78; margin-top: 5px; display: flex; justify-content: space-between; }
+
+  .day-tabs { display: flex; gap: 6px; overflow-x: auto; }
+  .d-tab {
+    font-family: var(--tj-font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--tj-line);
+    color: var(--tj-ink-2);
+    background: #FFFFFF;
+    white-space: nowrap;
+  }
+  .d-tab.active { background: var(--tj-theme-strong); border-color: var(--tj-theme-strong); color: #FFFFFF; }
+
+  .meet-strip {
+    margin: 11px 16px 0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--tj-warn-soft);
+    border: 1px solid var(--tj-warn-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .meet-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .meet-txt { font-size: 12px; font-weight: 600; color: #3D2B0C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meet-cd { font-family: var(--tj-font-mono); font-size: 12px; font-weight: 700; color: var(--tj-warn); flex-shrink: 0; }
+
+  .phone-body { padding: 13px 16px 16px; background: var(--tj-canvas); }
+  .day-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid var(--tj-line); margin-bottom: 13px; }
+  .day-head-title { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+  .day-head-date { font-family: var(--tj-font-mono); font-size: 11px; color: var(--tj-ink-3); }
+
+  .tl-row { display: grid; grid-template-columns: 44px 16px 1fr; gap: 0 8px; padding-bottom: 12px; }
+  .tl-row:last-child { padding-bottom: 0; }
+  .tl-time { font-family: var(--tj-font-mono); font-size: 11.5px; font-weight: 600; color: var(--tj-ink-2); padding-top: 11px; }
+  .tl-rail { display: flex; flex-direction: column; align-items: center; }
+  .tl-dot { width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF; border: 2px solid var(--tj-theme-strong); margin-top: 13px; flex-shrink: 0; }
+  .tl-row.is-flight .tl-dot { background: var(--tj-theme-strong); }
+  .tl-row.is-stay .tl-dot { border-color: var(--tj-ink-2); background: var(--tj-canvas-subtle); }
+  .tl-stem { width: 1px; flex: 1; background: var(--tj-line-strong); margin-top: 4px; min-height: 18px; }
+  .tl-row:last-child .tl-stem { display: none; }
+
+  .card-flight { background: #FFFFFF; border: 1px solid var(--tj-line-strong); border-radius: 13px; padding: 11px 13px; }
+  .flight-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .flight-code { font-family: var(--tj-font-mono); font-size: 10.5px; font-weight: 700; color: var(--tj-theme-strong); background: var(--tj-theme-soft); padding: 2px 7px; border-radius: 5px; }
+  .flight-dur { font-family: var(--tj-font-mono); font-size: 10.5px; color: var(--tj-ink-3); }
+  .flight-route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+  .airport { font-family: var(--tj-font-mono); font-size: 17px; font-weight: 700; line-height: 1; }
+  .airport-sub { font-size: 10.5px; color: var(--tj-ink-3); margin-top: 3px; }
+  .flight-line { display: flex; align-items: center; gap: 6px; color: var(--tj-theme-strong); }
+  .flight-line::before, .flight-line::after { content: ""; flex: 1; border-top: 1px dashed var(--tj-line-strong); }
+
+  .card-act { background: #FFFFFF; border: 1px solid var(--tj-line); border-radius: 13px; padding: 11px 13px; }
+  .act-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .act-title { font-size: 13.8px; font-weight: 600; display: flex; align-items: center; gap: 7px; line-height: 1.35; }
+  .act-ico { color: var(--tj-ink-3); display: inline-flex; flex-shrink: 0; }
+  .act-wx { font-family: var(--tj-font-mono); font-size: 10.5px; color: var(--tj-ink-2); background: var(--tj-canvas); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+  .act-note { font-size: 12px; color: var(--tj-ink-2); margin-top: 4px; line-height: 1.5; }
+  .act-chips { display: flex; gap: 6px; margin-top: 8px; }
+  .chip { font-size: 11px; font-weight: 500; color: var(--tj-ink-2); border: 1px solid var(--tj-line); background: #FFFFFF; padding: 3px 9px; border-radius: 999px; }
+
+  .card-stay { background: var(--tj-canvas-subtle); border: 1px solid var(--tj-line-strong); border-radius: 13px; padding: 11px 13px; }
+  .stay-top { font-family: var(--tj-font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--tj-ink-3); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+
+  .phone-nav { display: grid; grid-template-columns: repeat(5, 1fr); background: #FFFFFF; border-top: 1px solid var(--tj-line); padding: 8px 4px 12px; }
+  .p-tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 500; color: var(--tj-ink-3); }
+  .p-tab.active { color: var(--tj-theme-strong); font-weight: 600; }
+
+  /* Right Stack: Deep-Solid Poster + White-Paper Workbench */
+  .right-stack { display: flex; flex-direction: column; gap: 22px; }
+
+  /* LOCKED: Deep Saturated Solid Header on Shareable Poster */
+  .poster-shell {
+    background: #FFFFFF;
+    border: 1px solid var(--tj-line-strong);
+    border-radius: var(--tj-radius-lg);
+    overflow: hidden;
+  }
+  .poster-top {
+    background: var(--tj-theme-strong);
+    color: #FFFFFF;
+    padding: 22px 26px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    transition: background var(--tj-dur-base);
+  }
+  .poster-eyebrow { font-family: var(--tj-font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; opacity: 0.78; margin-bottom: 5px; }
+  .poster-title { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.18; }
+  .poster-sub { font-family: var(--tj-font-mono); font-size: 11.5px; opacity: 0.8; margin-top: 4px; }
+  .poster-tag { font-family: var(--tj-font-mono); font-size: 11px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); white-space: nowrap; }
+  .poster-mid { padding: 20px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 13px 24px; }
+  @media (max-width: 600px) { .poster-mid { grid-template-columns: 1fr; } }
+  .p-day { display: flex; gap: 10px; align-items: baseline; font-size: 13px; padding-bottom: 10px; border-bottom: 1px solid var(--tj-line); }
+  .p-day:nth-last-child(-n+2) { border-bottom: none; padding-bottom: 0; }
+  .p-code { font-family: var(--tj-font-mono); font-size: 11px; font-weight: 700; color: var(--tj-theme-strong); flex-shrink: 0; }
+  .poster-stub {
+    position: relative;
+    padding: 15px 26px 18px;
+    border-top: 1.5px dashed var(--tj-line-strong);
+    background: #FAFAF8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .poster-stub::before, .poster-stub::after {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--tj-canvas);
+    border: 1px solid var(--tj-line-strong);
+    position: absolute;
+    top: -9px;
+  }
+  .poster-stub::before { left: -9px; }
+  .poster-stub::after { right: -9px; }
+  .stub-meta { font-family: var(--tj-font-mono); font-size: 11px; color: var(--tj-ink-3); line-height: 1.6; }
+  .stub-meta strong { color: var(--tj-ink); font-family: var(--tj-font-sans); }
+  .stub-qr { width: 46px; height: 46px; border-radius: 8px; background: #FFFFFF; border: 1px solid var(--tj-line); display: grid; place-items: center; }
+
+  /* Workbench */
+  .wb { background: #FFFFFF; border: 1px solid var(--tj-line-strong); border-radius: var(--tj-radius-lg); overflow: hidden; }
+  .wb-bar { padding: 12px 22px; background: #FAFAF8; border-bottom: 1px solid var(--tj-line); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .wb-steps { display: flex; gap: 6px; flex-wrap: wrap; }
+  .wb-step { font-family: var(--tj-font-mono); font-size: 11.5px; font-weight: 500; padding: 4px 10px; border-radius: 6px; color: var(--tj-ink-3); }
+  .wb-step.done { color: var(--tj-ok); background: var(--tj-ok-soft); font-weight: 600; }
+  .wb-step.active { background: var(--tj-ink); color: #FFFFFF; font-weight: 600; }
+  .wb-body { padding: 20px 22px; }
+  .wb-grid { display: grid; grid-template-columns: 110px 1fr 124px; gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 640px) { .wb-grid { grid-template-columns: 1fr; } }
+  .f-lbl { display: block; font-size: 11.5px; font-weight: 600; color: var(--tj-ink-2); margin-bottom: 5px; }
+  .f-in { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--tj-line-strong); font-family: inherit; font-size: 13.5px; color: var(--tj-ink); }
+  .wb-toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 9px; background: var(--tj-canvas); border: 1px solid var(--tj-line); margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+  .sw { width: 34px; height: 19px; border-radius: 999px; background: var(--tj-brand); position: relative; display: inline-block; vertical-align: middle; margin-right: 8px; }
+  .sw::after { content: ""; width: 13px; height: 13px; border-radius: 50%; background: #fff; position: absolute; top: 3px; right: 3px; }
+  .wb-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 13px; border-top: 1px solid var(--tj-line); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--tj-ink);
+    color: #FFFFFF;
+    font-family: var(--tj-font-mono);
+    font-size: 12px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body data-trip-theme="cobalt">
+
+<nav class="spec-nav">
+  <div class="spec-nav-inner">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="brand-lockup">
+        <span class="brand-icon">
+          <svg width="17" height="17" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5c2.2-2.8 4.8-2.8 7 0 2.2-2.8 4.8-2.8 7 0"/><path d="M5 17.5c3.5-2 7.5-2 11 0 3.5-2 7.5-2 11 0v7.5c-3.5-2-7.5-2-11 0-3.5-2-7.5-2-11 0v-7.5Z"/><path d="M16 17.5V25"/></svg>
+        </span>
+        旅人手帖
+      </div>
+      <span class="spec-ver">Design System v1.0</span>
+    </div>
+    <div class="theme-bar-inline" aria-label="切換 7 款主題預覽">
+      <span class="theme-bar-lbl">試切 7 色：</span>
+      <span id="navThemeDots" style="display:inline-flex;gap:6px;align-items:center;"></span>
+    </div>
+    <div class="spec-links">
+      <a href="#colors">01 色彩與主題</a>
+      <a href="#components">02 字體與元件</a>
+      <a href="#hero">03 封面首屏</a>
+      <a href="#surfaces">04 App・海報・產生器</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="doc-header">
+    <div>
+      <div class="doc-kicker">OFFICIAL LIVING STYLE GUIDE · 旅人手帖</div>
+      <h1 class="doc-title">設計系統視覺標本頁 v1.0</h1>
+      <p class="doc-sub">
+        本頁直接引用 <code>docs/design-system/tokens.css</code>。所有規範已定案：<strong>深釉藍品牌門面</strong>、<strong>純現代無襯線＋等寬數據</strong>、<strong>手機行程 App 柔和實色平塗摘要卡＋結構分級時間軸</strong>、<strong>分享海報深飽和實色票根</strong>、<strong>產生器冷靜白紙工作台</strong>。
+      </p>
+    </div>
+    <div class="doc-pills">
+      <span class="doc-pill">Brand: #234582</span>
+      <span class="doc-pill">App: 柔和實色平塗</span>
+      <span class="doc-pill">Poster: 深飽和實色</span>
+    </div>
+  </header>
+
+  <!-- 01. COLORS & 7 MINERAL THEMES -->
+  <section class="section" id="colors">
+    <div class="sec-head">
+      <div class="sec-title"><span class="sec-num">01</span>色彩系統與 7 款礦物實色主題</div>
+      <span class="sec-hint">點色票可複製 Hex；點下方 7 張主題卡會即時同步更新手機 App 與分享海報</span>
+    </div>
+
+    <div class="color-grid" id="coreSwatches"></div>
+    <div class="theme-grid" id="themeGrid"></div>
+  </section>
+
+  <!-- 02. TYPOGRAPHY & COMPONENTS -->
+  <section class="section" id="components">
+    <div class="sec-head">
+      <div class="sec-title"><span class="sec-num">02</span>字體階層、按鈕狀態與 1.75px 線條圖示</div>
+      <span class="sec-hint">全站零厚重陰影，以 1px 細線與字重建立清晰閱讀節奏</span>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-kicker">Typography Scale</div>
+        <div class="type-row">
+          <div style="font-size:28px;font-weight:700;letter-spacing:-0.03em;">把散落的草稿整理成小本子</div>
+          <span class="type-spec">Display · 28–40px / 700</span>
+        </div>
+        <div class="type-row">
+          <div style="font-size:20px;font-weight:700;letter-spacing:-0.025em;">東北賞櫻之旅 2026</div>
+          <span class="type-spec">H1 · 20px / 700</span>
+        </div>
+        <div class="type-row">
+          <div style="font-size:16px;font-weight:700;letter-spacing:-0.02em;">Day 1 · 飛抵仙台與松島散步</div>
+          <span class="type-spec">H2 · 16px / 700</span>
+        </div>
+        <div class="type-row">
+          <div style="font-size:14.5px;color:var(--tj-ink-2);">行程資料只存在網址裡，完全不經過伺服器。</div>
+          <span class="type-spec">Body · 14.5–15px / 400</span>
+        </div>
+        <div class="type-row">
+          <div style="font-family:var(--tj-font-mono);font-size:13px;font-weight:600;color:var(--tj-brand);">07:20 · TPE → SDJ · JX862 · 00:28:14</div>
+          <span class="type-spec">Mono Data · 11.5–13px</span>
+        </div>
+      </div>
+
+      <div class="card comp-stack">
+        <div>
+          <div class="card-kicker">Buttons &amp; Semantic Status</div>
+          <div class="btn-row" style="margin-bottom:12px;">
+            <button class="btn-brand">免費製作行程</button>
+            <button class="btn-outline">預覽示範</button>
+            <button class="btn-soft">複製連結</button>
+          </div>
+          <div class="btn-row">
+            <span class="badge badge-ok">已預訂</span>
+            <span class="badge badge-warn"><span class="status-indicator-dot"></span>集合倒數 00:28</span>
+            <span class="badge badge-warn">未訂</span>
+            <span class="badge badge-err">刪除景點</span>
+            <span class="badge badge-neutral">15° 晴</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="card-kicker">1.75px Line Icon System（取代介面 Emoji）</div>
+          <div class="icon-row">
+            <div class="ico-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span>航班</span></div>
+            <div class="ico-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>地圖</span></div>
+            <div class="ico-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg><span>停車</span></div>
+            <div class="ico-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 18h20"/></svg><span>住宿</span></div>
+            <div class="ico-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>集合</span></div>
+            <div class="ico-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg><span>分帳</span></div>
+            <div class="ico-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>清單</span></div>
+            <div class="ico-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg><span>分享</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. LANDING PAGE HERO -->
+  <section class="section" id="hero">
+    <div class="sec-head">
+      <div class="sec-title"><span class="sec-num">03</span>封面頁首屏定案（深釉藍品牌門面 ＋ 多主題旅程示範卡）</div>
+      <span class="sec-hint">點擊右側任一張示範卡，下方手機與海報會切換至對應主題</span>
+    </div>
+
+    <div class="hero-shell">
+      <div class="hero-top">
+        <div class="brand-lockup">
+          <span class="brand-icon">
+            <svg width="17" height="17" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5c2.2-2.8 4.8-2.8 7 0 2.2-2.8 4.8-2.8 7 0"/><path d="M5 17.5c3.5-2 7.5-2 11 0 3.5-2 7.5-2 11 0v7.5c-3.5-2-7.5-2-11 0-3.5-2-7.5-2-11 0v-7.5Z"/><path d="M16 17.5V25"/></svg>
+          </span>
+          旅人手帖
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;font-size:13px;color:var(--tj-ink-2);">
+          <span>東北示範行程</span>
+          <span>隱私架構</span>
+          <button class="btn-brand" style="padding:7px 14px;font-size:13px;">開始製作</button>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">NO LOGIN · ZERO SERVER · LINK-ONLY PRIVACY</div>
+          <h2 class="hero-h1">把散落的旅行草稿，整理成旅伴一打開就懂的小本子</h2>
+          <p class="hero-p">
+            貼上 AI 整理好的行程草稿，三分鐘打包成可加到手機桌面的專屬網頁 App——內建精準地點天氣、自駕停車導航、集合倒數與分帳。免費、不留個資。
+          </p>
+          <div class="btn-row">
+            <button class="btn-brand">免費製作我的行程 →</button>
+            <button class="btn-outline">打開東北賞櫻示範</button>
+          </div>
+          <div class="hero-stats">
+            <span><strong>0 帳號</strong>傳進 LINE 就能開</span>
+            <span><strong>7 款礦物色</strong>每趟旅程獨立外觀</span>
+            <span><strong>票根海報</strong>一鍵匯出限動</span>
+          </div>
+        </div>
+
+        <div class="deck" id="heroDeck"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. PRODUCT SURFACES -->
+  <section class="section" id="surfaces">
+    <div class="sec-head">
+      <div class="sec-title"><span class="sec-num">04</span>產品實景定案：手機 App（柔和實色平塗）＋ 分享海報（深飽和實色）＋ 產生器（白紙工作台）</div>
+      <span class="sec-hint" id="activeThemeBanner">目前預覽主題：藍釉青瓷 Ceramic Cobalt</span>
+    </div>
+
+    <div class="product-grid">
+      <!-- MOBILE TRIP APP -->
+      <div class="phone">
+        <div class="phone-status">
+          <span>09:41</span>
+          <span class="phone-notch"></span>
+          <span>5G · 92%</span>
+        </div>
+
+        <div class="phone-top">
+          <div class="phone-bar">
+            <span class="phone-brand"><span class="phone-brand-dot"></span>TRIP JOURNAL</span>
+            <span class="phone-cd">還有 14 天</span>
+          </div>
+          <div class="summary-card">
+            <div class="summary-title">東北賞櫻之旅 2026</div>
+            <div class="summary-sub">
+              <span>04/11 – 04/18 · 8 DAYS</span>
+              <span>6 位旅伴</span>
+            </div>
+          </div>
+          <div class="day-tabs">
+            <span class="d-tab active">D1 04/11</span>
+            <span class="d-tab">D2 04/12</span>
+            <span class="d-tab">D3 04/13</span>
+            <span class="d-tab">D4 04/14</span>
+          </div>
+        </div>
+
+        <div class="meet-strip">
+          <div class="meet-l">
+            <span class="status-indicator-dot"></span>
+            <span class="meet-txt">下個集合 · 桃機第一航廈 6 號櫃檯</span>
+          </div>
+          <span class="meet-cd">00:28:14</span>
+        </div>
+
+        <div class="phone-body">
+          <div class="day-head">
+            <div class="day-head-title">Day 1 · 飛抵仙台與松島散步</div>
+            <span class="day-head-date">SAT 04/11</span>
+          </div>
+
+          <!-- Flight: Boarding Pass -->
+          <div class="tl-row is-flight">
+            <div class="tl-time">07:20</div>
+            <div class="tl-rail"><span class="tl-dot"></span><span class="tl-stem"></span></div>
+            <div class="card-flight">
+              <div class="flight-top">
+                <span class="flight-code">JX862 · 星宇航空</span>
+                <span class="flight-dur">3h 25m</span>
+              </div>
+              <div class="flight-route">
+                <div><div class="airport">TPE</div><div class="airport-sub">桃園 T1 · 07:20</div></div>
+                <div class="flight-line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
+                <div style="text-align:right"><div class="airport">SDJ</div><div class="airport-sub">仙台 · 11:45</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity: Clean White -->
+          <div class="tl-row">
+            <div class="tl-time">14:00</div>
+            <div class="tl-rail"><span class="tl-dot"></span><span class="tl-stem"></span></div>
+            <div class="card-act">
+              <div class="act-top">
+                <div class="act-title">
+                  <span class="act-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                  松島海岸・福浦橋散步
+                </div>
+                <span class="act-wx">15° 晴</span>
+              </div>
+              <div class="act-note">走過紅色長橋看海灣群島，順路吃現烤牡蠣。</div>
+              <div class="act-chips">
+                <span class="chip">地圖</span>
+                <span class="chip">附近停車</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lodging: Muted Stone -->
+          <div class="tl-row is-stay">
+            <div class="tl-time">19:00</div>
+            <div class="tl-rail"><span class="tl-dot"></span><span class="tl-stem"></span></div>
+            <div class="card-stay">
+              <div class="stay-top">
+                <span>STAY · 今晚住宿</span>
+                <span class="badge badge-ok" style="padding:2px 7px;font-size:10.5px;">已預訂</span>
+              </div>
+              <div class="act-title">
+                <span class="act-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 18h20"/></svg></span>
+                仙台大都會飯店 East
+              </div>
+              <div class="act-note">仙台站直結，連住兩晚含早餐。</div>
+              <div class="act-chips"><span class="chip">地圖</span></div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="phone-nav">
+          <div class="p-tab active"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>行程</span></div>
+          <div class="p-tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>集合</span></div>
+          <div class="p-tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg><span>分帳</span></div>
+          <div class="p-tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>清單</span></div>
+          <div class="p-tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg><span>分享</span></div>
+        </nav>
+      </div>
+
+      <!-- RIGHT: DEEP-SOLID POSTER + WHITE-PAPER WORKBENCH -->
+      <div class="right-stack">
+        <!-- Deep Solid Poster -->
+        <div class="poster-shell">
+          <div class="poster-top">
+            <div>
+              <div class="poster-eyebrow">TRIP OVERVIEW · TOHOKU 2026</div>
+              <div class="poster-title">東北賞櫻之旅 2026</div>
+              <div class="poster-sub">2026.04.11 SAT — 04.18 SAT · 6 TRAVELERS</div>
+            </div>
+            <span class="poster-tag">8 DAYS</span>
+          </div>
+          <div class="poster-mid">
+            <div class="p-day"><span class="p-code">D01</span><span>飛抵仙台・松島海岸散步</span></div>
+            <div class="p-day"><span class="p-code">D02</span><span>白石川堤一目千本櫻・藏王溫泉</span></div>
+            <div class="p-day"><span class="p-code">D03</span><span>盛岡冷麵・角館武家屋敷夜櫻</span></div>
+            <div class="p-day"><span class="p-code">D04</span><span>弘前城護城河花筏・青森港夜景</span></div>
+          </div>
+          <div class="poster-stub">
+            <div class="stub-meta">
+              <strong>旅人手帖</strong> · TRIP JOURNAL<br>
+              掃描開啟互動版行程（含即時天氣與導航）
+            </div>
+            <div class="stub-qr" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="#14171A"><path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm11-2h2v2h-2v-2zm-2 2h2v2h-2v-2zm4 0h3v2h-3v-2zm-2 2h2v3h-2v-3zm-2 1h2v2h-2v-2zm4 0h3v2h-3v-2z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calm White-Paper Generator Workbench -->
+        <div class="wb">
+          <div class="wb-bar">
+            <div class="wb-steps">
+              <span class="wb-step done">01 匯入</span>
+              <span class="wb-step active">02 補齊細節</span>
+              <span class="wb-step">03 挑選主題</span>
+              <span class="wb-step">04 分享</span>
+            </div>
+            <span class="badge badge-ok" style="padding:3px 9px;font-size:11px;">已自動暫存本機</span>
+          </div>
+          <div class="wb-body">
+            <div class="wb-grid">
+              <div>
+                <label class="f-lbl">時間</label>
+                <input class="f-in" style="font-family:var(--tj-font-mono)" value="14:00" readonly>
+              </div>
+              <div>
+                <label class="f-lbl">景點名稱</label>
+                <input class="f-in" value="松島海岸・福浦橋散步" readonly>
+              </div>
+              <div>
+                <label class="f-lbl">類型</label>
+                <input class="f-in" value="遊覽景點" readonly>
+              </div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label class="f-lbl">Google Maps 分享連結（精準天氣與停車依據）</label>
+              <input class="f-in" style="font-family:var(--tj-font-mono);font-size:12px;" value="https://maps.app.goo.gl/MatsushimaBay2026" readonly>
+            </div>
+            <div class="wb-toggle-row">
+              <span style="font-size:13px;font-weight:500;"><span class="sw"></span>這天自駕（自動附帶附近停車搜尋）</span>
+              <span class="badge badge-ok" style="font-size:11px;">精準天氣座標已鎖定</span>
+            </div>
+            <div class="wb-foot">
+              <span style="font-size:12px;color:var(--tj-ink-3);">白紙工作台 · 零背景漸層干擾</span>
+              <div class="btn-row">
+                <button class="btn-outline" style="padding:7px 14px;font-size:13px;">上一步</button>
+                <button class="btn-brand" style="padding:8px 16px;font-size:13px;">下一步：挑選主題</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">已複製色碼</div>
+
+<script>
+  const CORE_SWATCHES = [
+    { name: '深釉藍 Brand', hex: '#234582', token: '--tj-brand' },
+    { name: '日光底色 Canvas', hex: '#F6F6F4', token: '--tj-canvas', border: true },
+    { name: '純白表層 Surface', hex: '#FFFFFF', token: '--tj-surface', border: true },
+    { name: '主墨文字 Ink', hex: '#14171A', token: '--tj-ink' },
+    { name: '次要文字 Ink-2', hex: '#525962', token: '--tj-ink-2' },
+    { name: '結構細線 Line', hex: '#E3E5E7', token: '--tj-line', border: true }
+  ];
+
+  const THEMES = [
+    { key: 'cobalt',     name: '藍釉青瓷', en: 'Ceramic Cobalt',  strong: '#234582', tint: '#DCE6F5', ink: '#122446' },
+    { key: 'viridian',   name: '深松青瓷', en: 'Viridian Pine',   strong: '#1E4644', tint: '#D7E7E4', ink: '#112B2A' },
+    { key: 'terracotta', name: '陶土赤釉', en: 'Terracotta',      strong: '#B34734', tint: '#F4DDD7', ink: '#471B13' },
+    { key: 'sage',       name: '鼠尾草釉', en: 'Sage Celadon',    strong: '#3F6345', tint: '#DCEADB', ink: '#1D3321' },
+    { key: 'rose',       name: '暮梅玫瑰', en: 'Plum Rose',       strong: '#8E435A', tint: '#F2DCE3', ink: '#421926' },
+    { key: 'ochre',      name: '暖金琥珀', en: 'Sunlit Ochre',    strong: '#8F6016', tint: '#F3E5C5', ink: '#3D2808' },
+    { key: 'hydrangea',  name: '紫陽青霧', en: 'Hydrangea Slate', strong: '#534A87', tint: '#E3DFF4', ink: '#241F42' }
+  ];
+
+  const HERO_TRIPS = [
+    { key: 'cobalt',     code: 'OKA · 5 DAYS', name: '沖繩慶良間海灣自駕', sub: '古宇利島・浮潛・美國村夕陽', span: false },
+    { key: 'terracotta', code: 'KIX · 6 DAYS', name: '京都秋楓古寺慢旅',   sub: '嵐山・哲學之道・鴨川咖啡', span: false },
+    { key: 'viridian',   code: 'CTS · 7 DAYS', name: '北海道道東森林溫泉', sub: '阿寒湖・美瑛丘陵・小樽運河（點擊下方立即切換主題）', span: true }
+  ];
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  // Render Core Swatches
+  document.getElementById('coreSwatches').innerHTML = CORE_SWATCHES.map(s => `
+    <div class="swatch" data-copy="${s.hex}">
+      <div class="sw-fill" style="background:${s.hex};${s.border ? 'border-bottom:1px solid var(--tj-line);' : ''}"></div>
+      <div class="sw-meta">
+        <div class="sw-name">${s.name}</div>
+        <div class="sw-hex">${s.hex}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Render Nav Quick Theme Dots (Always visible while scrolling!)
+  document.getElementById('navThemeDots').innerHTML = THEMES.map((t, i) =>
+    `<button class="th-dot ${i === 0 ? 'active' : ''}" title="${t.name} ${t.en}" style="background:${t.strong}" data-pick-theme="${t.key}"></button>`
+  ).join('');
+
+  // Render 7 Mineral Themes
+  document.getElementById('themeGrid').innerHTML = THEMES.map((t, i) => `
+    <div class="th-card ${i === 0 ? 'active' : ''}" data-pick-theme="${t.key}">
+      <div class="th-pair">
+        <div style="background:${t.strong}" title="海報與按鈕深實色 ${t.strong}"></div>
+        <div style="background:${t.tint}" title="手機摘要卡柔和實色 ${t.tint}"></div>
+      </div>
+      <div class="th-body">
+        <div class="th-cn">${t.name}</div>
+        <div class="th-codes">深 ${t.strong}<br>柔 ${t.tint}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Render Hero Deck (flat-soft tint tiles for unified crispness!)
+  document.getElementById('heroDeck').innerHTML = HERO_TRIPS.map(tr => {
+    const th = THEMES.find(x => x.key === tr.key);
+    return `
+      <div class="tile ${tr.span ? 'span-2' : ''}" data-pick-theme="${th.key}" style="background:${th.tint};color:${th.ink}">
+        <div>
+          <div class="tile-top">
+            <span class="tile-code">${tr.code}</span>
+            <span class="tile-tag" style="color:${th.strong}">${th.name}</span>
+          </div>
+          <div class="tile-name">${tr.name}</div>
+          <div class="tile-sub">${tr.sub}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  function selectTheme(key) {
+    const th = THEMES.find(x => x.key === key) || THEMES[0];
+    document.body.setAttribute('data-trip-theme', th.key);
+    document.querySelectorAll('.th-card').forEach(c => c.classList.toggle('active', c.dataset.pickTheme === th.key));
+    document.querySelectorAll('.th-dot').forEach(d => d.classList.toggle('active', d.dataset.pickTheme === th.key));
+    document.getElementById('activeThemeBanner').textContent = `目前預覽主題：${th.name} ${th.en}（App 柔色 ${th.tint} ／ 海報深色 ${th.strong}）`;
+  }
+
+  document.querySelectorAll('[data-pick-theme]').forEach(el => {
+    el.addEventListener('click', () => selectTheme(el.dataset.pickTheme));
+  });
+
+  // Make phone day tabs interactive for realistic preview feel
+  document.querySelectorAll('.day-tabs .d-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.day-tabs .d-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(el => {
+    el.addEventListener('click', () => {
+      navigator.clipboard?.writeText(el.dataset.copy).catch(() => {});
+      showToast(`已複製 ${el.dataset.copy}`);
+    });
+  });
+</script>
+</body>
+</html>
