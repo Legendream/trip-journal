@@ -15,7 +15,7 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
   body {
     font-family: var(--tj-font-sans);
     background: var(--tj-canvas);
@@ -26,7 +26,7 @@
   }
 
   .wrapper {
-    max-width: 1060px;
+    max-width: 1040px;
     margin: 0 auto;
     padding: 0 24px;
   }
@@ -34,7 +34,7 @@
     .wrapper { padding: 0 18px; }
   }
 
-  /* ── Topbar (G18 單行、G20 飛鳥與手帖) ───────────────────────── */
+  /* ── Topbar (G18 單行、G20 飛鳥與手帖、方案 C 緊湊字距) ───────── */
   .topbar {
     position: sticky;
     top: 0;
@@ -43,7 +43,7 @@
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--tj-line);
-    padding: 12px 0;
+    padding: 11px 0;
   }
   .topbar-inner {
     display: flex;
@@ -54,7 +54,7 @@
   .topbar-brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     text-decoration: none;
     color: var(--tj-ink);
     min-width: 0;
@@ -70,9 +70,9 @@
     flex-shrink: 0;
   }
   .topbar-logo {
-    font-size: 15.5px;
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     white-space: nowrap;
   }
   .topbar-right {
@@ -91,7 +91,7 @@
     align-items: center;
     background: var(--tj-brand);
     color: #FFFFFF;
-    padding: 7px 15px;
+    padding: 7px 14px;
     border-radius: var(--tj-radius-sm);
     font-size: 13px;
     font-weight: 600;
@@ -102,10 +102,10 @@
   .topbar-cta:hover { background: var(--tj-brand-hover); }
   @media (max-width: 520px) { .topbar-tag { display: none; } }
 
-  /* ── Shared Section Headers (左對齊 G19，移除重複雙線) ─────────── */
+  /* ── Shared Section Headers (左對齊 G19，中文標題零負字距) ────── */
   .section-header {
     text-align: left;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
   .section-eyebrow {
     display: inline-flex;
@@ -114,7 +114,7 @@
     font-family: var(--tj-font-mono);
     font-size: 11.5px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     color: var(--tj-brand);
     margin-bottom: 6px;
   }
@@ -127,26 +127,30 @@
     flex-shrink: 0;
   }
   .section-title {
-    font-size: clamp(22px, 2.8vw, 28px);
+    font-size: clamp(21px, 2.6vw, 26px);
     font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.3;
+    letter-spacing: 0;
+    line-height: 1.35;
     color: var(--tj-ink);
   }
-  .section-desc {
-    font-size: 14.5px;
-    color: var(--tj-ink-2);
-    margin-top: 6px;
-    max-width: 620px;
-  }
 
-  /* ── 1. Hero 首屏 ────────────────────────────────────────────── */
+  /* ── 1. Hero 首屏（左文右機整合，維持 G19 雜誌左邊線） ───────── */
   .hero {
     background: #FFFFFF;
     border-bottom: 1px solid var(--tj-line);
-    padding: 44px 0 40px;
+    padding: 40px 0 46px;
+    overflow-x: clip;
   }
-  @media (max-width: 650px) { .hero { padding: 30px 0 28px; } }
+  @media (max-width: 880px) { .hero { padding: 26px 0 34px; } }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 336px;
+    gap: 44px;
+    align-items: center;
+  }
+  @media (max-width: 880px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  }
   .hero-kicker {
     display: inline-flex;
     align-items: center;
@@ -154,7 +158,7 @@
     font-family: var(--tj-font-mono);
     font-size: 11.5px;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     color: var(--tj-brand);
     margin-bottom: 10px;
   }
@@ -166,9 +170,9 @@
     display: block;
   }
   .hero-title {
-    font-size: clamp(26px, 6.2vw, 44px);
+    font-size: clamp(30px, 4.4vw, 42px);
     font-weight: 700;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.08em;
     line-height: 1.2;
     padding-bottom: 14px;
     border-bottom: 1px solid var(--tj-line);
@@ -176,122 +180,167 @@
     white-space: nowrap;
   }
   @media (max-width: 480px) {
-    .hero-title { font-size: clamp(22px, 6.6vw, 32px); letter-spacing: 0.12em; }
+    .hero-title { font-size: clamp(26px, 7vw, 32px); letter-spacing: 0.06em; }
   }
   .hero-tagline {
-    font-size: 17px;
+    font-size: 16.5px;
     color: var(--tj-ink-2);
     line-height: 1.75;
-    max-width: 640px;
-    margin: 16px 0 20px;
+    max-width: 480px;
+    margin: 16px 0 24px;
   }
-  @media (max-width: 650px) { .hero-tagline { font-size: 15.5px; } }
-  .hero-badges {
+  @media (max-width: 650px) { .hero-tagline { font-size: 15px; margin: 14px 0 20px; } }
+
+  .hero-actions {
     display: flex;
-    gap: 9px;
     flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
   }
-  .hero-badge {
+  .btn-hero-primary {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: var(--tj-canvas);
-    border: 1px solid var(--tj-line);
-    color: var(--tj-ink-2);
-    font-size: 12.5px;
-    font-weight: 500;
-    padding: 5px 12px;
-    border-radius: var(--tj-radius-pill);
-  }
-  .hero-badge svg { color: var(--tj-brand); flex-shrink: 0; }
-
-  /* ── 2. 成品展示 Showcase ────────────────────────────────────── */
-  .sample-showcase {
-    padding: 48px 0;
-    border-bottom: 1px solid var(--tj-line);
-  }
-  @media (max-width: 650px) { .sample-showcase { padding: 36px 0; } }
-  .sample-showcase-inner {
-    display: grid;
-    grid-template-columns: 1fr 356px;
-    gap: 44px;
-    align-items: center;
-  }
-  @media (max-width: 880px) { .sample-showcase-inner { grid-template-columns: 1fr; gap: 36px; } }
-
-  .sample-headline {
-    font-size: clamp(24px, 3vw, 31px);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.35;
-    margin-bottom: 18px;
-  }
-  .sample-body {
-    font-size: 15.5px;
-    color: var(--tj-ink-2);
-    line-height: 1.8;
-    margin-bottom: 24px;
-  }
-  .sample-body strong { color: var(--tj-ink); font-weight: 600; }
-  .sample-link-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
     background: var(--tj-brand);
     color: #FFFFFF;
     padding: 12px 22px;
+    border-radius: var(--tj-radius-sm);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background var(--tj-dur-fast) var(--tj-ease);
+  }
+  .btn-hero-primary:hover { background: var(--tj-brand-hover); }
+  .btn-hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    color: var(--tj-ink);
+    border: 1px solid var(--tj-line-strong);
+    padding: 11px 18px;
+    border-radius: var(--tj-radius-sm);
     font-size: 14.5px;
     font-weight: 600;
     text-decoration: none;
-    border-radius: var(--tj-radius-sm);
-    transition: background var(--tj-dur-fast) var(--tj-ease);
+    transition: border-color var(--tj-dur-fast), background var(--tj-dur-fast);
   }
-  .sample-link-btn:hover { background: var(--tj-brand-hover); }
-  .sample-pin-tips {
-    font-size: 13px;
+  .btn-hero-secondary:hover {
+    border-color: var(--tj-ink);
+    background: var(--tj-canvas);
+  }
+  .hero-meta {
+    margin-top: 16px;
+    font-size: 12.5px;
     color: var(--tj-ink-3);
-    margin-top: 14px;
-    line-height: 1.7;
+    line-height: 1.6;
   }
 
-  /* Live Phone Theme Bar + Design System v1.0 Phone Mockup */
-  .phone-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .phone-theme-bar {
-    width: 100%;
-    max-width: 348px;
-    background: #FFFFFF;
-    border: 1px solid var(--tj-line);
-    border-radius: 11px;
-    padding: 8px 12px;
+  /* ── 擬真手機外框（純 CSS + SVG：金屬外框、側鍵、動態島、狀態列、Home Bar） ── */
+  .phone-col {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
+    min-width: 0;
+    width: 100%;
   }
-  .phone-theme-lbl { font-family: var(--tj-font-mono); font-size: 11px; font-weight: 600; color: var(--tj-ink-2); }
-  .phone-theme-dots { display: inline-flex; gap: 6px; align-items: center; }
-  .th-dot {
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(0, 0, 0, 0.12);
-    cursor: pointer;
-    padding: 0;
-    transition: transform var(--tj-dur-fast);
+  .phone-shell {
+    position: relative;
+    width: 100%;
+    max-width: 318px;
+    padding: 9px;
+    border-radius: 44px;
+    background: linear-gradient(145deg, #3A3F47 0%, #1C1F24 45%, #2C3037 100%);
+    box-shadow:
+      0 22px 46px -14px rgba(20, 23, 26, 0.24),
+      0 6px 16px -6px rgba(20, 23, 26, 0.14),
+      inset 0 0 0 1.5px rgba(255, 255, 255, 0.16),
+      inset 0 0 0 3px #111317;
   }
-  .th-dot:hover { transform: scale(1.16); }
-  .th-dot.active { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px var(--tj-ink); }
+  /* 側邊實體按鍵（音量鍵 / 電源鍵） */
+  .phone-shell::before {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: 92px;
+    width: 3px;
+    height: 26px;
+    border-radius: 2px 0 0 2px;
+    background: #2E3239;
+    box-shadow: 0 36px 0 #2E3239, 0 70px 0 #2E3239;
+  }
+  .phone-shell::after {
+    content: "";
+    position: absolute;
+    right: -3px;
+    top: 126px;
+    width: 3px;
+    height: 46px;
+    border-radius: 0 2px 2px 0;
+    background: #2E3239;
+  }
+  @media (max-width: 360px) {
+    .phone-shell { max-width: 100%; border-radius: 36px; padding: 7px; }
+    .phone-shell::before, .phone-shell::after { display: none; }
+  }
 
   .mockup-phone {
     width: 100%;
-    max-width: 348px;
-    border: 7px solid #1A1D21;
-    border-radius: 34px;
+    border-radius: 35px;
     background: #FFFFFF;
     overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
   }
+  @media (max-width: 360px) {
+    .mockup-phone { border-radius: 29px; }
+  }
+
+  /* 手機頂部系統狀態列＋動態島 */
+  .m-statusbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 9px 18px 6px;
+    background: #FFFFFF;
+    color: #14171A;
+  }
+  .m-sb-time {
+    font-family: var(--tj-font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .m-island {
+    width: 78px;
+    height: 21px;
+    border-radius: 999px;
+    background: #111317;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 7px;
+  }
+  .m-island::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #2D4068, #0D111A 70%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  .m-sb-icons {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    color: #14171A;
+  }
+
   .m-top {
-    padding: 15px 15px 12px;
+    padding: 6px 12px 10px;
     border-bottom: 1px solid var(--tj-line);
     background: #FFFFFF;
   }
@@ -299,51 +348,51 @@
     background: var(--tj-theme-tint);
     color: var(--tj-theme-ink);
     border-radius: 13px;
-    padding: 13px 14px;
+    padding: 11px 12px;
     transition: background var(--tj-dur-base), color var(--tj-dur-base);
   }
   .m-top-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 10px;
+    gap: 8px;
   }
-  .m-title { font-weight: 700; font-size: 16px; line-height: 1.25; letter-spacing: -0.02em; }
-  .m-meta { font-size: 11px; opacity: 0.78; margin-top: 3px; }
+  .m-title { font-weight: 700; font-size: 14.5px; line-height: 1.25; }
+  .m-meta { font-size: 10.5px; opacity: 0.78; margin-top: 2px; }
   .m-countdown {
     background: #FFFFFF;
     color: var(--tj-theme-strong);
-    border-radius: 9px;
-    padding: 5px 9px;
+    border-radius: 8px;
+    padding: 4px 8px;
     text-align: center;
     flex-shrink: 0;
   }
-  .m-cd-num { font-family: var(--tj-font-mono); font-size: 14px; font-weight: 700; line-height: 1; }
-  .m-cd-label { font-size: 9px; opacity: 0.85; margin-top: 2px; }
-  .m-pills { display: flex; gap: 5px; margin-top: 10px; flex-wrap: wrap; }
+  .m-cd-num { font-family: var(--tj-font-mono); font-size: 12.5px; font-weight: 700; line-height: 1; }
+  .m-cd-label { font-size: 8.5px; opacity: 0.85; margin-top: 2px; }
+  .m-pills { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
   .m-pill {
     font-family: var(--tj-font-mono);
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.75);
     color: var(--tj-theme-ink);
     border-radius: 999px;
-    padding: 2px 8px;
-    font-size: 10px;
+    padding: 2px 7px;
+    font-size: 9.5px;
     font-weight: 600;
   }
 
-  .m-body { padding: 12px 14px 14px; background: var(--tj-canvas); }
+  .m-body { padding: 10px 12px 11px; background: var(--tj-canvas); }
   .m-day-head {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding-bottom: 10px;
+    gap: 9px;
+    padding-bottom: 8px;
     border-bottom: 1px solid var(--tj-line);
-    margin-bottom: 11px;
+    margin-bottom: 9px;
   }
   .m-day-badge {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
     background: var(--tj-theme-strong);
     color: #FFFFFF;
     font-family: var(--tj-font-mono);
@@ -354,64 +403,65 @@
     line-height: 1.05;
     flex-shrink: 0;
   }
-  .m-day-badge span:first-child { font-size: 8.5px; font-weight: 600; opacity: 0.88; }
-  .m-day-badge span:last-child { font-size: 14px; font-weight: 700; margin-top: 1px; }
-  .m-day-theme { font-size: 13px; font-weight: 700; color: var(--tj-ink); line-height: 1.3; }
-  .m-day-sub { font-size: 10.5px; color: var(--tj-ink-3); margin-top: 1px; }
+  .m-day-badge span:first-child { font-size: 8px; font-weight: 600; opacity: 0.88; }
+  .m-day-badge span:last-child { font-size: 13px; font-weight: 700; margin-top: 1px; }
+  .m-day-theme { font-size: 12.5px; font-weight: 700; color: var(--tj-ink); line-height: 1.3; }
+  .m-day-sub { font-size: 10px; color: var(--tj-ink-3); margin-top: 1px; }
 
-  .m-tl-row { display: grid; grid-template-columns: 14px 1fr; gap: 8px; padding-bottom: 9px; }
+  .m-tl-row { display: grid; grid-template-columns: 12px 1fr; gap: 7px; padding-bottom: 7px; }
   .m-tl-row:last-child { padding-bottom: 0; }
   .m-rail { display: flex; flex-direction: column; align-items: center; }
   .m-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: #FFFFFF;
     border: 2px solid var(--tj-theme-strong);
-    margin-top: 12px;
+    margin-top: 11px;
     flex-shrink: 0;
   }
   .m-tl-row.is-flight .m-dot { background: var(--tj-theme-strong); }
   .m-tl-row.is-stay .m-dot { border-color: var(--tj-ink-2); background: var(--tj-canvas-subtle); }
-  .m-stem { width: 1px; flex: 1; background: var(--tj-line-strong); margin-top: 3px; min-height: 14px; }
+  .m-stem { width: 1px; flex: 1; background: var(--tj-line-strong); margin-top: 3px; min-height: 12px; }
   .m-tl-row:last-child .m-stem { display: none; }
 
   .m-act-card {
     background: #FFFFFF;
     border: 1px solid var(--tj-line);
-    border-radius: 11px;
-    padding: 9px 11px;
+    border-radius: 10px;
+    padding: 7px 9px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
+    min-width: 0;
   }
   .m-tl-row.is-flight .m-act-card { border-color: var(--tj-line-strong); }
   .m-tl-row.is-stay .m-act-card { background: var(--tj-canvas-subtle); border-color: var(--tj-line-strong); }
-  .m-act-icon { width: 14px; height: 14px; flex-shrink: 0; color: var(--tj-theme-strong); }
+  .m-act-icon { width: 13px; height: 13px; flex-shrink: 0; color: var(--tj-theme-strong); }
   .m-act-info { flex: 1; min-width: 0; }
-  .m-act-name { font-size: 12.5px; font-weight: 600; color: var(--tj-ink); }
-  .m-act-sub { font-size: 10.5px; color: var(--tj-ink-3); margin-top: 1px; }
-  .m-act-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .m-act-name { font-size: 12px; font-weight: 600; color: var(--tj-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-act-sub { font-size: 10px; color: var(--tj-ink-3); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-act-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
   .m-time-tag {
     font-family: var(--tj-font-mono);
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 600;
     color: var(--tj-theme-strong);
     background: var(--tj-theme-soft);
     border-radius: 5px;
-    padding: 2px 6px;
+    padding: 2px 5px;
   }
   .m-map-btn {
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 600;
     color: var(--tj-ink-2);
     background: #FFFFFF;
     border: 1px solid var(--tj-line);
     border-radius: 999px;
-    padding: 2px 8px;
+    padding: 2px 7px;
     display: inline-flex;
     align-items: center;
-    gap: 3px;
+    gap: 2px;
   }
 
   .m-nav {
@@ -419,7 +469,7 @@
     grid-template-columns: repeat(4, 1fr);
     background: #FFFFFF;
     border-top: 1px solid var(--tj-line);
-    padding: 7px 0 9px;
+    padding: 6px 0 4px;
   }
   .m-nav-btn {
     display: flex;
@@ -427,46 +477,98 @@
     align-items: center;
     gap: 2px;
     color: var(--tj-ink-3);
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 500;
   }
   .m-nav-btn.active { color: var(--tj-theme-strong); font-weight: 600; }
-  .m-nav-btn svg { width: 16px; height: 16px; }
+  .m-nav-btn svg { width: 15px; height: 15px; }
 
-  /* ── 3. 核心功能 Features ────────────────────────────────────── */
+  .m-homebar {
+    background: #FFFFFF;
+    padding: 5px 0 8px;
+    display: flex;
+    justify-content: center;
+  }
+  .m-homebar span {
+    width: 104px;
+    height: 4px;
+    border-radius: 999px;
+    background: #1A1D21;
+    opacity: 0.82;
+  }
+
+  /* 手機下方配色切換條 */
+  .phone-theme-bar {
+    width: 100%;
+    max-width: 318px;
+    background: var(--tj-canvas);
+    border: 1px solid var(--tj-line);
+    border-radius: 999px;
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .phone-theme-lbl {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--tj-ink-2);
+    white-space: nowrap;
+  }
+  .phone-theme-dots { display: inline-flex; gap: 6px; align-items: center; }
+  .th-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    padding: 0;
+    transition: transform var(--tj-dur-fast);
+  }
+  .th-dot:hover { transform: scale(1.16); }
+  .th-dot.active { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px var(--tj-ink); }
+
+  /* ── 2. 核心功能 Features ────────────────────────────────────── */
   .features-section { padding: 48px 0; border-bottom: 1px solid var(--tj-line); }
-  @media (max-width: 650px) { .features-section { padding: 36px 0; } }
-  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  @media (max-width: 900px) { .features-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 650px) { .features-section { padding: 32px 0; } }
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .features-grid { grid-template-columns: 1fr; gap: 12px; } }
   .feature-card {
     background: #FFFFFF;
     border: 1px solid var(--tj-line);
     border-radius: var(--tj-radius-md);
-    padding: 20px 20px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
+  .feature-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
   .feature-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
     background: var(--tj-brand-soft);
     color: var(--tj-brand);
     display: grid;
     place-items: center;
-    margin-bottom: 12px;
+    flex-shrink: 0;
   }
-  .feature-title { font-size: 17px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.4; margin-bottom: 8px; }
-  .feature-desc { font-size: 13.8px; color: var(--tj-ink-2); line-height: 1.68; }
-  .micro-ui-wrap { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--tj-line); }
+  .feature-title { font-size: 16px; font-weight: 700; letter-spacing: 0; line-height: 1.35; }
+  .feature-desc { font-size: 13.5px; color: var(--tj-ink-2); line-height: 1.65; }
+  .micro-ui-wrap { margin-top: 14px; padding-top: 11px; border-top: 1px solid var(--tj-line); }
   .micro-spot-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
     background: var(--tj-canvas);
     border: 1px solid var(--tj-line);
-    padding: 9px 12px;
+    padding: 8px 11px;
     border-radius: 9px;
     gap: 8px;
   }
@@ -502,70 +604,38 @@
     white-space: nowrap;
   }
 
-  /* ── 4. 旅行海報成果展 ───────────────────────────────────────── */
+  /* ── 3. 旅行海報成果展 ───────────────────────────────────────── */
   .poster-showcase-section {
     padding: 48px 0;
     background: #FFFFFF;
     border-bottom: 1px solid var(--tj-line);
   }
-  @media (max-width: 650px) { .poster-showcase-section { padding: 36px 0; } }
+  @media (max-width: 650px) { .poster-showcase-section { padding: 32px 0; } }
   .poster-showcase-inner {
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 0.95fr 1.05fr;
     gap: 36px;
     align-items: center;
   }
-  @media (max-width: 900px) { .poster-showcase-inner { grid-template-columns: 1fr; } }
-  .poster-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--tj-brand-soft);
-    color: var(--tj-brand);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 11px;
-    border-radius: var(--tj-radius-pill);
-    margin-bottom: 14px;
-  }
-  .poster-headline {
-    font-size: clamp(24px, 3vw, 29px);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.35;
-    margin-bottom: 16px;
-  }
-  .poster-desc { font-size: 14.5px; color: var(--tj-ink-2); line-height: 1.85; margin-bottom: 22px; }
-  .poster-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .poster-tag-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--tj-canvas);
-    border: 1px solid var(--tj-line);
-    color: var(--tj-ink-2);
-    font-size: 12.5px;
-    padding: 5px 12px;
-    border-radius: var(--tj-radius-pill);
-  }
-  .poster-tag-item svg { color: var(--tj-brand); flex-shrink: 0; }
+  @media (max-width: 900px) { .poster-showcase-inner { grid-template-columns: 1fr; gap: 22px; } }
+  .poster-desc { font-size: 14.5px; color: var(--tj-ink-2); line-height: 1.8; margin-top: 12px; }
   .poster-images-wrap {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 18px;
+    gap: 16px;
     align-items: start;
     background: var(--tj-canvas);
     border: 1px solid var(--tj-line);
     border-radius: var(--tj-radius-lg);
-    padding: 20px;
+    padding: 18px;
   }
   @media (max-width: 480px) { .poster-images-wrap { gap: 12px; padding: 14px; } }
   .poster-cap {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--tj-ink-2);
     text-align: center;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
   }
   .poster-img {
     width: 100%;
@@ -576,26 +646,25 @@
   }
   .poster-img:hover { transform: translateY(-3px); }
 
-  /* ── 5. How It Works 四步驟 ──────────────────────────────────── */
-  .how-section { padding: 48px 0; border-bottom: 1px solid var(--tj-line); }
-  @media (max-width: 650px) { .how-section { padding: 36px 0; } }
-  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
+  /* ── 4. 製作流程四步驟 ───────────────────────────────────────── */
+  .how-section { padding: 44px 0; border-bottom: 1px solid var(--tj-line); }
+  @media (max-width: 650px) { .how-section { padding: 30px 0; } }
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: stretch; }
   @media (max-width: 960px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 580px) { .steps-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .steps-grid { grid-template-columns: 1fr; gap: 10px; } }
 
   .step-card {
     background: #FFFFFF;
     border: 1px solid var(--tj-line);
     border-radius: var(--tj-radius-md);
-    padding: 18px 18px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
   }
-  .step-top-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+  .step-top-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
   .step-num {
     font-family: var(--tj-font-mono);
-    font-size: 28px;
+    font-size: 24px;
     font-weight: 700;
     line-height: 1;
     color: var(--tj-theme-strong);
@@ -603,120 +672,126 @@
   }
   .step-num-line {
     display: block;
-    width: 24px;
+    width: 22px;
     height: 2px;
     background: var(--tj-theme-strong);
-    margin-top: 7px;
+    margin-top: 6px;
     transition: background var(--tj-dur-fast);
   }
   .step-phase-badge {
-    font-family: var(--tj-font-mono);
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 600;
     color: var(--tj-ink-2);
     background: var(--tj-canvas);
     border: 1px solid var(--tj-line);
-    padding: 3px 8px;
+    padding: 2px 8px;
     border-radius: 6px;
   }
-  .step-label { font-size: 17px; font-weight: 700; color: var(--tj-ink); margin-bottom: 8px; display: block; }
-  .step-lead { font-size: 13.8px; color: var(--tj-ink-2); line-height: 1.68; margin-bottom: 16px; }
-  .step-pills { display: flex; flex-direction: column; gap: 7px; padding-top: 14px; border-top: 1px solid var(--tj-line); margin-top: auto; }
-  .feature-pill { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--tj-ink-2); line-height: 1.4; }
-  .feature-pill svg { flex-shrink: 0; color: var(--tj-brand); }
+  .step-label { font-size: 16px; font-weight: 700; color: var(--tj-ink); margin-bottom: 6px; display: block; }
+  .step-lead { font-size: 13.5px; color: var(--tj-ink-2); line-height: 1.65; }
 
   .step-swatch-box {
-    margin-top: 8px;
-    padding: 9px 10px;
+    margin-top: 12px;
+    padding: 8px 10px;
     background: var(--tj-canvas);
     border: 1px solid var(--tj-line);
     border-radius: 9px;
   }
-  .step-swatch-title { font-size: 11px; color: var(--tj-ink-2); font-weight: 600; margin-bottom: 7px; display: flex; justify-content: space-between; }
+  .step-swatch-title {
+    font-size: 11px;
+    color: var(--tj-ink-3);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
   .step-swatch-dots { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
-  /* ── 6. 隱私與開源 Trust ─────────────────────────────────────── */
-  .trust-section { padding: 48px 0; background: #FFFFFF; border-bottom: 1px solid var(--tj-line); }
-  @media (max-width: 650px) { .trust-section { padding: 36px 0; } }
-  .trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  @media (max-width: 720px) { .trust-grid { grid-template-columns: 1fr; } }
+  /* ── 5. 隱私與開源 Trust ─────────────────────────────────────── */
+  .trust-section { padding: 38px 0; background: #FFFFFF; border-bottom: 1px solid var(--tj-line); }
+  @media (max-width: 650px) { .trust-section { padding: 28px 0; } }
+  .trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { .trust-grid { grid-template-columns: 1fr; gap: 12px; } }
   .trust-card {
     background: var(--tj-canvas);
     border: 1px solid var(--tj-line);
     border-radius: var(--tj-radius-md);
-    padding: 22px 22px;
+    padding: 18px 20px;
   }
-  .trust-badge-label {
-    display: inline-block;
-    font-family: var(--tj-font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    background: var(--tj-ink);
-    color: #FFFFFF;
-    padding: 3px 9px;
-    border-radius: 5px;
-    margin-bottom: 12px;
+  .trust-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
-  .trust-title { font-size: 18.5px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 10px; }
-  .trust-desc { font-size: 14px; color: var(--tj-ink-2); line-height: 1.75; }
+  .trust-title svg { color: var(--tj-brand); flex-shrink: 0; }
+  .trust-desc { font-size: 13.8px; color: var(--tj-ink-2); line-height: 1.7; }
 
-  /* ── 7. 編者的話 Story ───────────────────────────────────────── */
-  .story-section { padding: 48px 0; border-bottom: 1px solid var(--tj-line); }
-  @media (max-width: 650px) { .story-section { padding: 36px 0; } }
+  /* ── 6. 編者的話、結尾 CTA 與近期更新（CTA 維持置中 G19） ─────── */
+  .closing-section { padding: 38px 0 28px; }
+  @media (max-width: 650px) { .closing-section { padding: 28px 0 22px; } }
+
   .story-box {
-    max-width: 740px;
-    margin: 0 auto;
+    max-width: 720px;
+    margin: 0 auto 32px;
     background: #FFFFFF;
     border: 1px solid var(--tj-line);
-    border-radius: var(--tj-radius-lg);
-    padding: 28px 30px;
+    border-radius: var(--tj-radius-md);
+    padding: 20px 24px;
   }
-  @media (max-width: 560px) { .story-box { padding: 22px 18px; } }
+  @media (max-width: 560px) { .story-box { padding: 18px; margin-bottom: 26px; } }
   .story-title {
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--tj-line);
+    letter-spacing: 0;
+    margin-bottom: 10px;
   }
-  .story-body p { font-size: 14.5px; color: var(--tj-ink-2); line-height: 1.78; margin-bottom: 12px; }
-  .story-sign-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--tj-line); }
+  .story-body p { font-size: 14px; color: var(--tj-ink-2); line-height: 1.75; margin-bottom: 9px; }
+  .story-body p:last-of-type { margin-bottom: 0; }
+  .story-sign-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--tj-line);
+  }
   .story-mark { color: var(--tj-brand); display: inline-flex; }
-  .story-sign { font-size: 13.5px; color: var(--tj-ink-3); }
+  .story-sign { font-size: 13px; color: var(--tj-ink-3); }
 
-  /* ── 8. CTA & 近期更新 (CTA 維持置中 G19) ─────────────────────── */
-  .cta-section { padding: 48px 0 36px; text-align: center; }
+  .cta-block { text-align: center; margin-bottom: 28px; }
   .cta-btn {
     display: inline-block;
     background: var(--tj-brand);
     color: #FFFFFF;
-    padding: 14px 36px;
-    font-size: 17px;
+    padding: 13px 34px;
+    font-size: 16.5px;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-decoration: none;
     border-radius: var(--tj-radius-sm);
     transition: background var(--tj-dur-fast) var(--tj-ease);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .cta-btn:hover { background: var(--tj-brand-hover); }
-  .cta-sub { font-size: 13.5px; color: var(--tj-ink-3); }
+  .cta-sub { font-size: 13px; color: var(--tj-ink-3); }
 
   .updates {
-    max-width: 740px;
-    margin: 28px auto 0;
-    padding: 20px 24px;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 20px;
     background: #FFFFFF;
     border: 1px solid var(--tj-line);
     border-radius: var(--tj-radius-md);
     text-align: left;
   }
   .updates h3 {
-    font-size: 16px;
+    font-size: 14.5px;
     font-weight: 700;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -728,32 +803,32 @@
     border-radius: 50%;
     background: var(--tj-brand);
   }
-  .upd { display: grid; grid-template-columns: 104px 1fr; gap: 14px; padding: 11px 0; border-top: 1px solid var(--tj-line); }
-  .upd time { white-space: nowrap; font-family: var(--tj-font-mono); font-size: 12px; color: var(--tj-ink-3); padding-top: 3px; }
-  .upd-title { font-size: 14.5px; font-weight: 700; color: var(--tj-ink); line-height: 1.45; }
-  .upd-desc { font-size: 13.5px; color: var(--tj-ink-2); line-height: 1.65; margin-top: 2px; }
+  .upd { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--tj-line); }
+  .upd time { white-space: nowrap; font-family: var(--tj-font-mono); font-size: 11.5px; color: var(--tj-ink-3); padding-top: 2px; }
+  .upd-title { font-size: 14px; font-weight: 700; color: var(--tj-ink); line-height: 1.4; }
+  .upd-desc { font-size: 13px; color: var(--tj-ink-2); line-height: 1.6; margin-top: 2px; }
   @media (max-width: 520px) {
-    .upd { grid-template-columns: 1fr; gap: 3px; }
-    .updates { padding: 18px 16px; }
+    .upd { grid-template-columns: 1fr; gap: 2px; }
+    .updates { padding: 14px 16px; }
   }
 
   /* ── Colophon Footer ─────────────────────────────────────────── */
   .colophon {
-    padding: 24px 0 30px;
+    padding: 20px 0 26px;
     border-top: 1px solid var(--tj-line);
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--tj-ink-3);
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 10px 20px;
-    margin-top: 24px;
+    gap: 8px 18px;
+    margin-top: 12px;
   }
 </style>
 </head>
 <body data-trip-theme="cobalt">
 
-<!-- 頂部導航（G18 單行、G20 飛鳥與手帖） -->
+<!-- 頂部導航（G18 單行、G20 飛鳥與手帖、方案 C） -->
 <header class="topbar">
   <div class="wrapper topbar-inner">
     <a href="#" class="topbar-brand">
@@ -764,7 +839,7 @@
           <path d="M30 40 V51" stroke-width="3.8"/>
         </svg>
       </span>
-      <span class="topbar-logo">旅　人　手　帖</span>
+      <span class="topbar-logo">旅人手帖</span>
     </a>
     <div class="topbar-right">
       <span class="topbar-tag">免註冊 · 完全免費</span>
@@ -773,166 +848,163 @@
   </div>
 </header>
 
-<!-- 1. Hero 首屏 -->
+<!-- 1. Hero 首屏（品牌＋短句＋雙 CTA＋擬真手機預覽） -->
 <section class="hero">
-  <div class="wrapper">
-    <div class="hero-kicker">TRAVELER'S NOTE · No. 01</div>
-    <h1 class="hero-title">旅　人　手　帖</h1>
-    <p class="hero-tagline">
-      不用註冊，10 分鐘把排好的行程做成手機桌面 App。<br>
-      點景點直接開地圖導航，行程資料不會存到伺服器。
-    </p>
-    <div class="hero-badges">
-      <span class="hero-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>免註冊</span>
-      <span class="hero-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>點景點開導航</span>
-      <span class="hero-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>資料只存在連結裡</span>
-      <span class="hero-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>免費、MIT 開源</span>
-    </div>
-  </div>
-</section>
-
-<!-- 2. 成品展示 Showcase -->
-<section class="sample-showcase">
-  <div class="wrapper sample-showcase-inner">
+  <div class="wrapper hero-grid">
     <div>
-      <h2 class="sample-headline">加到手機桌面，跟旅伴共享同一份行程</h2>
-      <p class="sample-body">
-        照著四個步驟做，就能把行程放進手機桌面，打開就像一般 App。把連結傳給旅伴就能一起看，裡面有每日時間軸、Google 地圖導航、航班住宿，以及清單裡的打包與購物項目；需要多人同步時，開進階版就能加上即時記帳和集合倒數。
+      <div class="hero-kicker">TRAVELER'S NOTE · No. 01</div>
+      <h1 class="hero-title">旅人手帖</h1>
+      <p class="hero-tagline">
+        10 分鐘把排好的行程做成手機網頁。<br>
+        免註冊、點景點直接開導航，行程資料不存伺服器。
       </p>
-      <div>
-        <a href="./trip-app-v2/" target="_blank" rel="noopener" class="sample-link-btn">打開「東北賞櫻 8 天」完整範例 ↗</a>
+      <div class="hero-actions">
+        <a href="./generator/" class="btn-hero-primary">開始製作 ↗</a>
+        <a href="./trip-app-v2/" target="_blank" rel="noopener" class="btn-hero-secondary">打開東北範例 ↗</a>
       </div>
-      <div class="sample-pin-tips">
-        <p>• 範例沒有設 PIN 碼，點開就能看</p>
-        <p>• 自己做行程時可以設 4 位數 PIN 碼，避免外人誤開</p>
-      </div>
+      <p class="hero-meta">免費開源（MIT） · 7 款主題色 · 可匯出旅行海報</p>
     </div>
 
-    <!-- Design System v1.0 互動手機預覽（保留原始東北賞櫻文案） -->
+    <!-- 擬真手機預覽 -->
     <div class="phone-col">
+      <div class="phone-shell">
+        <div class="mockup-phone" aria-hidden="true">
+          <div class="m-statusbar">
+            <span class="m-sb-time">9:41</span>
+            <span class="m-island"></span>
+            <span class="m-sb-icons">
+              <svg width="13" height="10" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="8" width="2.5" height="4" rx="0.8"/><rect x="4" y="6" width="2.5" height="6" rx="0.8"/><rect x="8" y="3.5" width="2.5" height="8.5" rx="0.8"/><rect x="12" y="1" width="2.5" height="11" rx="0.8"/></svg>
+              <svg width="13" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M4.2 7a5.8 5.8 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+              <svg width="18" height="10" viewBox="0 0 22 11" fill="none"><rect x="0.8" y="1" width="17.5" height="9" rx="2.5" stroke="currentColor" stroke-width="1.3"/><rect x="2.6" y="2.8" width="13.5" height="5.4" rx="1.2" fill="currentColor"/><path d="M20 3.8v3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+          </div>
+
+          <div class="m-top">
+            <div class="m-summary">
+              <div class="m-top-row">
+                <div>
+                  <div class="m-title">東北賞櫻之旅</div>
+                  <div class="m-meta">仙台・平泉・青森・松島</div>
+                </div>
+                <div class="m-countdown">
+                  <div class="m-cd-num">D-30</div>
+                  <div class="m-cd-label">出發倒數</div>
+                </div>
+              </div>
+              <div class="m-pills">
+                <span class="m-pill">4/15－22</span>
+                <span class="m-pill">8天7夜</span>
+                <span class="m-pill">6人同行</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="m-body">
+            <div class="m-day-head">
+              <span class="m-day-badge"><span>Day 1</span><span>15</span></span>
+              <div>
+                <div class="m-day-theme">抵達仙台・市區</div>
+                <div class="m-day-sub">4/15（三）· 3 個行程點</div>
+              </div>
+            </div>
+
+            <div class="m-tl-row is-flight">
+              <div class="m-rail"><span class="m-dot"></span><span class="m-stem"></span></div>
+              <div class="m-act-card">
+                <svg class="m-act-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                <div class="m-act-info">
+                  <div class="m-act-name">桃園機場集合</div>
+                  <div class="m-act-sub">CI118 班機</div>
+                </div>
+                <div class="m-act-right"><span class="m-time-tag">08:30</span></div>
+              </div>
+            </div>
+
+            <div class="m-tl-row">
+              <div class="m-rail"><span class="m-dot"></span><span class="m-stem"></span></div>
+              <div class="m-act-card">
+                <svg class="m-act-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div class="m-act-info">
+                  <div class="m-act-name">仙台機場抵達</div>
+                  <div class="m-act-sub">仙台空港</div>
+                </div>
+                <div class="m-act-right">
+                  <span class="m-time-tag">16:00</span>
+                  <span class="m-map-btn">
+                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    導航
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="m-tl-row is-stay">
+              <div class="m-rail"><span class="m-dot"></span><span class="m-stem"></span></div>
+              <div class="m-act-card">
+                <svg class="m-act-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 18h20"/></svg>
+                <div class="m-act-info">
+                  <div class="m-act-name">Check-in 飯店</div>
+                  <div class="m-act-sub">ホテル京阪仙台</div>
+                </div>
+                <div class="m-act-right">
+                  <span class="m-map-btn">
+                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    導航
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="m-nav">
+            <div class="m-nav-btn active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>行程</span>
+            </div>
+            <div class="m-nav-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+              <span>清單</span>
+            </div>
+            <div class="m-nav-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span>集合</span>
+            </div>
+            <div class="m-nav-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span>記帳</span>
+            </div>
+          </div>
+
+          <div class="m-homebar"><span></span></div>
+        </div>
+      </div>
+
       <div class="phone-theme-bar">
-        <span class="phone-theme-lbl" id="phoneThemeName">靛藍</span>
+        <span class="phone-theme-lbl" id="phoneThemeName">試換配色 · 靛藍</span>
         <div class="phone-theme-dots" id="phoneThemeDots" aria-label="切換 7 款行程主題色"></div>
       </div>
-
-      <div class="mockup-phone" aria-hidden="true">
-        <div class="m-top">
-          <div class="m-summary">
-            <div class="m-top-row">
-              <div>
-                <div class="m-title">東北賞櫻之旅</div>
-                <div class="m-meta">仙台・平泉・青森・松島</div>
-              </div>
-              <div class="m-countdown">
-                <div class="m-cd-num">D-30</div>
-                <div class="m-cd-label">出發倒數</div>
-              </div>
-            </div>
-            <div class="m-pills">
-              <span class="m-pill">4/15－22</span>
-              <span class="m-pill">8天7夜</span>
-              <span class="m-pill">6人同行</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="m-body">
-          <div class="m-day-head">
-            <span class="m-day-badge"><span>Day 1</span><span>15</span></span>
-            <div>
-              <div class="m-day-theme">抵達仙台・市區</div>
-              <div class="m-day-sub">4/15（三）· 3 個行程點</div>
-            </div>
-          </div>
-
-          <div class="m-tl-row is-flight">
-            <div class="m-rail"><span class="m-dot"></span><span class="m-stem"></span></div>
-            <div class="m-act-card">
-              <svg class="m-act-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
-              <div class="m-act-info">
-                <div class="m-act-name">桃園機場集合</div>
-                <div class="m-act-sub">CI118 班機</div>
-              </div>
-              <div class="m-act-right"><span class="m-time-tag">08:30</span></div>
-            </div>
-          </div>
-
-          <div class="m-tl-row">
-            <div class="m-rail"><span class="m-dot"></span><span class="m-stem"></span></div>
-            <div class="m-act-card">
-              <svg class="m-act-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <div class="m-act-info">
-                <div class="m-act-name">仙台機場抵達</div>
-                <div class="m-act-sub">仙台空港</div>
-              </div>
-              <div class="m-act-right">
-                <span class="m-time-tag">16:00</span>
-                <span class="m-map-btn">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                  導航
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div class="m-tl-row is-stay">
-            <div class="m-rail"><span class="m-dot"></span><span class="m-stem"></span></div>
-            <div class="m-act-card">
-              <svg class="m-act-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 18h20"/></svg>
-              <div class="m-act-info">
-                <div class="m-act-name">Check-in 飯店</div>
-                <div class="m-act-sub">ホテル京阪仙台</div>
-              </div>
-              <div class="m-act-right">
-                <span class="m-map-btn">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                  導航
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="m-nav">
-          <div class="m-nav-btn active">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <span>行程</span>
-          </div>
-          <div class="m-nav-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
-            <span>清單</span>
-          </div>
-          <div class="m-nav-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            <span>集合</span>
-          </div>
-          <div class="m-nav-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-            <span>記帳</span>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- 3. 核心功能 Features -->
+<!-- 2. 核心功能 Features -->
 <section class="features-section">
   <div class="wrapper">
     <div class="section-header">
-      <div class="section-eyebrow">核心功能</div>
-      <h2 class="section-title">查路線、看天氣、找車位，都在行程頁裡直接完成</h2>
-      <p class="section-desc">不用在文件、地圖和群組之間來回切換。</p>
+      <div class="section-eyebrow">01 · 核心功能</div>
+      <h2 class="section-title">查路線、看天氣、找車位，都在行程頁裡完成</h2>
     </div>
 
     <div class="features-grid">
       <div class="feature-card">
         <div>
-          <div class="feature-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div class="feature-head">
+            <div class="feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <h3 class="feature-title">點景點直接開導航</h3>
           </div>
-          <h3 class="feature-title">點一下景點直接開導航，不用現場複製地址</h3>
-          <p class="feature-desc">事先把 Google 地圖連結貼進景點，到了當地點一下直接開地圖導航。</p>
+          <p class="feature-desc">先貼好 Google 地圖連結，到當地點一下就開地圖，不用站在路口複製地址。</p>
         </div>
         <div class="micro-ui-wrap">
           <div class="micro-spot-card">
@@ -942,7 +1014,7 @@
             </div>
             <div class="micro-btn-brand">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-              <span>Google Maps 導航 ↗</span>
+              <span>地圖導航 ↗</span>
             </div>
           </div>
         </div>
@@ -950,21 +1022,23 @@
 
       <div class="feature-card">
         <div>
-          <div class="feature-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <div class="feature-head">
+            <div class="feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </div>
+            <h3 class="feature-title">出發前看景點天氣</h3>
           </div>
-          <h3 class="feature-title">出發前 16 天看各景點天氣，比較好收行李</h3>
-          <p class="feature-desc">只要景點有貼地圖連結，就會抓那個位置的 16 天預報，看得出每天氣溫和降雨機率。</p>
+          <p class="feature-desc">直接抓每個景點的 16 天預報，收行李前先看每天氣溫和降雨機率。</p>
         </div>
         <div class="micro-ui-wrap">
           <div class="micro-spot-card">
             <div class="micro-spot-left">
-              <span class="micro-spot-meta">Day 1 抵達</span>
+              <span class="micro-spot-meta">Day 1</span>
               <span class="micro-spot-name">仙台空港</span>
             </div>
             <div class="micro-weather-badge">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-              <span>18°C 晴 · 降雨 10%</span>
+              <span>18°C 晴 · 10%</span>
             </div>
           </div>
         </div>
@@ -972,11 +1046,13 @@
 
       <div class="feature-card">
         <div>
-          <div class="feature-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+          <div class="feature-head">
+            <div class="feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+            </div>
+            <h3 class="feature-title">自駕找附近停車場</h3>
           </div>
-          <h3 class="feature-title">自駕直接搜景點附近停車場，不用打外文</h3>
-          <p class="feature-desc">快到景點時點一下停車鈕，會用當地語言搜尋景點附近的停車場，不用現場切鍵盤打字。</p>
+          <p class="feature-desc">點一下會用當地語言搜尋景點周邊停車場，出國不用切鍵盤打外文。</p>
         </div>
         <div class="micro-ui-wrap">
           <div class="micro-spot-card">
@@ -986,7 +1062,7 @@
             </div>
             <div class="micro-btn-brand">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
-              <span>搜尋周邊停車 ↗</span>
+              <span>找停車場 ↗</span>
             </div>
           </div>
         </div>
@@ -995,164 +1071,123 @@
   </div>
 </section>
 
-<!-- 4. 旅行海報成果展 -->
+<!-- 3. 旅行海報成果展 -->
 <section class="poster-showcase-section">
   <div class="wrapper poster-showcase-inner">
     <div>
-      <span class="poster-badge">直接匯出圖片 · 不用另外排版</span>
-      <h2 class="poster-headline">單日小卡傳群組，整趟行程還能做成旅行海報</h2>
+      <div class="section-eyebrow">02 · 旅行海報</div>
+      <h2 class="section-title">單日小卡傳群組，整趟做成旅行海報</h2>
       <p class="poster-desc">
-        出發當天可以把那天的行程存成一張單日小卡傳到群組，也能換上代表照片。不想曝光訂位代號、住宿地點或天氣，匯出前關掉就好。<br><br>
-        整趟行程也能存成 9:16 直式海報發到限動，底部會附 QR Code，朋友掃了就能看到行程或自己做一本。
+        當天行程可以存成單日小卡、放張代表照傳給旅伴；整趟也能匯出直式海報發限動，下方留好空間方便自己加字或貼貼紙。訂位代號、住宿或天氣不想曝光，匯出前關掉就好。
       </p>
-      <div class="poster-tags">
-        <span class="poster-tag-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>單日小卡可放代表照</span>
-        <span class="poster-tag-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>整趟行程 9:16 直式海報</span>
-        <span class="poster-tag-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>訂位代號、住宿、天氣可隱藏</span>
-        <span class="poster-tag-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>底部附 QR Code</span>
-      </div>
     </div>
 
     <div class="poster-images-wrap">
       <div>
-        <div class="poster-cap">【單日行程小卡】</div>
+        <div class="poster-cap">單日行程小卡</div>
         <img class="poster-img" src="./images/poster-single-day-card.png" alt="單日行程小卡範例，顯示 Day 2 仙台市區賞櫻的景點清單與住宿">
       </div>
       <div>
-        <div class="poster-cap">【全行程 9:16 海報】</div>
+        <div class="poster-cap">全行程 9:16 海報</div>
         <img class="poster-img" src="./images/poster-full-trip.png" alt="全行程直式海報範例，顯示每日行程主題與圖示的整趟旅程總覽">
       </div>
     </div>
   </div>
 </section>
 
-<!-- 5. How It Works 四步驟 -->
+<!-- 4. How It Works 四步驟（白話、站在尚未開始製作的訪客視角） -->
 <section class="how-section">
   <div class="wrapper">
     <div class="section-header">
-      <div class="section-eyebrow">製作流程</div>
-      <h2 class="section-title">四個步驟，10 分鐘建立你的專屬行程網頁</h2>
-      <p class="section-desc">不用學新工具，把原本排好的筆記直接轉成行程頁。</p>
+      <div class="section-eyebrow">03 · 製作流程</div>
+      <h2 class="section-title">四個步驟，把筆記變成行程網頁</h2>
     </div>
 
     <div class="steps-grid">
       <div class="step-card">
-        <div>
-          <div class="step-top-row">
-            <div><span class="step-num">01</span><span class="step-num-line"></span></div>
-            <span class="step-phase-badge">免費 AI 就能用</span>
-          </div>
-          <span class="step-label">建立行程</span>
-          <p class="step-lead">複製整理指令貼給平常在用的 AI，把筆記或機票訂房截圖轉成行程表。</p>
+        <div class="step-top-row">
+          <div><span class="step-num">01</span><span class="step-num-line"></span></div>
+          <span class="step-phase-badge">草稿直接貼</span>
         </div>
-        <div class="step-pills">
-          <div class="feature-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>免費版 AI 就能跑</span></div>
-          <div class="feature-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>文字筆記和訂單截圖都能貼</span></div>
-          <div class="feature-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>也能從零填寫或打開舊行程修改</span></div>
+        <span class="step-label">匯入行程</span>
+        <p class="step-lead">把寫好的行程草稿或訂房截圖貼給 AI，幾秒鐘就能整理好，不用重新打字。</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-top-row">
+          <div><span class="step-num">02</span><span class="step-num-line"></span></div>
+          <span class="step-phase-badge">自由調整</span>
+        </div>
+        <span class="step-label">補上地點與順序</span>
+        <p class="step-lead">確認每天的景點順序，貼上 Google 地圖連結，行程頁就會自動帶出導航和天氣。</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-top-row">
+          <div><span class="step-num">03</span><span class="step-num-line"></span></div>
+          <span class="step-phase-badge">7 款配色</span>
+        </div>
+        <span class="step-label">挑個喜歡的主題色</span>
+        <p class="step-lead">幫這趟旅行選一個代表色，讓每本手帖都有自己的風格。</p>
+        <div class="step-swatch-box">
+          <div class="step-swatch-title">
+            <span>點點看配色</span>
+          </div>
+          <div class="step-swatch-dots" id="stepSwatchDots"></div>
         </div>
       </div>
 
       <div class="step-card">
-        <div>
-          <div class="step-top-row">
-            <div><span class="step-num">02</span><span class="step-num-line"></span></div>
-            <span class="step-phase-badge">自動帶入</span>
-          </div>
-          <span class="step-label">編輯行程</span>
-          <p class="step-lead">把景點的 Google 地圖連結貼進來，會自動抓位置和 16 天天氣，也能補上航班和 PIN 碼。</p>
+        <div class="step-top-row">
+          <div><span class="step-num">04</span><span class="step-num-line"></span></div>
+          <span class="step-phase-badge">免下載</span>
         </div>
-        <div class="step-pills">
-          <div class="feature-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>貼地圖連結自動抓地點名稱</span></div>
-          <div class="feature-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>自動抓出發前 16 天預報</span></div>
-          <div class="feature-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>可自訂 4 位數 PIN 碼</span></div>
-        </div>
-      </div>
-
-      <div class="step-card">
-        <div>
-          <div class="step-top-row">
-            <div><span class="step-num">03</span><span class="step-num-line"></span></div>
-            <span class="step-phase-badge">即時預覽</span>
-          </div>
-          <span class="step-label">挑選顏色</span>
-          <p class="step-lead">有 7 種主題色可以挑，選完馬上用你的真實行程和旅伴名單預覽。</p>
-        </div>
-        <div class="step-pills">
-          <div class="feature-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>內建 7 種主題配色</span></div>
-          <div class="feature-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>用真實行程即時預覽</span></div>
-          <div class="step-swatch-box">
-            <div class="step-swatch-title">
-              <span>可選主題色彩：</span>
-              <span style="color:var(--tj-ink-3);font-weight:400;">點擊試看</span>
-            </div>
-            <div class="step-swatch-dots" id="stepSwatchDots"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="step-card">
-        <div>
-          <div class="step-top-row">
-            <div><span class="step-num">04</span><span class="step-num-line"></span></div>
-            <span class="step-phase-badge">開瀏覽器就能用</span>
-          </div>
-          <span class="step-label">分享行程</span>
-          <p class="step-lead">手機瀏覽器點「加入主畫面」就能放在桌面，把連結傳進群組，旅伴點開就能看。</p>
-        </div>
-        <div class="step-pills">
-          <div class="feature-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>瀏覽器加入主畫面就能當 App 用</span></div>
-          <div class="feature-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>不用進 App Store 下載或登入</span></div>
-          <div class="feature-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>一條連結傳群組就能共享</span></div>
-        </div>
+        <span class="step-label">產生網址傳給旅伴</span>
+        <p class="step-lead">產生專屬網址直接傳群組，手機打開就能看，加到桌面就像 App。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 6. 隱私至上 · 完全開源 Trust -->
+<!-- 5. 隱私與開源 Trust -->
 <section class="trust-section">
   <div class="wrapper">
     <div class="section-header">
-      <div class="section-eyebrow">Trust &amp; Open Source</div>
+      <div class="section-eyebrow">04 · 隱私與開源</div>
       <h2 class="section-title">行程不存伺服器，程式碼完全開源</h2>
-      <p class="section-desc">一個人做來自己用的小工具，重點只有兩件。</p>
     </div>
 
     <div class="trust-grid">
       <div class="trust-card">
-        <span class="trust-badge-label">PRIVACY FIRST</span>
-        <h3 class="trust-title">行程不存伺服器，資料留在你自己手上</h3>
-        <p class="trust-desc">
-          預設分享連結會把行程直接放進網址裡，旅伴打開時在手機本地讀取。旅人手帖的伺服器不會存下你的行程內容，也不追蹤使用紀錄。<br><br>
-          如果多人出遊需要即時記帳和集合通知，可以接你自己申請的 Firebase，資料一樣留在你自己的帳號裡。
-        </p>
+        <h3 class="trust-title">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          資料留在你自己手上
+        </h3>
+        <p class="trust-desc">行程直接編碼在分享網址裡，旅伴手機本地讀取，伺服器不留存也不追蹤。需要多人即時記帳和集合通知時，可接你自己的免費 Firebase。</p>
       </div>
 
       <div class="trust-card">
-        <span class="trust-badge-label">MIT OPEN SOURCE</span>
-        <h3 class="trust-title">免費使用，程式碼採 MIT 開源</h3>
-        <p class="trust-desc">
-          這個工具原本是做來解決我自己排行程的麻煩，不用付費、沒有訂閱，也不用註冊。<br><br>
-          程式碼採 MIT 授權公開，你可以直接拿去用、改程式，或自己架一個版本。
-        </p>
+        <h3 class="trust-title">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          免費使用，MIT 開源
+        </h3>
+        <p class="trust-desc">沒有帳號、沒有訂閱、完全免費。程式碼採 MIT 授權公開，你可以直接使用、修改，或自己架一個版本。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 7. 編者的話 Story -->
-<section class="story-section">
+<!-- 6. 編者的話、結尾 CTA（維持置中 G19）與近期更新 -->
+<section class="closing-section">
   <div class="wrapper">
     <div class="story-box">
-      <h2 class="story-title">為什麼我做了這本旅人手帖？</h2>
+      <h2 class="story-title">為什麼做了這本旅人手帖？</h2>
       <div class="story-body">
-        <p>每次排自由行，出發前我的 Google 文件都整理得很完整：哪天去哪裡、航班住宿、地圖連結全部寫好。</p>
-        <p>但到了當地，常常變成站在路口翻文件找地址，再複製貼進地圖導航，同時還要切回群組跟旅伴對集合時間。走完一天，光是查資料就累了一半。</p>
-        <p>所以我做了一個自己用起來順手的工具：不用註冊、不把行程存到別人的伺服器，加到手機桌面就像一般 App，景點點一下直接開導航。</p>
-        <p>少花點時間翻文件，多看一點眼前的風景。</p>
+        <p>每次排自由行，出發前都把景點、航班和地圖連結整理在文件裡；但到了當地，卻常站在路口翻文件複製地址，還要切回群組對集合時間。</p>
+        <p>所以我做了這本自己用起來順手的小本子，少花點時間翻文件，多看一點眼前的風景。</p>
         <div class="story-sign-wrap">
           <span class="story-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
               <path d="M15 22 Q22.5 11 30 19 Q37.5 11 45 22" stroke-width="4.4"/>
               <path d="M8 40 Q19 34 30 40 Q41 34 52 40 V51 Q41 45 30 51 Q19 45 8 51 Z" stroke-width="3.8"/>
               <path d="M30 40 V51" stroke-width="3.8"/>
@@ -1162,23 +1197,20 @@
         </div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- 8. CTA & 近期更新 -->
-<section class="cta-section">
-  <div class="wrapper">
-    <div>
-      <a href="./generator/" class="cta-btn">翻 開 手 帖 →</a>
+    <div class="cta-block">
+      <div>
+        <a href="./generator/" class="cta-btn">翻開手帖 →</a>
+      </div>
+      <div class="cta-sub">不用註冊，10 分鐘做出你的第一份行程網頁</div>
     </div>
-    <div class="cta-sub">不用註冊，10 分鐘做出你的第一份行程網頁</div>
 
-    <!-- 近期更新：最新 3 則直接顯示，第 4 則起放進下方 <details>（新的加在最上面） -->
+    <!-- 近期更新：最新 3 則直接顯示 -->
     <div class="updates">
       <h3>近期更新</h3>
-      <div class="upd"><time datetime="2026-11-13">2026-11-13</time><div><div class="upd-title">行程臨時變了，當天的標題也能跟著換</div><div class="upd-desc">跑行程難免遇到意外，臨時換了幾個景點，分享當日海報到 IG 時，標題卻還是原本的安排？現在你可以自己改每天的行程標題，海報也會一起更新。</div></div></div>
-      <div class="upd"><time datetime="2026-10-12">2026-10-12</time><div><div class="upd-title">同一趟旅行，可以各走各的行程</div><div class="upd-desc">旅伴可以分成幾組，各自排自己的行程；選好「我是誰」之後，行程頁只會顯示屬於你的部分。</div></div></div>
-      <div class="upd"><time datetime="2026-10-12">2026-10-12</time><div><div class="upd-title">集合提醒，只通知需要的人</div><div class="upd-desc">發起集合時，可以選擇通知全員、某一組，或是自己挑選的人。</div></div></div>
+      <div class="upd"><time datetime="2026-11-13">2026-11-13</time><div><div class="upd-title">當天標題也能現場改</div><div class="upd-desc">臨時換景點時可直接在 App 修改每日標題，分享海報也會同步更新。</div></div></div>
+      <div class="upd"><time datetime="2026-10-12">2026-10-12</time><div><div class="upd-title">同一趟旅行，可以各走各的行程</div><div class="upd-desc">旅伴可分組各自排程，選好「我是誰」後只顯示屬於你的行程。</div></div></div>
+      <div class="upd"><time datetime="2026-10-12">2026-10-12</time><div><div class="upd-title">集合提醒，只通知需要的人</div><div class="upd-desc">發起集合時可選擇通知全員、特定組別或自選成員。</div></div></div>
     </div>
   </div>
 </section>
@@ -1214,7 +1246,7 @@
   function applyTheme(key) {
     const th = THEMES.find(x => x.key === key) || THEMES[0];
     document.body.setAttribute('data-trip-theme', th.key);
-    document.getElementById('phoneThemeName').textContent = th.name;
+    document.getElementById('phoneThemeName').textContent = '試換配色 · ' + th.name;
     document.querySelectorAll('.th-dot').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.pickTheme === th.key);
     });
