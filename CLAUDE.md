@@ -26,8 +26,8 @@
 | G14 | 行程 App 可改每日標題（按日卡存，分組各組分開）、可恢復原本標題並復原；日卡、海報、選天選單、分享文字都顯示改過的標題；同步範圍跟景點相同 | `_theme`、`showDayThemeForm`（樣板） | `docs/acceptance/day-theme-home-name.md` |
 | G15 | 分組由 AI 從草稿找出：第一步「有分頭」只有開關＋說明；匯入以 AI 的 `groups` 建立成員與組別（最多 3 組）；沒分組時整理指令只多「程式碼框」一行；匯入能讀 Gemini 複製格式、貼到整理指令時直接說明 | `groupsFromImport`、`buildGroupSection`、`importAiJson` | `docs/acceptance/group-ai-detect.md` |
 | G16 | 景點圖示：6 大類 41 個精選 emoji，AI 與使用者共用；介面只顯示大類名稱（交通、住宿、飲食、遊覽、購物、其他）＋「自訂」可放任何 emoji；AI 挑清單以外的匯入時換成 📍；不顯示每天的 emoji | `ICON_CATALOG`（產生器）、`ITIN_ICON_CATALOG`（樣板，兩份要相同） | `docs/acceptance/activity-icons.md` |
-| G17 | 整趟海報下方沒有網址列（圖片上的網址與 QR code 保留）；單日海報不邀請使用產生器 | 樣板的海報分享視窗 | `docs/acceptance/activity-icons.md` J6 |
-| G18 | 品牌名稱「旅　人　手　帖」在手機（320px 起）首頁頂部、首頁大標題、產生器頂部都一行顯示 | `index.html`、`generator/index.html` 的 CSS | `docs/acceptance/brand-title-wrap.md` |
+| G17 | 整趟海報下方沒有網址列（圖片底部僅留極細單行網址，**不放 QR code**）；單日海報不放網址、不邀請使用產生器 | 樣板的海報分享視窗（`drawShowcaseCanvas`） | `docs/acceptance/activity-icons.md` J6；2026-12-11 Claire 確認拿掉 QR code 並改為柔色底＋純白圓角卡 |
+| G18 | 品牌名稱「旅人手帖」（無全形空白，方案 C 緊湊字距）在手機（320px 起）首頁頂部、首頁大標題、產生器頂部都一行顯示 | `index.html`、`generator/index.html` 的 CSS | `docs/acceptance/brand-title-wrap.md`；2026-12-11 Claire 確認改用方案 C |
 | G19 | 首頁「雜誌左邊線」排版：首屏（小字、品牌名稱＋墨線、說明、標籤）與各區標題靠左、上方墨線，和下方卡片左緣對齊；結尾「翻開手帖」維持置中；手機與桌機一致 | `index.html` 的 `.hero*`、`.section-header`、`.section-eyebrow` | `docs/acceptance/landing-b-bird-logo.md` L1–L5 |
 | G20 | 品牌圖記「飛鳥與手帖」全站一致：首頁頂部、產生器頂部、`icon.svg`／`v/icon.svg`、`favicon.svg`（小尺寸加粗）、分享行程 App 圖示（產生器下載版、Android 圓形裁切版、`/v/` 版，底色用行程主題色）、樣板 `.trip-mark` | 上述檔案；`buildTripIconSvg`、`buildTripIconMaskableSvg`、`generateIconSvg` | `docs/acceptance/landing-b-bird-logo.md` L6–L10 |
 
