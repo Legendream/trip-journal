@@ -9,8 +9,8 @@
   <meta name="apple-mobile-web-app-title" content="東北賞櫻">
   <title>東北賞櫻之旅 2026</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23c94b72'/%3E%3Ctext y='130' x='96' text-anchor='middle' font-size='110'%3E🌸%3C/text%3E%3C/svg%3E">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23c94b72'/%3E%3Ctext y='130' x='96' text-anchor='middle' font-size='110'%3E🌸%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%238E435A'/%3E%3Cg transform='translate(96,96) scale(2.4)' fill='none' stroke='%23FFFFFF' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-15 -9 Q-7.5 -20 0 -12 Q7.5 -20 15 -9' stroke-width='4.6'/%3E%3Cpath d='M-22 9 Q-11 3 0 9 Q11 3 22 9 V20 Q11 14 0 20 Q-11 14 -22 20 Z' stroke-width='4'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%238E435A'/%3E%3Cg transform='translate(96,96) scale(2.4)' fill='none' stroke='%23FFFFFF' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-15 -9 Q-7.5 -20 0 -12 Q7.5 -20 15 -9' stroke-width='4.6'/%3E%3Cpath d='M-22 9 Q-11 3 0 9 Q11 3 22 9 V20 Q11 14 0 20 Q-11 14 -22 20 Z' stroke-width='4'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -256,7 +256,7 @@
     }
     .who-btn[aria-pressed="true"] { border-color: var(--pink); }
     .who-av { width: 42px; height: 42px; border-radius: 10px; background: var(--pink-pale); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
-    .who-name { font-size: 15px; font-weight: 700; color: var(--text); word-break: break-all; padding-right: 18px; }
+    .who-name { font-size: 15px; font-weight: 700; color: var(--text); overflow-wrap: anywhere; word-break: normal; padding-right: 18px; }
     .who-check { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--pink); display: flex; align-items: center; justify-content: center; }
     .who-skip { display: block; margin: 0 auto; background: none; border: none; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--text-2); padding: 12px 16px; min-height: 44px; cursor: pointer; }
     .swap-sub { font-size: 13px; color: var(--text-2); margin-top: 2px; }
@@ -423,14 +423,27 @@
     .icon-group-items { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
     .icon-pill { font-size: 20px; padding: 4px 10px; }
     .icon-custom-input { flex: 1; min-width: 0; }
-    .day-share-row { padding: 6px 16px 14px; }
-    .day-share-btn {
-      width: 100%; background: #fff; color: var(--pink);
-      border: 1px solid var(--pink); border-radius: 10px;
-      padding: 12px; font-size: 14px; font-weight: 700; font-family: inherit;
-      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    .day-share-row {
+      padding: 4px 16px 12px;
+      display: flex;
+      justify-content: flex-end;
     }
-    .day-share-btn:active { background: var(--pink-pale); }
+    .day-share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FFFFFF;
+      color: var(--text-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .day-share-btn:active { background: var(--canvas); }
     .showcase-entry-row { padding: 10px 16px 4px; }
     .showcase-entry-btn {
       width: 100%; background: var(--pink-pale); color: var(--pink);
@@ -1072,23 +1085,72 @@
     /* Expense overlay */
     .exp-overlay {
       display: none; position: fixed; inset: 0;
-      background: rgba(0,0,0,0.45); z-index: 200; align-items: flex-end;
+      background: rgba(0,0,0,0.45); z-index: 200; align-items: flex-end; justify-content: center;
     }
     .exp-overlay.visible { display: flex; }
     .exp-form-sheet {
       background: white; border-radius: 24px 24px 0 0;
-      padding: 24px 20px;
-      padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
-      width: 100%; max-height: 90vh; overflow-y: auto;
+      padding: 22px 20px;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto;
+    }
+    @media (min-width: 640px) {
+      .exp-overlay { align-items: center; padding: 20px; }
+      .exp-form-sheet { border-radius: 20px; max-height: 88vh; }
     }
 
-    /* ─── 單日行程分享 (Day Share) ───────────────────────────── */
+    /* ─── 單日行程分享 & 海報預覽 ───────────────────────────── */
     .share-preview-wrap {
-      max-height: 46vh; overflow-y: auto; overflow-x: hidden;
-      border: 1px solid var(--border); border-radius: 12px;
-      margin-bottom: 14px; background: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--border); border-radius: 14px;
+      margin-bottom: 14px; background: var(--canvas-2);
+      user-select: none; -webkit-user-select: none;
     }
-    .share-preview-wrap canvas { display: block; width: 100%; height: auto; }
+    .share-preview-wrap canvas {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 44vh;
+      border-radius: 10px;
+      box-shadow: 0 8px 22px rgba(20, 23, 26, 0.12);
+    }
+    .share-preview-wrap canvas.is-draggable { cursor: grab; touch-action: none; }
+    .share-preview-wrap canvas.is-dragging { cursor: grabbing; }
+    .showcase-drag-tip {
+      font-size: 11.5px; color: var(--text-3); text-align: center;
+    }
+    .showcase-zoom-row {
+      display: flex; align-items: center; gap: 8px; margin-top: 8px;
+    }
+    .showcase-zoom-lbl { font-size: 12px; font-weight: 600; color: var(--text-2); flex-shrink: 0; }
+    .showcase-zoom-slider {
+      flex: 1; accent-color: var(--pink); cursor: pointer; min-width: 0;
+    }
+    .showcase-zoom-val {
+      font-family: var(--font-mono); font-size: 11.5px; color: var(--text-2);
+      width: 38px; text-align: right; flex-shrink: 0;
+    }
+    .showcase-acts-drawer {
+      border: 1px solid var(--border); border-radius: 10px; background: var(--canvas);
+      padding: 8px 12px;
+    }
+    .showcase-acts-drawer summary {
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-2);
+      list-style: none; display: flex; align-items: center; justify-content: space-between;
+      user-select: none;
+    }
+    .showcase-acts-drawer summary::-webkit-details-marker { display: none; }
+    .showcase-acts-drawer[open] summary { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .showcase-photo-btn {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%;
+      background: var(--pink-pale); border: 1.5px dashed var(--pink); color: var(--pink-deep, var(--pink));
+      border-radius: 10px; padding: 11px 14px; font-size: 14px; font-weight: 700;
+      font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
 
     /* ─── 行程展示分享 (Showcase Poster) ─────────────────────── */
     .showcase-scope-row { display: flex; gap: 8px; margin-bottom: 14px; }
@@ -1113,12 +1175,6 @@
     .showcase-act input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--pink); }
     .showcase-caption-input { flex: 1; }
     .showcase-caption-count { font-size: 11px; color: var(--text-3); flex-shrink: 0; white-space: nowrap; }
-    .showcase-photo-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #fff; border: 1px dashed var(--border-strong); color: var(--text-2);
-      border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 600;
-      font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
-    }
     .showcase-photo-preview { display: flex; align-items: center; gap: 10px; }
     .showcase-photo-thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
     .showcase-photo-pos-label { margin-top: 12px; }
@@ -1163,11 +1219,13 @@
       padding: 4px 15px 13px;
       border-radius: 0 0 14px 14px;
       gap: 6px;
+      align-items: center;
+      position: relative;
     }
     .trip-title {
       font-size: 19px;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: 0;
       color: var(--text);
     }
     .trip-mark {
@@ -1211,32 +1269,79 @@
       padding: 3px 9px;
       border-radius: 999px;
     }
-    .header-font-row {
-      margin-top: 8px;
-      padding: 0 2px;
-      display: flex;
+    /* 收納式 Aa 字體切換鈕（省下頂部固定高度） */
+    .hdr-font-wrap {
+      margin-left: auto;
+      position: relative;
+      display: inline-flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 5px;
     }
-    .hdr-font-label {
-      color: var(--text-3);
+    .hdr-font-toggle {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-2);
+      border: 1px solid rgba(20, 23, 26, 0.08);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-family: var(--font-sans);
       font-size: 11px;
-      opacity: 1;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
     }
+    .hdr-font-toggle.enlarged {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #FFFFFF;
+    }
+    .hdr-font-pop {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 220;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 6px;
+      box-shadow: 0 10px 26px rgba(20, 23, 26, 0.14);
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .hdr-font-pop.open { display: inline-flex; align-items: center; }
     .hdr-font-btn {
       background: var(--canvas);
       color: var(--text-2);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 11px;
+      padding: 4px 10px;
+      font-size: 12px;
       font-weight: 600;
     }
     .hdr-font-btn.active {
       background: var(--pink);
       border-color: var(--pink);
       color: #FFFFFF;
+    }
+
+    /* 收斂殘留的舊版彩虹色塊（交通、租車、停車、建議餐廳對齊 Design System P3） */
+    .day-transport-card, .parking-section, .restaurant-section {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .dtc-flight, .dtc-car { background: var(--canvas); }
+    .dtc-label, .parking-header, .restaurant-header {
+      color: var(--pink-deep, var(--pink));
+    }
+    .dtc-code, .dtc-car-text, .parking-name, .restaurant-name { color: var(--text); }
+    .dtc-time { color: var(--pink-deep, var(--pink)); font-family: var(--font-mono); }
+    .dtc-car-sub, .parking-note, .restaurant-note { color: var(--text-2); }
+    .parking-lot, .restaurant-item { border-bottom-color: var(--border); }
+    .parking-search-btn {
+      background: var(--pink);
+      color: #FFFFFF;
+      border-radius: 9px;
     }
 
     /* Quiet Meeting Banner + Pulsing Status Indicator Dot */
@@ -1269,19 +1374,91 @@
     .mb-sub { color: #5C4318; opacity: 1; }
 
     /* Center desktop width & remove all heavy pink drop shadows */
-    .tab-panel, #tab-checklist-content, .checklist-tabs, .view-bar, .trash-section {
+    .tab-panel, #tab-checklist-content, .checklist-tabs {
       max-width: 600px;
       margin-left: auto;
       margin-right: auto;
     }
+    .view-bar { padding: 0 0 10px; }
+    .showcase-entry-row { padding: 0 0 10px; }
+    .trash-section { margin: 4px 0 20px; }
+    .me-btn {
+      border: 1px solid var(--border-strong);
+      box-shadow: none;
+      border-radius: 12px;
+      color: var(--text-2);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .me-btn.has-me {
+      background: var(--pink-pale);
+      border-color: transparent;
+      color: var(--pink-deep, var(--pink));
+    }
+    .me-mono { display: inline-flex; align-items: center; justify-content: center; line-height: 1; letter-spacing: 0.01em; }
+    .me-mono.is-2c { font-size: 12.5px; letter-spacing: 0.02em; }
+    .who-av {
+      background: var(--pink-pale);
+      color: var(--pink-deep, var(--pink));
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .who-av.is-2c {
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+    .m-mini-av {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 5px;
+      border-radius: 7px;
+      background: var(--pink-pale);
+      color: var(--pink-deep, var(--pink));
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .exp-payer {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .note-icon, .trash-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0;
+    }
+    .weather-capsule { gap: 4px; }
+    .wx-ico { display: inline-block; flex-shrink: 0; color: var(--text-2); }
     .bottom-nav {
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       box-shadow: none;
+      justify-content: center;
+    }
+    .bottom-nav-inner {
+      display: flex;
+      width: 100%;
+      max-width: 600px;
     }
     .nav-btn { font-weight: 500; }
+    .nav-btn:focus { outline: none; }
+    .nav-btn:focus-visible { outline: 2px solid var(--pink); outline-offset: -3px; border-radius: 8px; }
     .nav-btn.active { color: var(--pink); font-weight: 700; }
     .nav-btn.active .nav-icon { transform: none; }
     .nav-icon { width: 22px; height: 22px; stroke-width: 1.75; }
@@ -1289,7 +1466,7 @@
     /* Flat crisp 1px cards */
     .day-card, .flight-card, .hotel-card, .member-card, .note-item, .list-item,
     .meeting-form-card, .setup-card, .who-btn, .swap-opt, .exp-card, .exp-summary,
-    .exp-settlement, .view-empty {
+    .exp-settlement, .settle-card, .view-empty {
       background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -1303,8 +1480,29 @@
     }
     .day-num { color: var(--pink-deep, var(--pink)); font-size: 9.5px; }
     .day-date { color: var(--pink-deep, var(--pink)); font-size: 16px; font-weight: 700; }
-    .day-theme { letter-spacing: -0.015em; }
+    .day-theme { letter-spacing: 0; }
+    .day-theme-edit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
     .act-item { border-bottom-color: #ECEEEF; }
+    .act-action-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      margin-left: auto;
+      position: relative;
+    }
+    .act-action-btns .act-menu {
+      top: calc(100% + 6px);
+      right: 0;
+    }
+    .act-action-btns .act-menu.up {
+      top: auto;
+      bottom: calc(100% + 6px);
+    }
     .time-tag {
       font-family: var(--font-mono);
       font-size: 11px;
@@ -1374,16 +1572,57 @@
       border-color: var(--pink);
       color: #FFFFFF;
     }
-    .showcase-entry-btn, .itin-add-btn, .note-add-btn {
+    .itin-add-btn, .note-add-btn, .add-trigger {
       background: #FFFFFF;
       border: 1px dashed var(--border-strong);
       color: var(--pink-deep, var(--pink));
       border-radius: 11px;
     }
+    .showcase-entry-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .showcase-entry-btn .ui-ico { color: var(--pink); }
+    .showcase-entry-btn:active { background: var(--canvas); }
+    .exp-add-btn {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      box-shadow: none;
+    }
+    .exp-settle-btn {
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+    .exp-settle-btn.active {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #FFFFFF;
+    }
+    .exp-amount, .settle-amount {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .sec-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      color: var(--text-3);
+      font-size: 12px;
+      margin-left: 6px;
+    }
     .day-share-btn {
       border-color: var(--border-strong);
-      color: var(--text);
-      border-radius: 10px;
+      color: var(--text-2);
+      border-radius: 999px;
     }
     .meeting-active-card {
       background: #FDF5E4;
@@ -1448,6 +1687,20 @@
       vertical-align: -2px;
       flex-shrink: 0;
     }
+    .msg-empty {
+      text-align: center;
+      padding: 48px 24px 32px;
+    }
+    .msg-empty-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-2);
+      margin-bottom: 4px;
+    }
+    .msg-empty-sub {
+      font-size: 13px;
+      color: var(--text-3);
+    }
     .meeting-empty-icon, .msg-empty-icon {
       width: 52px;
       height: 52px;
@@ -1464,13 +1717,29 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 8px;
       color: var(--text-2);
     }
-    .shop-photo-add, .shop-photo-add-inline, .select-all-btn {
+    .del-btn, .exp-del-btn {
+      background: #FDECEB;
+      color: #B33A2E;
+      border-radius: 8px;
+    }
+    .shop-photo-add, .select-all-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
+    }
+    .shop-photo-add-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      align-self: flex-start;
+      gap: 5px;
+      margin-top: 2px;
     }
     .act-ref, .shop-location, .meeting-msg, .exp-note, .settle-even {
       display: flex;
@@ -1538,12 +1807,14 @@
       <span class="pill">2026年4月15－22日</span>
       <span class="pill">8天7夜</span>
       <span class="pill">6人同行</span>
-    </div>
-    <div class="header-font-row">
-      <span class="hdr-font-label">字體</span>
-      <button class="hdr-font-btn" id="hfb-md" onclick="setFontSize('md')">標準</button>
-      <button class="hdr-font-btn" id="hfb-lg" onclick="setFontSize('lg')">大</button>
-      <button class="hdr-font-btn" id="hfb-xl" onclick="setFontSize('xl')">特大</button>
+      <span class="hdr-font-wrap">
+        <button type="button" class="hdr-font-toggle" id="hdr-font-toggle" onclick="toggleFontPop(event)" aria-label="調整字體大小" aria-expanded="false">Aa</button>
+        <div class="hdr-font-pop" id="hdr-font-pop" role="menu">
+          <button class="hdr-font-btn" id="hfb-md" onclick="setFontSize('md')">標準</button>
+          <button class="hdr-font-btn" id="hfb-lg" onclick="setFontSize('lg')">大</button>
+          <button class="hdr-font-btn" id="hfb-xl" onclick="setFontSize('xl')">特大</button>
+        </div>
+      </span>
     </div>
   </div>
 </header>
@@ -1570,31 +1841,33 @@
 
 <!-- Bottom Nav -->
 <nav class="bottom-nav">
-  <button class="nav-btn active" id="nav-itinerary" onclick="switchTab('itinerary')">
-    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-    </svg>
-    <span>行程</span>
-  </button>
-  <button class="nav-btn" id="nav-checklist" onclick="switchTab('checklist')">
-    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>
-    </svg>
-    <span>清單</span>
-  </button>
-  <button class="nav-btn" id="nav-meeting" onclick="switchTab('meeting')">
-    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-    </svg>
-    <span class="nav-dot" id="meeting-dot"></span>
-    <span>集合</span>
-  </button>
-  <button class="nav-btn" id="nav-expenses" onclick="switchTab('expenses')">
-    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
-    </svg>
-    <span>記帳</span>
-  </button>
+  <div class="bottom-nav-inner">
+    <button class="nav-btn active" id="nav-itinerary" onclick="switchTab('itinerary')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      <span>行程</span>
+    </button>
+    <button class="nav-btn" id="nav-checklist" onclick="switchTab('checklist')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>
+      </svg>
+      <span>清單</span>
+    </button>
+    <button class="nav-btn" id="nav-meeting" onclick="switchTab('meeting')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <span class="nav-dot" id="meeting-dot"></span>
+      <span>集合</span>
+    </button>
+    <button class="nav-btn" id="nav-expenses" onclick="switchTab('expenses')">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+      </svg>
+      <span>記帳</span>
+    </button>
+  </div>
 </nav>
 
 <!-- Expense Form Overlay -->
@@ -1675,7 +1948,10 @@
       <button class="msg-close-btn" onclick="closeShowcaseShare()">✕</button>
     </div>
     <div id="showcase-fields"></div>
-    <div class="share-preview-wrap"><canvas id="showcase-canvas"></canvas></div>
+    <div class="share-preview-wrap">
+      <canvas id="showcase-canvas"></canvas>
+      <div class="showcase-drag-tip" id="showcase-drag-tip" hidden>拖移預覽圖可調整照片構圖位置</div>
+    </div>
     <button class="btn btn-pink" id="showcase-send-btn" style="width:100%;font-size:16px;padding:16px" onclick="sendShowcaseShare()">分享</button>
     <div class="showcase-share-hint" id="showcase-share-hint" hidden>用 Chrome 或 Safari 開啟可直接分享</div>
   </div>
@@ -1711,7 +1987,7 @@
 </script>
 <script>
 // ─── Trip Config (generated) ─────────────────────────────────────
-const _CFG = {"meta":{"title":"東北賞櫻之旅 2026","shortTitle":"東北賞櫻","heading":"東北賞櫻之旅","subtitle":"仙台・平泉・青森・弘前・松島","datePill":"2026年4月15－22日","year":2026,"durationPill":"8天7夜","peoplePill":"6人同行","themeColor":"#8E435A","themeAccent":"#6E3144","themeLight":"#CE8FA3","bgColor":"#F6F6F4","bgPale":"#F2DCE3","pin":"0000","storagePrefix":"tohoku2026","swCacheKey":"tohoku2026-v1"},"firebase":{"apiKey":"AIza-demo-mock","databaseURL":"https://demo-mock.firebaseio.com"},"members":[{"name":"Claire","avatar":"🧡"},{"name":"Tony","avatar":"💙"},{"name":"小明","avatar":"💚"},{"name":"小華","avatar":"💛"},{"name":"阿美","avatar":"💜"},{"name":"LKK","avatar":"🩷"}],"days":[{"day":1,"date":"4/15","wd":"三","theme":"抵達仙台","emoji":"✈️","acts":[{"icon":"✈️","name":"桃園機場集合","sub":"CI118","time":"08:30","geo":"25.07932,121.2346"},{"icon":"🛬","name":"仙台機場抵達","sub":"仙台空港","time":"16:00","map":"仙台空港"},{"icon":"🏨","name":"Check-in 飯店","sub":"ホテル京阪仙台","map":"ホテル京阪仙台"}],"hotel":{"name":"ホテル京阪仙台","note":"¥123,400（含4/16）","paid":false,"map":"ホテル京阪仙台"},"flight":{"label":"去程航班","from":"TPE","fromCity":"桃園","to":"SDJ","toCity":"仙台","boarding":"06:30","dept":"08:25","arr":"16:00","num":"CI 118"}},{"day":2,"date":"4/16","wd":"四","theme":"仙台市區賞櫻","emoji":"🌸","acts":[{"icon":"⛩️","name":"瑞鳳殿","sub":"伊達政宗靈廟・賞櫻","map":"瑞鳳殿"},{"icon":"🌸","name":"榴岡公園","sub":"仙台賞櫻名所","map":"榴岡公園 仙台"},{"icon":"⛩️","name":"仙台東照宮","sub":"賞櫻","map":"仙台東照宮"},{"icon":"🛍️","name":"仙台市區購物","sub":"商店街、藥妝、伴手禮","map":"仙台駅","geo":"38.26035,140.88239"}],"hotel":{"name":"ホテル京阪仙台","note":"¥123,400（含4/15-16 兩晚）","paid":false,"map":"ホテル京阪仙台"}},{"day":3,"date":"4/17","wd":"五","theme":"平泉 & 北上夜櫻","emoji":"🏛️","acts":[{"icon":"🚗","name":"租車出發","sub":"7人座×1 ＋ 5人座×1","time":"09:30","geo":"38.25974,140.87665"},{"icon":"🏛️","name":"中尊寺金色堂","sub":"世界文化遺產・平泉","map":"中尊寺金色堂","geo":"39.00094,141.10207"},{"icon":"🌸","name":"北上展勝地","sub":"夜櫻名所","map":"北上展勝地"}],"hotel":{"name":"ANA Holiday Inn","note":"¥72,750","paid":false,"map":"https://maps.app.goo.gl/iBk1aMndmRVf9up29","geo":"39.2774255,141.1229489"},"parking":{"lots":[{"name":"中尊寺第1駐車場","note":"【中尊寺】最靠近入口","map":"中尊寺第1駐車場 平泉"},{"name":"坂の上駐車場","note":"【中尊寺】備案","map":"坂の上駐車場 平泉"},{"name":"展勝地公園駐車場","note":"【北上展勝地】","map":"展勝地公園駐車場 北上"},{"name":"Rest House 駐車場","note":"【北上展勝地】建議15:00前到","map":"北上展勝地レストハウス"}],"searchQuery":"北上展勝地 駐車場"},"car":{"label":"🚗 取車","note":"7人座×1 ＋ 5人座×1・¥177,182 已付清","bookings":["99921331000","99921336800"]}},{"day":4,"date":"4/18","wd":"六","theme":"青森市區","emoji":"🐟","acts":[{"icon":"🐟","name":"古川魚菜市場","sub":"青森最大早市","map":"青森 古川市場","geo":"40.82591,140.73585"},{"icon":"🏮","name":"ねぶたの家ワ・ラッセ","sub":"睡魔祭博物館","map":"ねぶたの家ワ・ラッセ","geo":"40.82957,140.73595"},{"icon":"🍎","name":"A-FACTORY","sub":"青森蘋果酒廠・購物","map":"A-FACTORY 青森"},{"icon":"🏨","name":"Fantastic Story Check-in","sub":"Airbnb・需在 17:30 前抵達","time":"17:30","map":"弘前市 Fantastic Story Airbnb","reserved":true,"geo":"40.59955,140.48521"}],"hotel":{"name":"Fantastic Story（Airbnb）","note":"¥31,600（含4/19）","paid":false,"map":"弘前市 Fantastic Story Airbnb","geo":"40.59955,140.48521"},"parking":{"lots":[{"name":"Paraca 青森古川第一","note":"【古川市場】","map":"パラカ青森古川第1"},{"name":"周辺P共通停車場","note":"【古川市場】備案","map":"青森市 古川市場 駐車場"},{"name":"A-FACTORY 停車場","note":"【A-FACTORY】消費折抵","map":"A-FACTORY 青森 駐車場"}],"searchQuery":"青森市 駐車場"}},{"day":5,"date":"4/19","wd":"日","theme":"弘前全日賞櫻","emoji":"🌸","acts":[{"icon":"🌸","name":"弘前公園","sub":"日本最盛名賞櫻勝地","map":"弘前公園"},{"icon":"🏮","name":"津輕藩睡魔村","sub":"體驗津輕文化","map":"津軽藩ねぷた村"},{"icon":"🌙","name":"弘前公園夜櫻","sub":"燈光絢麗・夜間特別開放","time":"夜","map":"弘前公園"}],"hotel":{"name":"Fantastic Story（Airbnb）","note":"¥31,600（含4/18-19 兩晚）","paid":false,"map":"弘前市 Fantastic Story Airbnb","geo":"40.59955,140.48521"},"parking":{"lots":[{"name":"弘前市役所駐車場","note":"【弘前公園】最佳選擇・建議08:30前到","map":"弘前市役所 駐車場"},{"name":"市立觀光館地下停車場","note":"【弘前公園】備案","map":"弘前市立観光館 駐車場"},{"name":"文化中心停車場","note":"【弘前公園】備案・近東門","map":"弘前文化センター 駐車場"},{"name":"津軽藩ねぷた村停車場","note":"【睡魔村】消費折抵停車費","map":"津軽藩ねぷた村 駐車場"}],"searchQuery":"弘前公園 駐車場"}},{"day":6,"date":"4/20","wd":"一","theme":"松島溫泉・一之坊","emoji":"♨️","acts":[{"icon":"🚗","name":"前往松島","sub":"沿途欣賞風景","geo":"38.36785,141.059"},{"icon":"♨️","name":"松島一之坊","sub":"入住全包式溫泉度假村","map":"松島一の坊","geo":"38.37695,141.07197"},{"icon":"🛁","name":"溫泉 & 懷石料理","sub":"悠閒放鬆日","geo":"38.37695,141.07197"}],"hotel":{"name":"松島一之坊","note":"","paid":true,"map":"松島一の坊","geo":"38.37695,141.07197"},"parking":{"lots":[],"searchQuery":"松島 駐車場"}},{"day":7,"date":"4/21","wd":"二","theme":"松島巡禮 & 仙台 Outlet","emoji":"⛵","acts":[{"icon":"⛵","name":"松島灣遊船","sub":"日本三景之一","map":"松島海岸"},{"icon":"⛩️","name":"瑞巖寺","sub":"伊達政宗菩提寺","map":"瑞巌寺","geo":"38.37218,141.05956"},{"icon":"🛍️","name":"仙台泉 Outlet & Tapio","sub":"最後採買","map":"仙台泉プレミアム・アウトレット"}],"hotel":{"name":"仙台皇家公園酒店","note":"","paid":true,"map":"仙台ロイヤルパークホテル"},"parking":{"lots":[{"name":"瑞巖寺停車場","note":"¥500/次（MapCode: 110 442 138*54）","map":"瑞巌寺 駐車場 松島"},{"name":"松島公園第1～5停車場","note":"備案","map":"松島公園 駐車場"},{"name":"町営三十刈停車場","note":"⚠️ 避免：上坡且距景點遠","warn":true}],"searchQuery":"松島 駐車場"}},{"day":8,"date":"4/22","wd":"三","theme":"返家","emoji":"🏠","acts":[{"icon":"🍳","name":"早餐","sub":"仙台皇家公園酒店・住宿含早餐","geo":"38.3428,140.83807"},{"icon":"⛽","name":"加油","sub":"還車前加油","time":"14:00","map":"ガソリンスタンド 仙台空港","geo":"38.13779,140.92161"},{"icon":"🚗","name":"還車","sub":"返還租車","time":"14:30","geo":"38.13779,140.92161"},{"icon":"✈️","name":"仙台機場起飛","sub":"CI119 → 桃園 20:50","time":"17:20","map":"仙台空港"}],"hotel":null,"flight":{"label":"回程航班","from":"SDJ","fromCity":"仙台","to":"TPE","toCity":"桃園","boarding":"15:50","dept":"17:20","arr":"20:50","num":"CI 119"},"car":null}],"hotels":[{"nights":["4/15","4/16"],"name":"ホテル京阪仙台","loc":"宮城縣・仙台市","note":"現場付 ¥123,400","paid":false,"map":"ホテル京阪仙台"},{"nights":["4/17"],"name":"ANA Holiday Inn","loc":"岩手縣・北上市","note":"現場付 ¥72,750","paid":false,"map":"https://maps.app.goo.gl/iBk1aMndmRVf9up29"},{"nights":["4/18","4/19"],"name":"Fantastic Story（Airbnb）","loc":"青森縣・弘前市","note":"現場付 ¥31,600","paid":false,"map":"弘前市 Fantastic Story Airbnb"},{"nights":["4/20"],"name":"松島一之坊","loc":"宮城縣・松島","note":"已刷卡付清","paid":true,"map":"松島一の坊"},{"nights":["4/21"],"name":"仙台皇家公園酒店","loc":"宮城縣・仙台","note":"已付款","paid":true,"map":"仙台ロイヤルパークホテル"}],"restaurants":{"1":[{"name":"S-PAL 仙台 B1 美食街","note":"仙台車站地下，到埗當晚覓食方便","map":"S-PAL仙台 B1"},{"name":"成城石井 / NewDays","note":"車站內超市，可買零食、飲料備用","map":"成城石井 仙台駅"}],"2":[{"name":"Evian Café","note":"松島附近咖啡廳，網美打卡好去處","map":"Evian Café 松島"},{"name":"Date Cafe O'rder","note":"仙台在地輕食咖啡","map":"Date Cafe Order 仙台"},{"name":"Mamebo","note":"自家烘焙咖啡廳","map":"Mamebo 仙台"}],"3":[{"name":"Cafe Sekimiya","note":"平泉附近的日式甜點咖啡廳","map":"Cafe Sekimiya 平泉"},{"name":"うなぎの笹船","note":"平泉在地鰻魚飯名店","map":"うなぎの笹船 平泉"},{"name":"平泉芭蕉館","note":"在地料理定食，松尾芭蕉路線附近","map":"平泉芭蕉館"},{"name":"焼鳥居酒屋 島鳥","note":"盛岡燒鳥居酒屋，晚餐推薦","map":"焼鳥居酒屋島鳥 盛岡"},{"name":"枕流亭","note":"盛岡在地日式料理","map":"枕流亭 盛岡"}],"4":[{"name":"UGUISU","note":"青森咖啡廳，使用在地食材，環境清新","map":"UGUISU 青森"},{"name":"おさない","note":"青森老牌洋食店，帆立貝奶油飯必點","map":"おさない 青森"}],"5":[{"name":"PIZZERIA MIA","note":"弘前人氣義式披薩，現烤窯烤","map":"PIZZERIA MIA 弘前"},{"name":"食樂處 櫻家","note":"弘前在地定食，賞櫻季超人氣","map":"食楽処さくら家 弘前"},{"name":"Kikufuji","note":"弘前咖啡老店，復古洋館風格","map":"Kikufuji 弘前"},{"name":"大正浪漫茶室","note":"弘前公園附近，甜點 & 輕食，賞花絕配","map":"大正浪漫茶室 弘前"}],"6":[{"name":"松島一之坊","note":"住宿含早晚餐，海景懷石料理","map":"松島一之坊"}],"7":[{"name":"仙台泉 Outlet / Tapio","note":"購物之餘可於 Outlet 美食廣場用餐","map":"仙台泉プレミアムアウトレット"},{"name":"Mamebo","note":"自家烘焙咖啡廳","map":"Mamebo 仙台"}],"8":[]},"weatherLocs":{"4/15":[{"lat":38.26,"lon":140.88,"label":"仙台","key":"sendai"}],"4/16":[{"lat":38.26,"lon":140.88,"label":"仙台","key":"sendai"}],"4/17":[{"lat":39.29,"lon":141.11,"label":"平泉/北上","key":"kitakami"}],"4/18":[{"lat":40.82,"lon":140.74,"label":"青森","key":"aomori"},{"lat":40.6,"lon":140.47,"label":"弘前","key":"hirosaki"}],"4/19":[{"lat":40.6,"lon":140.47,"label":"弘前","key":"hirosaki"}],"4/20":[{"lat":40.6,"lon":140.47,"label":"弘前","key":"hirosaki"},{"lat":38.37,"lon":141.07,"label":"松島","key":"matsushima"}],"4/21":[{"lat":38.32,"lon":140.88,"label":"仙台泉","key":"izumi","fallbackKey":"sendai","fallbackLabel":"仙台"}],"4/22":[{"lat":38.26,"lon":140.88,"label":"仙台","key":"sendai"}]},"checklist":["護照","駕照正本","日文駕照譯本","Visit Japan Web QR Code","日幣現金","信用卡","國際漫遊開通","換洗衣物（8天）","盥洗用品","個人藥品","口罩","充電器 + 行動電源","雨具","保暖外套"],"presetShopping":["🌙 萩之月（仙台）仙台招牌蛋奶餅乾，造型像月亮","🫛 ずんだ餅（仙台）毛豆口味麻糬，仙台獨有","🐟 笹かまぼこ（仙台）竹葉形白魚魚板真空包","🍎 青森蘋果派（青森）整顆蘋果製作的得獎甜點","🧃 青森蘋果汁（青森）津輕蘋果100%純汁，甘甜無比","🍘 南部せんべい（岩手）南部傳統薄脆餅，多種口味","🦪 松島牡蠣製品（松島）松島特產海鮮伴手禮","🍡 松島もなか（松島）松島名物最中餅"],"removedPresets":[],"notes":[{"icon":"🔌","text":"日本插座電壓 100V，雙孔同台灣，無須轉接頭"},{"icon":"📱","text":"提前完成 Visit Japan Web 申請，截圖 QR Code 備用"},{"icon":"🚗","text":"租車須攜帶駕照正本及日文譯本，兩者缺一不可"},{"icon":"🍱","text":"長輩用餐建議選西京燒、煮付等無刺魚料理"},{"icon":"📶","text":"出發前確認國際漫遊已開通，或準備 SIM 卡"},{"icon":"🚻","text":"長途開車前先如廁，日本休息站通常很乾淨"},{"icon":"🌂","text":"四月東北多雨，建議攜帶折疊傘或輕薄雨衣"}]};
+const _CFG = {"meta":{"title":"東北賞櫻之旅 2026","shortTitle":"東北賞櫻","heading":"東北賞櫻之旅","subtitle":"仙台・平泉・青森・弘前・松島","datePill":"2026年4月15－22日","year":2026,"durationPill":"8天7夜","peoplePill":"6人同行","themeColor":"#8E435A","themeAccent":"#6E3144","themeLight":"#CE8FA3","bgColor":"#F6F6F4","bgPale":"#F2DCE3","pin":"0000","storagePrefix":"tohoku2026","swCacheKey":"tohoku2026-v1"},"firebase":{"apiKey":"AIza-demo-mock","databaseURL":"https://demo-mock.firebaseio.com"},"members":[{"name":"Claire","avatar":""},{"name":"Tony","avatar":""},{"name":"小明","avatar":""},{"name":"小華","avatar":""},{"name":"阿美","avatar":""},{"name":"LKK","avatar":""}],"days":[{"day":1,"date":"4/15","wd":"三","theme":"抵達仙台","emoji":"✈️","acts":[{"icon":"✈️","name":"桃園機場集合","sub":"CI118","time":"08:30","geo":"25.07932,121.2346"},{"icon":"🛬","name":"仙台機場抵達","sub":"仙台空港","time":"16:00","map":"仙台空港"},{"icon":"🏨","name":"Check-in 飯店","sub":"ホテル京阪仙台","map":"ホテル京阪仙台"}],"hotel":{"name":"ホテル京阪仙台","note":"¥123,400（含4/16）","paid":false,"map":"ホテル京阪仙台"},"flight":{"label":"去程航班","from":"TPE","fromCity":"桃園","to":"SDJ","toCity":"仙台","boarding":"06:30","dept":"08:25","arr":"16:00","num":"CI 118"}},{"day":2,"date":"4/16","wd":"四","theme":"仙台市區賞櫻","emoji":"🌸","acts":[{"icon":"⛩️","name":"瑞鳳殿","sub":"伊達政宗靈廟・賞櫻","map":"瑞鳳殿"},{"icon":"🌸","name":"榴岡公園","sub":"仙台賞櫻名所","map":"榴岡公園 仙台"},{"icon":"⛩️","name":"仙台東照宮","sub":"賞櫻","map":"仙台東照宮"},{"icon":"🛍️","name":"仙台市區購物","sub":"商店街、藥妝、伴手禮","map":"仙台駅","geo":"38.26035,140.88239"}],"hotel":{"name":"ホテル京阪仙台","note":"¥123,400（含4/15-16 兩晚）","paid":false,"map":"ホテル京阪仙台"}},{"day":3,"date":"4/17","wd":"五","theme":"平泉 & 北上夜櫻","emoji":"🏛️","acts":[{"icon":"🚗","name":"租車出發","sub":"7人座×1 ＋ 5人座×1","time":"09:30","geo":"38.25974,140.87665"},{"icon":"🏛️","name":"中尊寺金色堂","sub":"世界文化遺產・平泉","map":"中尊寺金色堂","geo":"39.00094,141.10207"},{"icon":"🌸","name":"北上展勝地","sub":"夜櫻名所","map":"北上展勝地"}],"hotel":{"name":"ANA Holiday Inn","note":"¥72,750","paid":false,"map":"https://maps.app.goo.gl/iBk1aMndmRVf9up29","geo":"39.2774255,141.1229489"},"parking":{"lots":[{"name":"中尊寺第1駐車場","note":"【中尊寺】最靠近入口","map":"中尊寺第1駐車場 平泉"},{"name":"坂の上駐車場","note":"【中尊寺】備案","map":"坂の上駐車場 平泉"},{"name":"展勝地公園駐車場","note":"【北上展勝地】","map":"展勝地公園駐車場 北上"},{"name":"Rest House 駐車場","note":"【北上展勝地】建議15:00前到","map":"北上展勝地レストハウス"}],"searchQuery":"北上展勝地 駐車場"},"car":{"label":"取車","note":"7人座×1 ＋ 5人座×1・¥177,182 已付清","bookings":["99921331000","99921336800"]}},{"day":4,"date":"4/18","wd":"六","theme":"青森市區","emoji":"🐟","acts":[{"icon":"🐟","name":"古川魚菜市場","sub":"青森最大早市","map":"青森 古川市場","geo":"40.82591,140.73585"},{"icon":"🏮","name":"ねぶたの家ワ・ラッセ","sub":"睡魔祭博物館","map":"ねぶたの家ワ・ラッセ","geo":"40.82957,140.73595"},{"icon":"🍎","name":"A-FACTORY","sub":"青森蘋果酒廠・購物","map":"A-FACTORY 青森"},{"icon":"🏨","name":"Fantastic Story Check-in","sub":"Airbnb・需在 17:30 前抵達","time":"17:30","map":"弘前市 Fantastic Story Airbnb","reserved":true,"geo":"40.59955,140.48521"}],"hotel":{"name":"Fantastic Story（Airbnb）","note":"¥31,600（含4/19）","paid":false,"map":"弘前市 Fantastic Story Airbnb","geo":"40.59955,140.48521"},"parking":{"lots":[{"name":"Paraca 青森古川第一","note":"【古川市場】","map":"パラカ青森古川第1"},{"name":"周辺P共通停車場","note":"【古川市場】備案","map":"青森市 古川市場 駐車場"},{"name":"A-FACTORY 停車場","note":"【A-FACTORY】消費折抵","map":"A-FACTORY 青森 駐車場"}],"searchQuery":"青森市 駐車場"}},{"day":5,"date":"4/19","wd":"日","theme":"弘前全日賞櫻","emoji":"🌸","acts":[{"icon":"🌸","name":"弘前公園","sub":"日本最盛名賞櫻勝地","map":"弘前公園"},{"icon":"🏮","name":"津輕藩睡魔村","sub":"體驗津輕文化","map":"津軽藩ねぷた村"},{"icon":"🌙","name":"弘前公園夜櫻","sub":"燈光絢麗・夜間特別開放","time":"夜","map":"弘前公園"}],"hotel":{"name":"Fantastic Story（Airbnb）","note":"¥31,600（含4/18-19 兩晚）","paid":false,"map":"弘前市 Fantastic Story Airbnb","geo":"40.59955,140.48521"},"parking":{"lots":[{"name":"弘前市役所駐車場","note":"【弘前公園】最佳選擇・建議08:30前到","map":"弘前市役所 駐車場"},{"name":"市立觀光館地下停車場","note":"【弘前公園】備案","map":"弘前市立観光館 駐車場"},{"name":"文化中心停車場","note":"【弘前公園】備案・近東門","map":"弘前文化センター 駐車場"},{"name":"津軽藩ねぷた村停車場","note":"【睡魔村】消費折抵停車費","map":"津軽藩ねぷた村 駐車場"}],"searchQuery":"弘前公園 駐車場"}},{"day":6,"date":"4/20","wd":"一","theme":"松島溫泉・一之坊","emoji":"♨️","acts":[{"icon":"🚗","name":"前往松島","sub":"沿途欣賞風景","geo":"38.36785,141.059"},{"icon":"♨️","name":"松島一之坊","sub":"入住全包式溫泉度假村","map":"松島一の坊","geo":"38.37695,141.07197"},{"icon":"🛁","name":"溫泉 & 懷石料理","sub":"悠閒放鬆日","geo":"38.37695,141.07197"}],"hotel":{"name":"松島一之坊","note":"","paid":true,"map":"松島一の坊","geo":"38.37695,141.07197"},"parking":{"lots":[],"searchQuery":"松島 駐車場"}},{"day":7,"date":"4/21","wd":"二","theme":"松島巡禮 & 仙台 Outlet","emoji":"⛵","acts":[{"icon":"⛵","name":"松島灣遊船","sub":"日本三景之一","map":"松島海岸"},{"icon":"⛩️","name":"瑞巖寺","sub":"伊達政宗菩提寺","map":"瑞巌寺","geo":"38.37218,141.05956"},{"icon":"🛍️","name":"仙台泉 Outlet & Tapio","sub":"最後採買","map":"仙台泉プレミアム・アウトレット"}],"hotel":{"name":"仙台皇家公園酒店","note":"","paid":true,"map":"仙台ロイヤルパークホテル"},"parking":{"lots":[{"name":"瑞巖寺停車場","note":"¥500/次（MapCode: 110 442 138*54）","map":"瑞巌寺 駐車場 松島"},{"name":"松島公園第1～5停車場","note":"備案","map":"松島公園 駐車場"},{"name":"町営三十刈停車場","note":"避免：上坡且距景點遠","warn":true}],"searchQuery":"松島 駐車場"}},{"day":8,"date":"4/22","wd":"三","theme":"返家","emoji":"🏠","acts":[{"icon":"🍳","name":"早餐","sub":"仙台皇家公園酒店・住宿含早餐","geo":"38.3428,140.83807"},{"icon":"⛽","name":"加油","sub":"還車前加油","time":"14:00","map":"ガソリンスタンド 仙台空港","geo":"38.13779,140.92161"},{"icon":"🚗","name":"還車","sub":"返還租車","time":"14:30","geo":"38.13779,140.92161"},{"icon":"✈️","name":"仙台機場起飛","sub":"CI119 → 桃園 20:50","time":"17:20","map":"仙台空港"}],"hotel":null,"flight":{"label":"回程航班","from":"SDJ","fromCity":"仙台","to":"TPE","toCity":"桃園","boarding":"15:50","dept":"17:20","arr":"20:50","num":"CI 119"},"car":null}],"hotels":[{"nights":["4/15","4/16"],"name":"ホテル京阪仙台","loc":"宮城縣・仙台市","note":"現場付 ¥123,400","paid":false,"map":"ホテル京阪仙台"},{"nights":["4/17"],"name":"ANA Holiday Inn","loc":"岩手縣・北上市","note":"現場付 ¥72,750","paid":false,"map":"https://maps.app.goo.gl/iBk1aMndmRVf9up29"},{"nights":["4/18","4/19"],"name":"Fantastic Story（Airbnb）","loc":"青森縣・弘前市","note":"現場付 ¥31,600","paid":false,"map":"弘前市 Fantastic Story Airbnb"},{"nights":["4/20"],"name":"松島一之坊","loc":"宮城縣・松島","note":"已刷卡付清","paid":true,"map":"松島一の坊"},{"nights":["4/21"],"name":"仙台皇家公園酒店","loc":"宮城縣・仙台","note":"已付款","paid":true,"map":"仙台ロイヤルパークホテル"}],"restaurants":{"1":[{"name":"S-PAL 仙台 B1 美食街","note":"仙台車站地下，到埗當晚覓食方便","map":"S-PAL仙台 B1"},{"name":"成城石井 / NewDays","note":"車站內超市，可買零食、飲料備用","map":"成城石井 仙台駅"}],"2":[{"name":"Evian Café","note":"松島附近咖啡廳，網美打卡好去處","map":"Evian Café 松島"},{"name":"Date Cafe O'rder","note":"仙台在地輕食咖啡","map":"Date Cafe Order 仙台"},{"name":"Mamebo","note":"自家烘焙咖啡廳","map":"Mamebo 仙台"}],"3":[{"name":"Cafe Sekimiya","note":"平泉附近的日式甜點咖啡廳","map":"Cafe Sekimiya 平泉"},{"name":"うなぎの笹船","note":"平泉在地鰻魚飯名店","map":"うなぎの笹船 平泉"},{"name":"平泉芭蕉館","note":"在地料理定食，松尾芭蕉路線附近","map":"平泉芭蕉館"},{"name":"焼鳥居酒屋 島鳥","note":"盛岡燒鳥居酒屋，晚餐推薦","map":"焼鳥居酒屋島鳥 盛岡"},{"name":"枕流亭","note":"盛岡在地日式料理","map":"枕流亭 盛岡"}],"4":[{"name":"UGUISU","note":"青森咖啡廳，使用在地食材，環境清新","map":"UGUISU 青森"},{"name":"おさない","note":"青森老牌洋食店，帆立貝奶油飯必點","map":"おさない 青森"}],"5":[{"name":"PIZZERIA MIA","note":"弘前人氣義式披薩，現烤窯烤","map":"PIZZERIA MIA 弘前"},{"name":"食樂處 櫻家","note":"弘前在地定食，賞櫻季超人氣","map":"食楽処さくら家 弘前"},{"name":"Kikufuji","note":"弘前咖啡老店，復古洋館風格","map":"Kikufuji 弘前"},{"name":"大正浪漫茶室","note":"弘前公園附近，甜點 & 輕食，賞花絕配","map":"大正浪漫茶室 弘前"}],"6":[{"name":"松島一之坊","note":"住宿含早晚餐，海景懷石料理","map":"松島一之坊"}],"7":[{"name":"仙台泉 Outlet / Tapio","note":"購物之餘可於 Outlet 美食廣場用餐","map":"仙台泉プレミアムアウトレット"},{"name":"Mamebo","note":"自家烘焙咖啡廳","map":"Mamebo 仙台"}],"8":[]},"weatherLocs":{"4/15":[{"lat":38.26,"lon":140.88,"label":"仙台","key":"sendai"}],"4/16":[{"lat":38.26,"lon":140.88,"label":"仙台","key":"sendai"}],"4/17":[{"lat":39.29,"lon":141.11,"label":"平泉/北上","key":"kitakami"}],"4/18":[{"lat":40.82,"lon":140.74,"label":"青森","key":"aomori"},{"lat":40.6,"lon":140.47,"label":"弘前","key":"hirosaki"}],"4/19":[{"lat":40.6,"lon":140.47,"label":"弘前","key":"hirosaki"}],"4/20":[{"lat":40.6,"lon":140.47,"label":"弘前","key":"hirosaki"},{"lat":38.37,"lon":141.07,"label":"松島","key":"matsushima"}],"4/21":[{"lat":38.32,"lon":140.88,"label":"仙台泉","key":"izumi","fallbackKey":"sendai","fallbackLabel":"仙台"}],"4/22":[{"lat":38.26,"lon":140.88,"label":"仙台","key":"sendai"}]},"checklist":["護照","駕照正本","日文駕照譯本","Visit Japan Web QR Code","日幣現金","信用卡","國際漫遊開通","換洗衣物（8天）","盥洗用品","個人藥品","口罩","充電器 + 行動電源","雨具","保暖外套"],"presetShopping":["萩之月（仙台）仙台招牌蛋奶餅乾，造型像月亮","ずんだ餅（仙台）毛豆口味麻糬，仙台獨有","笹かまぼこ（仙台）竹葉形白魚魚板真空包","青森蘋果派（青森）整顆蘋果製作的得獎甜點","青森蘋果汁（青森）津輕蘋果100%純汁，甘甜無比","南部せんべい（岩手）南部傳統薄脆餅，多種口味","松島牡蠣製品（松島）松島特產海鮮伴手禮","松島もなか（松島）松島名物最中餅"],"removedPresets":[],"notes":[{"icon":"🔌","text":"日本插座電壓 100V，雙孔同台灣，無須轉接頭"},{"icon":"📱","text":"提前完成 Visit Japan Web 申請，截圖 QR Code 備用"},{"icon":"🚗","text":"租車須攜帶駕照正本及日文譯本，兩者缺一不可"},{"icon":"🍱","text":"長輩用餐建議選西京燒、煮付等無刺魚料理"},{"icon":"📶","text":"出發前確認國際漫遊已開通，或準備 SIM 卡"},{"icon":"🚻","text":"長途開車前先如廁，日本休息站通常很乾淨"},{"icon":"🌂","text":"四月東北多雨，建議攜帶折疊傘或輕薄雨衣"}]};
 
 const DAYS           = _CFG.days;
 const HOTELS         = _CFG.hotels;
@@ -2112,7 +2388,32 @@ const UI_ICO = {
   bellOff: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.7 3A6 6 0 0 1 18 8c0 2.7.6 4.5 1.3 5.7M6.3 6.3A6 6 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
   receipt: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>',
   user:    '<svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  poster:  '<svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+  bed:     '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 18h20"/></svg>',
 };
+const NOTE_ICO_SVG = {
+  "⚠️": '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  "💡": '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>',
+  "🔌": '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a6 6 0 0 1-12 0V8Z"/></svg>',
+  "🛂": '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><line x1="8" y1="17" x2="16" y2="17"/></svg>',
+  "🚗": '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2-4H8L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
+  "💊": '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></svg>',
+  "📱": '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+  "💰": '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a2.5 2.5 0 0 0-2.5-2h-1a2 2 0 0 0 0 4h1a2 2 0 0 1 0 4h-1a2.5 2.5 0 0 1-2.5-2"/><line x1="12" y1="6" x2="12" y2="18"/></svg>',
+  "🌡️": '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>',
+  "📋": '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>',
+  "🔑": '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>',
+  "🧴": '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+  "🍱": '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+  "📶": '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>',
+  "🚻": '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+  "🌂": '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10.06 10.06 1 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0"/><path d="M12 2v1"/></svg>',
+};
+function _noteIconSvg(ic) {
+  const raw = String(ic || "").trim();
+  const clean = raw.replace(/\uFE0F/g, "");
+  return NOTE_ICO_SVG[raw] || NOTE_ICO_SVG[clean] || NOTE_ICO_SVG[clean + "\uFE0F"] || UI_ICO.note;
+}
 const SHOPPING_KEY      = _PFX + "-shopping-v1";
 const FONT_KEY          = _PFX + "-font-size";
 
@@ -2690,17 +2991,27 @@ function adjustLayout() {
 // ─── Weather ──────────────────────────────────────────────────────
 
 
+const WX_ICO = {
+  sun:    '<svg class="wx-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+  partly: '<svg class="wx-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.95 12.6A4 4 0 0 0 9 9.5"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>',
+  cloud:  '<svg class="wx-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
+  fog:    '<svg class="wx-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/><path d="M5 19h14"/><path d="M7 22h10"/></svg>',
+  rain:   '<svg class="wx-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/><path d="M8 19v2"/><path d="M12 19v2"/><path d="M16 19v2"/></svg>',
+  snow:   '<svg class="wx-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/><path d="M8 19h.01"/><path d="M12 20h.01"/><path d="M16 19h.01"/></svg>',
+  storm:  '<svg class="wx-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.3A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.97"/><path d="m13 12-3 5h4l-3 5"/></svg>',
+  therm:  '<svg class="wx-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>',
+};
 const WMO_ICON = {
-  0:"☀️", 1:"🌤", 2:"⛅", 3:"☁️",
-  45:"🌫", 48:"🌫",
-  51:"🌦", 53:"🌦", 55:"🌧",
-  61:"🌧", 63:"🌧", 65:"🌧",
-  71:"🌨", 73:"🌨", 75:"❄️",
-  80:"🌦", 81:"🌧", 82:"⛈",
-  95:"⛈", 96:"⛈", 99:"⛈",
+  0: WX_ICO.sun, 1: WX_ICO.partly, 2: WX_ICO.partly, 3: WX_ICO.cloud,
+  45: WX_ICO.fog, 48: WX_ICO.fog,
+  51: WX_ICO.rain, 53: WX_ICO.rain, 55: WX_ICO.rain,
+  61: WX_ICO.rain, 63: WX_ICO.rain, 65: WX_ICO.rain,
+  71: WX_ICO.snow, 73: WX_ICO.snow, 75: WX_ICO.snow,
+  80: WX_ICO.rain, 81: WX_ICO.rain, 82: WX_ICO.storm,
+  95: WX_ICO.storm, 96: WX_ICO.storm, 99: WX_ICO.storm,
 };
 
-function wmoIcon(code) { return WMO_ICON[code] || "🌡"; }
+function wmoIcon(code) { return WMO_ICON[code] || WX_ICO.therm; }
 
 // ─── Weather Capsule (per-activity location) ───────────────────────
 
@@ -3214,12 +3525,12 @@ function renderItinerary(opts) {
             <button class="act-menu-item" onclick="startEditItin('${_id}')">編輯</button>
             <button class="act-menu-item danger" onclick="${_added ? `deleteItinAct('${a._key}')` : `hideItinAct('${a._pid}')`}">刪除</button>
           </div>` : ""}` : "";
-      const _hasActions = _wx || _mapBtn || _parkBtn || _menu;
+      const _hasBtns = _mapBtn || _parkBtn || _menu;
+      const _hasActions = _wx || _hasBtns;
       const _actions = _hasActions ? `
           <div class="act-actions">
             ${_wx ? `<span class="act-wx-slot">${_wx}</span>` : ""}
-            <span class="act-actions-gap"></span>
-            ${_mapBtn}${_parkBtn}${_menu}
+            ${_hasBtns ? `<span class="act-action-btns">${_mapBtn}${_parkBtn}${_menu}</span>` : ""}
           </div>` : "";
       const _nm = _userVal ? _esc(a.name) : a.name;
       const _actTag = _listTagHtml(a.with);   // 活動有自己的同行名單時，標籤放在活動名稱上方
@@ -3257,8 +3568,7 @@ function renderItinerary(opts) {
         </span>` : "";
       const _hActions = (_hMapBtn || _hParkBtn || _hMenu) ? `
           <div class="act-actions">
-            <span class="act-actions-gap"></span>
-            ${_hMapBtn}${_hParkBtn}${_hMenu}
+            <span class="act-action-btns">${_hMapBtn}${_hParkBtn}${_hMenu}</span>
           </div>` : "";
       return `
       <div class="day-hotel${_hotelUnbooked ? " unbooked" : ""}">
@@ -3339,7 +3649,7 @@ function renderItinerary(opts) {
           </svg>
         </div>
         <div class="day-body">
-          ${_canEdit ? `<div class="day-theme-edit-row"><button class="day-theme-edit-btn" onclick="showDayThemeForm(${_kl})">✎ 改這天的標題</button></div>` : ""}
+          ${_canEdit ? `<div class="day-theme-edit-row"><button class="day-theme-edit-btn" onclick="showDayThemeForm(${_kl})">${UI_ICO.edit}<span>改這天的標題</span></button></div>` : ""}
           <div class="act-list">${actsHtml}</div>
           ${_canEdit ? `<div class="itin-add-row"><button class="itin-add-btn" onclick="showItinForm(${_kl})">新增景點</button></div>` : ""}
           ${hotelHtml}
@@ -3347,7 +3657,7 @@ function renderItinerary(opts) {
           ${carHtml}
           ${parkingHtml}
           ${restaurantHtml}
-          <div class="day-share-row"><button class="day-share-btn" onclick="openDayShare(${_kl})">分享這天${_dayHasShareUpdate(d) ? `<span class="share-updated-badge">已更新</span>` : ""}</button></div>
+          <div class="day-share-row"><button class="day-share-btn" onclick="openDayShare(${_kl})"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>製作這天海報${_dayHasShareUpdate(d) ? `<span class="share-updated-badge">已更新</span>` : ""}</button></div>
         </div>
       </div>`;
   }).join("");
@@ -3363,8 +3673,8 @@ function renderItinerary(opts) {
         <button class="checklist-tab-btn${VIEW === "all" || !_meMember() ? " active" : ""}" aria-pressed="${VIEW === "all" || !_meMember()}" onclick="setView('all')">全部</button>
       </div>${_meBtn}</div>` : "";
   const _poster = (_meBtn && !IS_GROUPED)
-    ? `<div class="showcase-entry-row has-me"><button class="showcase-entry-btn" onclick="openShowcaseShare()">製作行程海報</button>${_meBtn}</div>`
-    : `<div class="showcase-entry-row"><button class="showcase-entry-btn" onclick="openShowcaseShare()">製作行程海報</button></div>`;
+    ? `<div class="showcase-entry-row has-me"><button class="showcase-entry-btn" onclick="openShowcaseShare()">${UI_ICO.poster}<span>製作行程海報</span></button>${_meBtn}</div>`
+    : `<div class="showcase-entry-row"><button class="showcase-entry-btn" onclick="openShowcaseShare()">${UI_ICO.poster}<span>製作行程海報</span></button></div>`;
   document.getElementById("tab-itinerary").innerHTML = `${_viewBar}${_poster}<div id="day-cards-wrap">${html}${_emptyMine}</div><div id="itin-trash-wrap"></div>`;
   renderTrash();
   if (opts.keepScroll && _keepTop !== null) document.getElementById("app-content").scrollTop = _keepTop;
@@ -3373,11 +3683,23 @@ function renderItinerary(opts) {
 
 // ─── 身分與換卡（分組旅行包 4） ────────────────────────────────────────
 
+// 成員文字縮寫頭像（Monogram）：英文取大寫首字、中文 2 字顯示全名（小明、小華），3 字以上取後 2 字
+function _memberMonogram(name) {
+  const s = String(name || "").trim();
+  if (!s) return "";
+  const chars = _graphemes(s);
+  if (/^[A-Za-z0-9]/.test(s)) return chars[0].toUpperCase();
+  return chars.length <= 2 ? chars.join("") : chars.slice(-2).join("");
+}
+
 function _meButtonHtml() {
   const m = _meMember();
   const label = m ? `${m.name}，換人` : (ME === "none" ? "我只是看看，換人" : "你是誰？");
-  const face = m ? _esc(m.avatar || Array.from(m.name)[0] || "") || UI_ICO.user : UI_ICO.user;
-  return `<button class="me-btn" aria-label="${_esc(label)}" onclick="openWho(true)">${face}</button>`;
+  if (!m) return `<button class="me-btn" aria-label="${_esc(label)}" onclick="openWho(true)">${UI_ICO.user}</button>`;
+  const mono = _memberMonogram(m.name);
+  const is2c = _graphemes(mono).length >= 2;
+  const face = mono ? `<span class="me-mono${is2c ? " is-2c" : ""}">${_esc(mono)}</span>` : UI_ICO.user;
+  return `<button class="me-btn has-me" aria-label="${_esc(label)}" onclick="openWho(true)">${face}</button>`;
 }
 
 let _whoClosable = false;
@@ -3393,8 +3715,10 @@ function closeWho() {
 function renderWho() {
   const btns = GMEMBERS.map((m, i) => {
     const on = ME === m.id;
+    const mono = _memberMonogram(m.name);
+    const is2c = _graphemes(mono).length >= 2;
     return `<button class="who-btn" aria-pressed="${on}" onclick="chooseWho(${i})">
-      <span class="who-av">${_esc(m.avatar || Array.from(m.name)[0] || "")}</span><span class="who-name">${_esc(m.name)}</span>
+      <span class="who-av${is2c ? " is-2c" : ""}">${_esc(mono)}</span><span class="who-name">${_esc(m.name)}</span>
       ${on ? `<span class="who-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>` : ""}
     </button>`;
   }).join("");
@@ -3592,10 +3916,16 @@ let _showcaseCaption = "";
 // 單日海報不放上去的景點（_dayMergedActs 的索引）；預設全放，換一天或重開就重設；不存進行程
 let _showcaseSkip    = new Set();
 // 照片只在瀏覽器裡讀取與繪製：用 object URL 指向使用者選的檔案，不壓縮、不上傳、不存檔
-let _showcasePhoto   = null;  // URL.createObjectURL(file)，或 null
-let _showcasePhotoFocus = 0.5; // 裁切焦點：0 = 上／左、0.5 = 中、1 = 下／右
-let _showcasePhotoAxis  = "y"; // 最近一次繪製時的裁切方向：'y' 上下裁、'x' 左右裁
-let _showcaseDrawGen = 0;     // 防止較舊的非同步繪製（等照片載入）蓋掉較新的結果
+let _showcasePhoto       = null;     // URL.createObjectURL(file)，或 null
+let _showcasePhotoImg    = null;     // 快取已載入的 Image 物件，拖移縮放時同步 60fps 重繪
+let _showcasePhotoImgSrc = null;
+let _showcaseCardPos     = "bottom"; // 'bottom' | 'top'（單日有照片時的行程霧面卡位置）
+let _showcasePhotoZoom   = 1;        // 1.0 ~ 1.8
+let _showcasePhotoPanX   = 0;        // 畫布座標系平移偏移（自動限制在圖片邊界內）
+let _showcasePhotoPanY   = 0;
+let _showcaseDrawGen     = 0;        // 防止較舊的非同步繪製（等照片載入）蓋掉較新的結果
+let _showcaseDragState   = null;
+let _showcaseDragRaf     = 0;
 // 海報畫好就先轉成 PNG 備著：分享必須在使用者點擊後很短時間內呼叫，
 // 若點了才開始轉檔，大圖在較慢的手機上轉完時已逾時，分享會被瀏覽器拒絕。
 let _showcaseBlob    = null;
@@ -3605,7 +3935,7 @@ function _showcaseDaysWithContent() {
   return _viewCards().filter(d => _dayMergedActs(d).length > 0);
 }
 
-// 頂部「製作行程海報」入口：只做整趟（單日改由各天卡片的「分享這天」開啟，見 openDayShare）
+// 頂部「製作行程海報」入口：預設開整趟，也可在彈窗內切單日
 function openShowcaseShare() {
   const withContent = _showcaseDaysWithContent();
   if (!withContent.length) { alert("行程尚無內容"); return; }
@@ -3624,7 +3954,11 @@ function setShowcaseDay(dayStr) {
 function _setShowcasePhotoUrl(url) {
   if (_showcasePhoto) URL.revokeObjectURL(_showcasePhoto);
   _showcasePhoto = url;
-  _showcasePhotoFocus = 0.5;
+  _showcasePhotoImg = null;
+  _showcasePhotoImgSrc = null;
+  _showcasePhotoZoom = 1;
+  _showcasePhotoPanX = 0;
+  _showcasePhotoPanY = 0;
 }
 function setShowcasePhotoFile(file) {
   if (!file) return;
@@ -3641,68 +3975,148 @@ function removeShowcasePhoto() {
   _setShowcasePhotoUrl(null);
   renderShowcaseOverlay();
 }
-function setShowcasePhotoFocus(focus) {
-  _showcasePhotoFocus = focus;
-  _syncShowcasePhotoPos();
+function setShowcaseCardPos(pos) {
+  _showcaseCardPos = pos === "top" ? "top" : "bottom";
+  document.querySelectorAll(".showcase-card-pos-row .showcase-scope-btn").forEach(b => {
+    b.classList.toggle("selected", b.dataset.pos === _showcaseCardPos);
+  });
   redrawShowcaseCanvas();
 }
-// 位置按鈕的字依裁切方向切換（上中下／左中右），並標出目前選的那一個
-function _syncShowcasePhotoPos() {
-  const labels = _showcasePhotoAxis === "x" ? ["左", "中", "右"] : ["上", "中", "下"];
-  document.querySelectorAll(".showcase-photo-pos-row .showcase-scope-btn").forEach((b, i) => {
-    b.textContent = labels[i];
-    b.classList.toggle("selected", Number(b.dataset.focus) === _showcasePhotoFocus);
+function setShowcasePhotoZoom(pct, finalize) {
+  const z = Math.max(100, Math.min(180, Number(pct) || 100));
+  _showcasePhotoZoom = z / 100;
+  const valEl = document.getElementById("showcase-zoom-val");
+  if (valEl) valEl.textContent = z + "%";
+  redrawShowcaseCanvas({ skipBlob: !finalize });
+}
+function resetShowcasePhotoView() {
+  _showcasePhotoZoom = 1;
+  _showcasePhotoPanX = 0;
+  _showcasePhotoPanY = 0;
+  const sl = document.getElementById("showcase-zoom-slider");
+  if (sl) sl.value = "100";
+  const valEl = document.getElementById("showcase-zoom-val");
+  if (valEl) valEl.textContent = "100%";
+  redrawShowcaseCanvas();
+}
+function _bindShowcaseCanvasDrag() {
+  const canvas = document.getElementById("showcase-canvas");
+  if (!canvas || canvas._dragBound) return;
+  canvas._dragBound = true;
+  canvas.addEventListener("pointerdown", e => {
+    if (_showcaseScope !== "day" || !_showcasePhoto || !_showcasePhotoImg) return;
+    e.preventDefault();
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    const rect = canvas.getBoundingClientRect();
+    _showcaseDragState = {
+      id: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      origPanX: _showcasePhotoPanX,
+      origPanY: _showcasePhotoPanY,
+      scaleX: SHOWCASE_W / Math.max(1, rect.width),
+      scaleY: SHOWCASE_H / Math.max(1, rect.height),
+    };
+    canvas.classList.add("is-dragging");
   });
+  canvas.addEventListener("pointermove", e => {
+    if (!_showcaseDragState || e.pointerId !== _showcaseDragState.id) return;
+    e.preventDefault();
+    const dx = (e.clientX - _showcaseDragState.startX) * _showcaseDragState.scaleX;
+    const dy = (e.clientY - _showcaseDragState.startY) * _showcaseDragState.scaleY;
+    _showcasePhotoPanX = _showcaseDragState.origPanX + dx;
+    _showcasePhotoPanY = _showcaseDragState.origPanY + dy;
+    if (!_showcaseDragRaf) {
+      _showcaseDragRaf = requestAnimationFrame(() => {
+        _showcaseDragRaf = 0;
+        redrawShowcaseCanvas({ skipBlob: true });
+      });
+    }
+  });
+  const endDrag = e => {
+    if (!_showcaseDragState || e.pointerId !== _showcaseDragState.id) return;
+    _showcaseDragState = null;
+    canvas.classList.remove("is-dragging");
+    redrawShowcaseCanvas();
+  };
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
+}
+
+function setShowcaseScope(scope) {
+  _showcaseScope = scope === "day" ? "day" : "trip";
+  renderShowcaseOverlay();
 }
 
 function renderShowcaseOverlay() {
   const isDay = _showcaseScope === "day";
-  document.getElementById("showcase-form-title").textContent = isDay ? "分享這天" : "製作行程海報";
-  // 單日是傳給同行旅伴看今天的行程，不需要「複製回訪首頁連結」這個給非同行者的入口
+  document.getElementById("showcase-form-title").textContent = isDay ? "單日行程小卡" : "整趟行程海報";
 
-  let fieldsHtml = "";
-  if (_showcaseScope === "day") {
+  let fieldsHtml = `
+    <div class="showcase-scope-row" role="tablist" aria-label="海報範圍">
+      <button type="button" class="showcase-scope-btn${!isDay ? " selected" : ""}" onclick="setShowcaseScope('trip')">整趟總覽</button>
+      <button type="button" class="showcase-scope-btn${isDay ? " selected" : ""}" onclick="setShowcaseScope('day')">單日小卡（可放照片）</button>
+    </div>`;
+
+  if (isDay) {
     const withContent = _showcaseDaysWithContent();
     if (!withContent.some(d => _ck(d) === _showcaseDay)) _showcaseDay = _ck(withContent[0]);
     const dayOptions = withContent
       .map(d => `<option value="${_ck(d)}" ${_ck(d) === _showcaseDay ? "selected" : ""}>Day ${_dispDay(d)}${_cardLabel(d) ? "・" + _esc(_cardLabel(d)) : ""}・${_esc(_theme(d))}</option>`)
       .join("");
-    fieldsHtml = `
+    const dayActs = _dayMergedActs(_cardByKey(_showcaseDay)).filter(a => a && a.name);
+    const shownCount = dayActs.filter((_, i) => !_showcaseSkip.has(i)).length;
+    const zoomPct = Math.round(_showcasePhotoZoom * 100);
+    fieldsHtml += `
       <div class="showcase-day-row">
         <select class="showcase-day-select" onchange="setShowcaseDay(this.value)">${dayOptions}</select>
       </div>
       <div class="showcase-field-row">
-        <div class="showcase-field-label">放上海報的景點（勾得少，照片就放得大）</div>
-        <div class="showcase-acts">
-          ${_dayMergedActs(_cardByKey(_showcaseDay)).map((a, i) => a.name ? `
-            <label class="showcase-act"><input type="checkbox" ${_showcaseSkip.has(i) ? "" : "checked"}
-              onchange="toggleShowcaseAct(${i},this.checked)">${_esc(a.name)}</label>` : "").join("")}
-        </div>
+        ${_showcasePhoto
+          ? `<div class="showcase-photo-preview"><img class="showcase-photo-thumb" src="${_showcasePhoto}" alt="">
+               <button type="button" class="mini-btn" onclick="pickShowcasePhoto()">換一張照片</button>
+               <button type="button" class="mini-btn danger" onclick="removeShowcasePhoto()">移除</button></div>
+             <div class="showcase-field-label showcase-photo-pos-label">行程卡位置</div>
+             <div class="showcase-scope-row showcase-card-pos-row" style="margin-bottom:0;">
+               <button type="button" class="showcase-scope-btn${_showcaseCardPos === "bottom" ? " selected" : ""}" data-pos="bottom" onclick="setShowcaseCardPos('bottom')">靠下</button>
+               <button type="button" class="showcase-scope-btn${_showcaseCardPos === "top" ? " selected" : ""}" data-pos="top" onclick="setShowcaseCardPos('top')">靠上</button>
+             </div>
+             <div class="showcase-zoom-row">
+               <span class="showcase-zoom-lbl">照片縮放</span>
+               <input type="range" class="showcase-zoom-slider" id="showcase-zoom-slider" min="100" max="180" step="2" value="${zoomPct}"
+                 oninput="setShowcasePhotoZoom(this.value, false)" onchange="setShowcasePhotoZoom(this.value, true)">
+               <span class="showcase-zoom-val" id="showcase-zoom-val">${zoomPct}%</span>
+               <button type="button" class="mini-btn" style="padding:4px 9px;min-height:28px;" onclick="resetShowcasePhotoView()">重置</button>
+             </div>`
+          : `<button type="button" class="showcase-photo-btn" onclick="pickShowcasePhoto()">＋ 加一張代表照（滿版背景）</button>`}
       </div>
       <div class="showcase-field-row">
-        <div class="showcase-field-label">一句話（選填，上限 20 字）</div>
         <div class="showcase-caption-row">
           <input class="form-input showcase-caption-input" id="showcase-caption-input" maxlength="20"
-            placeholder="例：櫻花配藍天根本仙境" value="${_esc(_showcaseCaption)}"
+            placeholder="加一句話（選填，上限 20 字）" value="${_esc(_showcaseCaption)}"
             oninput="_showcaseCaption=this.value.slice(0,20);redrawShowcaseCanvas()">
           <span class="showcase-caption-count" id="showcase-caption-count">${_showcaseCaption.length}/20</span>
         </div>
       </div>
       <div class="showcase-field-row">
-        <div class="showcase-field-label">照片（選填）</div>
-        ${_showcasePhoto
-          ? `<div class="showcase-photo-preview"><img class="showcase-photo-thumb" src="${_showcasePhoto}" alt="">
-               <button class="mini-btn" onclick="pickShowcasePhoto()">換一張</button>
-               <button class="mini-btn danger" onclick="removeShowcasePhoto()">移除</button></div>
-             <div class="showcase-field-label showcase-photo-pos-label">照片位置</div>
-             <div class="showcase-scope-row showcase-photo-pos-row">
-               ${[0, 0.5, 1].map(f => `<button class="showcase-scope-btn" data-focus="${f}" onclick="setShowcasePhotoFocus(${f})"></button>`).join("")}
-             </div>`
-          : `<button class="showcase-photo-btn" onclick="pickShowcasePhoto()">＋ 加一張照片</button>`}
+        <details class="showcase-acts-drawer">
+          <summary><span>選擇顯示的景點（已選 <span id="showcase-acts-count">${shownCount}/${dayActs.length}</span>）</span><span style="font-size:11px;color:var(--text-3);">展開 ▾</span></summary>
+          <div class="showcase-acts">
+            ${_dayMergedActs(_cardByKey(_showcaseDay)).map((a, i) => a.name ? `
+              <label class="showcase-act"><input type="checkbox" ${_showcaseSkip.has(i) ? "" : "checked"}
+                onchange="toggleShowcaseAct(${i},this.checked)">${_esc(a.name)}</label>` : "").join("")}
+          </div>
+        </details>
       </div>`;
   }
   document.getElementById("showcase-fields").innerHTML = fieldsHtml;
-  _syncShowcasePhotoPos();
+  _bindShowcaseCanvasDrag();
+
+  const canvas = document.getElementById("showcase-canvas");
+  const canDrag = isDay && !!_showcasePhoto;
+  if (canvas) canvas.classList.toggle("is-draggable", canDrag);
+  const tip = document.getElementById("showcase-drag-tip");
+  if (tip) tip.hidden = !canDrag;
 
   const canShareFiles = _canShareImageFile();
   document.getElementById("showcase-send-btn").textContent = canShareFiles ? "分享" : "下載海報圖片";
@@ -3713,25 +4127,25 @@ function renderShowcaseOverlay() {
 
 function toggleShowcaseAct(i, on) {
   if (on) _showcaseSkip.delete(i); else _showcaseSkip.add(i);
+  const el = document.getElementById("showcase-acts-count");
+  if (el) {
+    const acts = _dayMergedActs(_cardByKey(_showcaseDay)).filter(a => a && a.name);
+    const shown = acts.filter((_, idx) => !_showcaseSkip.has(idx)).length;
+    el.textContent = `${shown}/${acts.length}`;
+  }
   redrawShowcaseCanvas();
 }
-// 只重繪 canvas，不動 #showcase-fields 的 DOM——一句話輸入框的 oninput 用這個，
-// 才不會每打一個字就把 input 整個換掉、把游標位置跟焦點弄丟。
-async function redrawShowcaseCanvas() {
+// 只重繪 canvas，不動 #showcase-fields 的 DOM——一句話輸入、拖移、縮放用這個才不會失焦。
+async function redrawShowcaseCanvas(opts = {}) {
   const countEl = document.getElementById("showcase-caption-count");
   if (countEl) countEl.textContent = _showcaseCaption.length + "/20";
   const canvas = document.getElementById("showcase-canvas");
   if (!canvas) return;
   const blobGen = ++_showcaseBlobGen;
-  _showcaseBlob = null;
-  const info = await drawShowcaseCanvas(canvas, _showcaseScope, _showcaseDay, _showcaseCaption, _showcasePhoto, _showcasePhotoFocus, _showcaseSkip);
-  if (info && blobGen === _showcaseBlobGen) {
+  if (!opts.skipBlob) _showcaseBlob = null;
+  const info = await drawShowcaseCanvas(canvas, _showcaseScope, _showcaseDay, _showcaseCaption, _showcasePhoto, _showcaseSkip);
+  if (!opts.skipBlob && info && blobGen === _showcaseBlobGen) {
     canvas.toBlob(b => { if (blobGen === _showcaseBlobGen) _showcaseBlob = b; }, "image/png");
-  }
-  // 照片框高度會隨景點數與一句話變動，裁切方向要畫完才知道
-  if (info && info.photoAxis && info.photoAxis !== _showcasePhotoAxis) {
-    _showcasePhotoAxis = info.photoAxis;
-    _syncShowcasePhotoPos();
   }
 }
 
@@ -3763,13 +4177,9 @@ function _drawQrOnCtx(ctx, url, x, y, size, dark, light) {
   } catch (e) { return false; }
 }
 
-// ─── 海報 v3 版面（Design System v1.0 車票感海報）─────────────────────
-// 畫布 720×1280（×2 輸出）。深飽和實色頂部區塊 ＋ 純白行程內文 ＋ 虛線撕票口與半圓缺口。
-// 整趟海報底部附 QR 回訪入口；單日小卡供旅伴群組傳閱，不放生成器邀請（G17）。
-const _SC_CARD_X = 24, _SC_CARD_Y = 24, _SC_CARD_W = 672, _SC_CARD_H = 1232, _SC_CARD_R = 28;
-const _SC_PAD = 64, _SC_CW = 592;
-const _SC_PERF_TRIP = 1044; // 整趟海報撕票口 y（下方 212px 給 QR 票根）
-const _SC_LIMIT = _SC_PERF_TRIP - 26;
+// ─── 海報 v4 版面（Design System v1.1 柔色畫報底＋純白圓角卡 / 滿版照片霧面卡）────
+// 畫布 720×1280（×2 輸出），頂部預留 IG 限動安全區（~11%），下方留白供限動加字或貼圖。
+// 整趟海報無 QR Code、底部僅留極細單行網址；單日小卡不放網址也不邀用產生器（G17）。
 const _SC_INK = "#14171A";
 const _SC_FONT = '"DM Sans","Inter","Noto Sans TC",-apple-system,BlinkMacSystemFont,"PingFang TC","Hiragino Kaku Gothic ProN","Noto Sans CJK TC",sans-serif';
 const _SC_MONO = '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace';
@@ -3792,8 +4202,7 @@ function _scContrast(a, b) {
   const x = _scLum(a), y = _scLum(b);
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
-// 由主題色推導海報色票：新版 7 色本身對白字已 ≥ 5.5:1，直接保留原飽和實色；
-// 若遇到舊版較淺自訂色，自動微幅加深至對白字 ≥ 5.2:1，確保任何行程都清晰好讀。
+// 由主題色推導海報色票：strong（深實色）、accentInk（白底深字）、tint（柔色畫報底）、ink（柔色底高對比深字）
 function _scPalette(A, B, pale) {
   let strong = A || "#234582", k = 0;
   while (_scContrast("#ffffff", strong) < 5.2 && k < 0.85) {
@@ -3805,8 +4214,13 @@ function _scPalette(A, B, pale) {
     m += 0.05;
     accentInk = _scMix(strong, _SC_INK, m);
   }
-  const tint = (pale && _scLum(pale) > 0.70) ? pale : _scMix(strong, "#ffffff", 0.86);
-  return { strong, accentInk, tint };
+  const tint = (pale && _scLum(pale) > 0.68) ? pale : _scMix(strong, "#ffffff", 0.84);
+  let ink = _scMix(strong, _SC_INK, 0.48), j = 0;
+  while (_scContrast(ink, tint) < 7.5 && j < 0.9) {
+    j += 0.08;
+    ink = _scMix(ink, _SC_INK, 0.25);
+  }
+  return { strong, accentInk, tint, ink };
 }
 
 // 繪製品牌「飛鳥與手帖」極簡線條圖記（G20，viewBox 0 0 60 60）
@@ -3913,42 +4327,53 @@ function _scClamp(ctx, text, maxW, maxLines) {
   return lines;
 }
 
-// 照片 cover 填滿矩形 (rx, ry, w, h)；focus 0 = 上／左、0.5 = 置中、1 = 下／右
-function _scDrawPhotoCoverRect(ctx, img, rx, ry, w, h, focus) {
-  const s = Math.max(w / img.width, h / img.height);
+// 照片 cover + 縮放 + 拖移（自動夾緊至邊界，絕不露白邊）
+function _scDrawPhotoTransform(ctx, img, w, h, zoom, panX, panY) {
+  const baseScale = Math.max(w / img.width, h / img.height);
+  const s = baseScale * Math.max(1, zoom || 1);
   const dw = img.width * s, dh = img.height * s;
+  const maxX = Math.max(0, (dw - w) / 2);
+  const maxY = Math.max(0, (dh - h) / 2);
+  const cx = Math.max(-maxX, Math.min(maxX, panX || 0));
+  const cy = Math.max(-maxY, Math.min(maxY, panY || 0));
+  _showcasePhotoPanX = cx;
+  _showcasePhotoPanY = cy;
   ctx.save();
-  ctx.beginPath(); ctx.rect(rx, ry, w, h); ctx.clip();
-  ctx.drawImage(img, rx - (dw - w) * focus, ry - (dh - h) * focus, dw, dh);
+  ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
+  ctx.drawImage(img, (w - dw) / 2 + cx, (h - dh) / 2 + cy, dw, dh);
   ctx.restore();
 }
 
 // skip：單日海報不放上去的景點索引（_dayMergedActs 的順序）
-async function drawShowcaseCanvas(canvas, scope, day, caption, photoDataUrl, photoFocus = 0.5, skip = new Set()) {
+async function drawShowcaseCanvas(canvas, scope, day, caption, photoDataUrl, skip = new Set()) {
   const gen = ++_showcaseDrawGen;
   let photoImg = null;
   if (scope === "day" && photoDataUrl) {
-    photoImg = await _loadImage(photoDataUrl).catch(() => null);
+    if (_showcasePhotoImg && _showcasePhotoImgSrc === photoDataUrl) {
+      photoImg = _showcasePhotoImg;
+    } else {
+      photoImg = await _loadImage(photoDataUrl).catch(() => null);
+      if (gen !== _showcaseDrawGen) return;
+      _showcasePhotoImg = photoImg;
+      _showcasePhotoImgSrc = photoDataUrl;
+    }
   }
   if (gen !== _showcaseDrawGen) return; // 畫到一半又有更新的重繪請求，這次作廢
 
   const W = SHOWCASE_W, H = SHOWCASE_H, SCALE = 2;
-  const CX = _SC_CARD_X, CY = _SC_CARD_Y, CW_CARD = _SC_CARD_W, CH_CARD = _SC_CARD_H, CR = _SC_CARD_R;
-  const PAD = _SC_PAD, CW = _SC_CW, LIMIT = _SC_LIMIT;
   canvas.width  = W * SCALE;
   canvas.height = H * SCALE;
   const ctx = canvas.getContext("2d");
   ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
   ctx.textBaseline = "middle";
   ctx.textAlign = "left";
-  let photoAxis = null;
 
   const C = _themeColors();
   const pal = _scPalette(C.pink, C.pink2, C.pinkPale);
-  const MAT = "#F6F6F4", PAPER = "#FFFFFF", STONE = "#EEEEEA";
+  const PAPER = "#FFFFFF", STONE = "#F6F6F4";
   const INK = "#14171A", INK2 = "#525962", INK3 = "#89919B";
-  const LINE = "#E3E5E7", LINE_STRONG = "#D2D6DC";
-  const WHITE = "#FFFFFF", WHITE_DIM = "rgba(255,255,255,0.82)", WHITE_SOFT = "rgba(255,255,255,0.16)";
+  const LINE = "#ECEEEF";
+  const WHITE = "#FFFFFF";
   const tripTitle = (_CFG.meta && _CFG.meta.title) || "";
 
   const setFont = (px, weight, mono) => { ctx.font = `${weight} ${px}px ${mono ? _SC_MONO : _SC_FONT}`; };
@@ -3958,464 +4383,425 @@ async function drawShowcaseCanvas(canvas, scope, day, caption, photoDataUrl, pho
   const countLines = (str, px, weight, maxW, mono) => { setFont(px, weight, mono); return _scWrap(ctx, str, maxW).length; };
   const hline = (x, y, w, color) => { ctx.fillStyle = color || LINE; ctx.fillRect(x, Math.round(y), w, 1); };
 
-  // 1. Daylight paper mat
-  ctx.fillStyle = MAT;
-  ctx.fillRect(0, 0, W, H);
-
-  // 2. Rounded crisp white ticket card (clipped inside)
-  ctx.save();
-  _roundRect(ctx, CX, CY, CW_CARD, CH_CARD, CR);
-  ctx.fillStyle = PAPER;
-  ctx.fill();
-  ctx.clip();
-
-  // Helper: draw perforated tear-off divider line inside card
-  const perforationYs = [];
-  const markPerforation = y => {
-    const py = Math.round(y);
-    perforationYs.push(py);
-    ctx.save();
-    ctx.strokeStyle = LINE_STRONG;
-    ctx.lineWidth = 2;
-    ctx.setLineDash([8, 8]);
-    ctx.beginPath();
-    ctx.moveTo(CX + 22, py);
-    ctx.lineTo(CX + CW_CARD - 22, py);
-    ctx.stroke();
-    ctx.restore();
+  const layoutTitle = (str, big, small, maxW) => {
+    const [f, lh] = countLines(str, big[0], 700, maxW) <= 2 ? big : small;
+    return { f, lh, lines: clamp(str, f, 700, maxW, 2) };
   };
 
-  // Helper: multi-line title fit
-  const layoutTitle = (str, big, small, maxW = CW) => {
-    const [f, lh] = countLines(str, big[0], 800, maxW) <= 2 ? big : small;
-    return { f, lh, lines: clamp(str, f, 800, maxW, 2) };
-  };
-  const drawTitle = (t, top, color = WHITE) => {
-    setFont(t.f, 800);
-    t.lines.forEach((ln, i) => put(ln, PAD, top + i * t.lh, t.lh, color));
-    return top + t.lines.length * t.lh;
-  };
-
-  // Helper: bottom group (lodging resting-stone card + caption) laid out bottom-up
-  const layoutBottom = (hotelName, cap, o) => {
-    let cur = o.limit;
-    const ops = [];
-    if (cap) {
-      const lines = clamp(`「${cap}」`, o.capF, 600, CW, 2);
-      cur -= lines.length * o.capLH;
-      const top = cur;
-      ops.push(() => {
-        setFont(o.capF, 600);
-        lines.forEach((ln, i) => {
-          const y = top + i * o.capLH;
-          let x = PAD, body = ln;
-          if (body.startsWith("「")) { put("「", x, y, o.capLH, pal.accentInk); x += ctx.measureText("「").width; body = body.slice(1); }
-          const close = body.endsWith("」");
-          if (close) body = body.slice(0, -1);
-          put(body, x, y, o.capLH, INK);
-          if (close) put("」", x + ctx.measureText(body).width, y, o.capLH, pal.accentInk);
-        });
-      });
+  // 繪製縱向編號時間序景點清單（回傳最後 y）
+  const measureNumberedActs = (names, maxW, availH, tiers) => {
+    const numW = 46;
+    const textW = maxW - numW;
+    const hOf = (nm, t) => Math.min(t.maxL || 2, countLines(nm, t.f, 600, textW)) * t.lh;
+    const totalOf = (list, t) => list.reduce((s, nm) => s + hOf(nm, t), 0) + Math.max(0, list.length - 1) * t.g;
+    let tier = tiers.find(t => totalOf(names, t) <= availH);
+    if (tier) return { tier, items: names.map((name, i) => ({ num: i + 1, name })), height: totalOf(names, tier), numW, textW };
+    tier = tiers[tiers.length - 1];
+    const items = [];
+    let used = 0;
+    for (let i = 0; i < names.length; i++) {
+      const h = hOf(names[i], tier);
+      const moreNeed = i < names.length - 1 ? (tier.g + tier.lh) : 0;
+      if (used + h + (items.length ? tier.g : 0) + moreNeed <= availH) {
+        used += h + (items.length ? tier.g : 0);
+        items.push({ num: i + 1, name: names[i] });
+      } else {
+        items.push({ num: null, name: `＋ 還有 ${names.length - i} 個景點` });
+        used += (items.length > 1 ? tier.g : 0) + tier.lh;
+        break;
+      }
     }
-    if (hotelName) {
-      if (cap) cur -= o.gap;
-      const boxH = o.hotelLH + 22;
-      cur -= boxH;
-      const top = cur;
-      const textMaxW = CW - 66;
-      const line = clamp(hotelName, o.hotelF, 600, textMaxW, 1)[0];
-      ops.push(() => {
-        ctx.fillStyle = STONE;
-        _roundRect(ctx, PAD, top, CW, boxH, 14);
-        ctx.fill();
-        ctx.strokeStyle = LINE;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        _scDrawLodgingIcon(ctx, PAD + 18, top + (boxH - 22) / 2, 22, INK2);
-        setFont(o.hotelF, 600);
-        put(line, PAD + 50, top + 11, o.hotelLH, INK);
-      });
-    }
-    return { top: cur, any: ops.length > 0, draw: () => ops.forEach(fn => fn()) };
+    return { tier, items, height: used, numW, textW };
   };
 
-  // Activity list with optional mono time rail
-  const buildActList = (actObjs, top, limit, tiers) => {
-    const hasAnyTime = actObjs.some(a => a.time);
-    const railW = hasAnyTime ? 104 : 30;
-    const textX = PAD + railW, textW = CW - railW;
-    const hOf = (a, t) => Math.min(2, countLines(a.name, t.f, 600, textW)) * t.lh;
-    const need = t => actObjs.reduce((s, a) => s + hOf(a, t), 0) + Math.max(0, actObjs.length - 1) * t.g;
-    const avail = limit - top, n = actObjs.length;
-    let tier = tiers.find(t => need(t) <= avail);
-    const fits = !!tier;
-    let items = actObjs.map(a => ({ name: a.name, time: a.time, more: false }));
-    if (!fits) {
-      tier = tiers[tiers.length - 1];
-      let used = 0, k = 0;
-      while (k < n && used + hOf(actObjs[k], tier) + tier.g + tier.lh <= avail) { used += hOf(actObjs[k], tier) + tier.g; k++; }
-      items = actObjs.slice(0, k).map(a => ({ name: a.name, time: a.time, more: false }))
-        .concat([{ name: `＋ 還有 ${n - k} 個景點`, time: "", more: true }]);
-    }
-    return { fits, tier, items, top, hasAnyTime, railW, textX, textW, need };
-  };
-  const drawActList = list => {
-    const t = list.tier;
-    let y = list.top;
-    list.items.forEach((it, idx) => {
-      if (it.more) {
-        setFont(Math.max(22, t.f - 4), 600);
-        put(it.name, list.textX, y, t.lh, pal.accentInk);
-        y += t.lh + t.g;
+  const drawNumberedActs = (plan, x, startY) => {
+    const t = plan.tier;
+    let y = startY;
+    plan.items.forEach((it, idx) => {
+      if (it.num == null) {
+        setFont(Math.max(19, t.f - 3), 600);
+        put(it.name, x + plan.numW, y, t.lh, pal.accentInk);
+        y += t.lh;
         return;
       }
-      const lines = clamp(it.name, t.f, 600, list.textW, 2);
+      const lines = clamp(it.name, t.f, 600, plan.textW, t.maxL || 2);
       const itemH = lines.length * t.lh;
-      if (list.hasAnyTime && it.time) {
-        const badgeH = Math.min(34, t.lh - 4);
-        const badgeY = y + (t.lh - badgeH) / 2;
-        ctx.fillStyle = pal.tint;
-        _roundRect(ctx, PAD, badgeY, 84, badgeH, 8);
-        ctx.fill();
-        setFont(Math.min(20, Math.max(17, Math.round(t.f * 0.56))), 700, true);
-        ctx.textAlign = "center";
-        put(it.time, PAD + 42, badgeY, badgeH, pal.accentInk);
-        ctx.textAlign = "left";
-      } else {
-        ctx.fillStyle = pal.accentInk;
-        ctx.beginPath();
-        ctx.arc(PAD + 7, y + t.lh / 2, 5.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      const badgeS = Math.min(30, t.lh - 4);
+      const badgeY = y + (t.lh - badgeS) / 2;
+      ctx.fillStyle = pal.tint;
+      _roundRect(ctx, x, badgeY, badgeS, badgeS, badgeS / 2);
+      ctx.fill();
+      setFont(Math.max(15, Math.round(badgeS * 0.54)), 700, true);
+      ctx.textAlign = "center";
+      put(String(it.num), x + badgeS / 2, badgeY, badgeS, pal.ink);
+      ctx.textAlign = "left";
       setFont(t.f, 600);
-      lines.forEach((ln, i) => put(ln, list.textX, y + i * t.lh, t.lh, INK));
-      if (idx < list.items.length - 1) {
-        hline(PAD, y + itemH + t.g / 2, CW, "#ECEEEF");
+      lines.forEach((ln, i) => put(ln, x + plan.numW, y + i * t.lh, t.lh, INK));
+      if (idx < plan.items.length - 1 && t.div) {
+        hline(x, y + itemH + t.g / 2, plan.numW + plan.textW, "#F1F2F4");
       }
       y += itemH + t.g;
     });
+    return y;
   };
 
   if (scope === "day") {
     const d = _cardByKey(day);
-    if (!d) { ctx.restore(); ctx.setTransform(1, 0, 0, 1, 0, 0); return; }
-    const actObjs = _dayMergedActs(d)
+    if (!d) { ctx.setTransform(1, 0, 0, 1, 0, 0); return; }
+    const actNames = _dayMergedActs(d)
       .filter((a, i) => !skip.has(i))
       .filter(a => a && a.name)
-      .map(a => ({ name: a.name, time: a.time || "" }));
+      .map(a => a.name);
     const hotel = _dayHotelInfo(d);
     const hotelName = hotel && hotel.booked !== false && hotel.name; // G10: 未訂不上圖卡
     const cap = (caption || "").trim();
     const dayNumStr = String(_dispDay(d)).padStart(2, "0");
-    const dateText = `${d.date}（${d.wd}）`;
     const totalDays = _tripDayCount();
-    const FOOTER_BAR_TOP = CY + CH_CARD - 56; // 單日小卡最底靜謐頁尾（無 QR、無網址，嚴守 G17）
+    const dayBadgeStr = `DAY ${dayNumStr} / ${String(totalDays).padStart(2, "0")}`;
+    const dateText = `${d.date}（${d.wd}）`;
 
-    if (!photoImg) {
-      // ── 單日・無照片：深飽和實色頂部區塊 ＋ 純白行程 ＋ 票根頁尾 ──
-      const title = layoutTitle(_theme(d), [46, 58], [38, 48]);
-      const headerTop = CY;
-      const themeTop = headerTop + 186;
-      const headerBottom = themeTop + title.lines.length * title.lh + 34;
+    if (photoImg) {
+      // ── 單日・有照片：滿版純淨照片（無浮動遮擋膠囊）＋ 靠下／靠上霧面白卡 ──
+      _scDrawPhotoTransform(ctx, photoImg, W, H, _showcasePhotoZoom, _showcasePhotoPanX, _showcasePhotoPanY);
 
-      // Solid saturated top band
-      ctx.fillStyle = pal.strong;
-      ctx.fillRect(CX, headerTop, CW_CARD, headerBottom - headerTop);
-
-      // Eyebrow: bird-book mark + trip title + date pill
-      _scDrawBirdMark(ctx, PAD, headerTop + 28, 28, WHITE);
-      setFont(20, 600);
-      const dateW = (() => { setFont(20, 700, true); return ctx.measureText(dateText).width; })();
-      setFont(20, 600);
-      put(clamp(tripTitle, 20, 600, CW - dateW - 72, 1)[0], PAD + 38, headerTop + 28, 28, WHITE_DIM);
-      ctx.fillStyle = WHITE_SOFT;
-      _roundRect(ctx, PAD + CW - dateW - 24, headerTop + 24, dateW + 24, 36, 18);
-      ctx.fill();
-      setFont(20, 700, true);
-      ctx.textAlign = "right";
-      put(dateText, PAD + CW - 12, headerTop + 24, 36, WHITE);
-      ctx.textAlign = "left";
-
-      // Hero DAY 02 / 08 row
-      ctx.textBaseline = "alphabetic";
-      const baseY = headerTop + 152;
-      setFont(24, 700, true); setSpacing(2);
-      ctx.fillStyle = WHITE_DIM;
-      ctx.fillText("DAY", PAD, baseY);
-      let rx = PAD + ctx.measureText("DAY").width + 14;
-      setSpacing(0);
-      setFont(82, 800, true); setSpacing(-2);
-      ctx.fillStyle = WHITE;
-      ctx.fillText(dayNumStr, rx, baseY);
-      rx += ctx.measureText(dayNumStr).width + 14;
-      setSpacing(0);
-      setFont(22, 500, true);
-      ctx.fillStyle = WHITE_DIM;
-      ctx.fillText(`/ ${String(totalDays).padStart(2, "0")} DAYS`, rx, baseY);
-      ctx.textBaseline = "middle";
-
-      // Day Theme
-      drawTitle(title, themeTop, WHITE);
-
-      // Bottom lodging/caption area (sits cleanly above quiet bottom bar)
-      const bottom = layoutBottom(hotelName, cap, {
-        hotelF: 25, hotelLH: 34, capF: 27, capLH: 38, gap: 16, limit: FOOTER_BAR_TOP - 26,
-      });
-      const listBottomLimit = bottom.any ? bottom.top - 36 : FOOTER_BAR_TOP - 28;
-      const list = buildActList(actObjs, headerBottom + 32, listBottomLimit, [
-        { f: 34, lh: 46, g: 26 },
-        { f: 30, lh: 42, g: 20 },
-        { f: 27, lh: 38, g: 16 },
-        { f: 24, lh: 34, g: 12 },
-        { f: 22, lh: 30, g: 10 },
-      ]);
-      drawActList(list);
-
-      if (bottom.any) {
-        markPerforation(bottom.top - 20);
-        bottom.draw();
+      // 僅在霧面白卡那一端加微弱柔和遮罩，其餘照片區域 100% 保持原貌不遮擋
+      const cardOnTop = _showcaseCardPos === "top";
+      if (cardOnTop) {
+        const topGrad = ctx.createLinearGradient(0, 0, 0, 520);
+        topGrad.addColorStop(0, "rgba(20, 23, 26, 0.36)");
+        topGrad.addColorStop(1, "rgba(20, 23, 26, 0)");
+        ctx.fillStyle = topGrad;
+        ctx.fillRect(0, 0, W, 520);
       } else {
-        markPerforation(FOOTER_BAR_TOP - 14);
+        const botGrad = ctx.createLinearGradient(0, H - 520, 0, H);
+        botGrad.addColorStop(0, "rgba(20, 23, 26, 0)");
+        botGrad.addColorStop(1, "rgba(20, 23, 26, 0.36)");
+        ctx.fillStyle = botGrad;
+        ctx.fillRect(0, H - 520, W, 520);
       }
 
-      // Quiet bottom stub bar (no URL, no generator invite — G17)
-      setFont(16, 600, true);
-      put(`DAY ${dayNumStr} · ${dateText}`, PAD, FOOTER_BAR_TOP + 8, 28, INK3);
-      setFont(16, 600);
-      ctx.textAlign = "right";
-      put("旅人手帖", PAD + CW, FOOTER_BAR_TOP + 8, 28, INK3);
-      ctx.textAlign = "left";
-    } else {
-      // ── 單日・有照片：頂部照片 ＋ 深飽和實色條 ＋ 純白行程 ──
-      const title = layoutTitle(_theme(d), [38, 48], [32, 42]);
-      const bottom = layoutBottom(hotelName, cap, {
-        hotelF: 23, hotelLH: 32, capF: 25, capLH: 36, gap: 12, limit: FOOTER_BAR_TOP - 20,
-      });
-      const listLimit = bottom.any ? bottom.top - 28 : FOOTER_BAR_TOP - 20;
-      const bandH = 44 + title.lines.length * title.lh + 22;
-      const headTotal = bandH + 22;
-      const P_MAX = 720, P_MIN = 300;
-      const tiers = [{ f: 30, lh: 42, g: 18 }, { f: 26, lh: 36, g: 14 }, { f: 23, lh: 32, g: 10 }];
-      let P = P_MIN, chosenTier = tiers[tiers.length - 1];
-      for (const t of tiers) {
-        const probe = buildActList(actObjs, 0, 9999, [t]);
-        const p = Math.min(P_MAX, Math.floor(listLimit - CY - headTotal - probe.need(t)));
-        if (p >= P_MIN) { P = p; chosenTier = t; break; }
-      }
-      const bandTop = CY + P;
-      const list = buildActList(actObjs, bandTop + headTotal, listLimit, [chosenTier]);
-
-      // Cover photo clipped inside top of ticket card
-      _scDrawPhotoCoverRect(ctx, photoImg, CX, CY, CW_CARD, P, photoFocus);
-      photoAxis = photoImg.width / photoImg.height > CW_CARD / P ? "x" : "y";
-
-      // Trip title pill on top-left of photo
-      const pill = clamp(tripTitle, 20, 700, CW - 40, 1)[0];
-      setFont(20, 700);
-      const pillW = ctx.measureText(pill).width + 34;
-      ctx.fillStyle = pal.strong;
-      _roundRect(ctx, PAD, CY + 28, pillW, 40, 20);
-      ctx.fill();
-      put(pill, PAD + 17, CY + 28, 40, WHITE);
-
-      // Solid saturated header strip directly below photo
-      ctx.fillStyle = pal.strong;
-      ctx.fillRect(CX, bandTop, CW_CARD, bandH);
+      // 計算霧面白卡高度（上限 556px ≈ 43% 畫布，旅程名與 DAY 編號整合進卡內眉標）
+      const cardX = 32, cardW = W - 64, padX = 30, innerW = cardW - padX * 2;
+      const cardTopSafe = 144;    // 避開 IG 頂部 11% 頭像欄
+      const cardBottom = H - 116; // 避開 IG 底部回覆欄
+      const MAX_CARD_H = 556;
+      const eyebrowH = 34;
       setFont(19, 700, true);
-      put(`DAY ${dayNumStr} / ${String(totalDays).padStart(2, "0")}`, PAD, bandTop + 14, 24, WHITE_DIM);
-      ctx.textAlign = "right";
-      put(dateText, PAD + CW, bandTop + 14, 24, WHITE);
-      ctx.textAlign = "left";
-      drawTitle(title, bandTop + 42, WHITE);
+      const dateW = ctx.measureText(dateText).width;
+      const themeLayout = layoutTitle(_theme(d), [31, 39], [26, 34], innerW - dateW - 18);
+      const headH = eyebrowH + 10 + Math.max(38, themeLayout.lines.length * themeLayout.lh) + 16;
+      const hasFooter = !!(hotelName || cap);
+      const capLines = cap ? clamp(`「${cap}」`, 21, 600, innerW, 2) : [];
+      const footerH = hasFooter ? (18 + (hotelName ? 34 : 0) + (cap ? (hotelName ? 8 : 0) + capLines.length * 30 : 0)) : 0;
+      const availActsH = Math.max(92, MAX_CARD_H - 48 - headH - 18 - footerH);
+      const actPlan = measureNumberedActs(actNames, innerW, availActsH, [
+        { f: 25, lh: 34, g: 13, maxL: 1 },
+        { f: 23, lh: 31, g: 10, maxL: 1 },
+        { f: 21, lh: 28, g: 8, maxL: 1 },
+      ]);
+      const cardH = Math.min(MAX_CARD_H, 24 + headH + 16 + actPlan.height + (hasFooter ? 14 + footerH : 0) + 22);
+      const cardY = cardOnTop ? cardTopSafe : (cardBottom - cardH);
 
-      drawActList(list);
-      if (bottom.any) {
-        markPerforation(bottom.top - 16);
-        bottom.draw();
-      } else {
-        markPerforation(FOOTER_BAR_TOP - 12);
+      // 霧面白卡本體
+      ctx.save();
+      _roundRect(ctx, cardX, cardY, cardW, cardH, 28);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+
+      // 卡內眉標：飛鳥標記＋旅程名稱（左）＋ DAY 02 / 08 柔色膠囊（右）
+      let cy = cardY + 22;
+      setFont(15, 700, true);
+      const dayPillW = ctx.measureText(dayBadgeStr).width + 22;
+      ctx.fillStyle = pal.tint;
+      _roundRect(ctx, cardX + cardW - padX - dayPillW, cy + 2, dayPillW, 28, 14);
+      ctx.fill();
+      ctx.textAlign = "center";
+      put(dayBadgeStr, cardX + cardW - padX - dayPillW / 2, cy + 2, 28, pal.ink);
+      ctx.textAlign = "left";
+
+      _scDrawBirdMark(ctx, cardX + padX, cy + 5, 22, pal.strong);
+      setFont(17, 600);
+      put(clamp(tripTitle, 17, 600, innerW - dayPillW - 42, 1)[0], cardX + padX + 30, cy + 2, 28, INK2);
+      cy += eyebrowH + 10;
+
+      // 當天標題（左）＋ 日期（右）
+      setFont(themeLayout.f, 700);
+      themeLayout.lines.forEach((ln, i) => put(ln, cardX + padX, cy + i * themeLayout.lh, themeLayout.lh, INK));
+      setFont(19, 700, true);
+      ctx.textAlign = "right";
+      put(dateText, cardX + cardW - padX, cy + 4, 30, pal.accentInk);
+      ctx.textAlign = "left";
+      cy += Math.max(38, themeLayout.lines.length * themeLayout.lh) + 12;
+      hline(cardX + padX, cy, innerW, "#ECEEEF");
+      cy += 16;
+
+      // 縱向編號景點清單
+      cy = drawNumberedActs(actPlan, cardX + padX, cy);
+
+      // 住宿＋一句話
+      if (hasFooter) {
+        cy += 6;
+        hline(cardX + padX, cy, innerW, "#ECEEEF");
+        cy += 16;
+        if (hotelName) {
+          _scDrawLodgingIcon(ctx, cardX + padX, cy + 5, 20, INK2);
+          setFont(21, 600);
+          put(clamp(hotelName, 21, 600, innerW - 32, 1)[0], cardX + padX + 30, cy, 30, INK2);
+          cy += 36;
+        }
+        if (cap) {
+          setFont(21, 600);
+          capLines.forEach((ln, i) => put(ln, cardX + padX, cy + i * 30, 30, pal.accentInk));
+        }
+      }
+    } else {
+      // ── 單日・無照片（選項 2：柔色畫報底 ＋ 純白圓角卡 ＋ 下方自然柔色留白）──
+      ctx.fillStyle = pal.tint;
+      ctx.fillRect(0, 0, W, H);
+
+      // 頂部標頭（避開 IG 頂部 11% 頭像欄）
+      const topY = 140;
+      setFont(19, 700, true);
+      const dayPillW = ctx.measureText(dayBadgeStr).width + 32;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+      _roundRect(ctx, W - 40 - dayPillW, topY, dayPillW, 40, 20);
+      ctx.fill();
+      ctx.textAlign = "center";
+      put(dayBadgeStr, W - 40 - dayPillW / 2, topY, 40, pal.strong);
+      ctx.textAlign = "left";
+
+      _scDrawBirdMark(ctx, 40, topY + 6, 28, pal.strong);
+      setFont(22, 700);
+      put(clamp(tripTitle, 22, 700, W - 80 - dayPillW - 44, 1)[0], 78, topY + 2, 36, pal.ink);
+
+      // 純白圓角卡片（依內容自然收束高度，下方留出乾淨柔色留白）
+      const cardX = 36, cardY = 204, cardW = W - 72, padX = 34, innerW = cardW - padX * 2;
+      const MAX_CARD_BOTTOM = 1132;
+      setFont(21, 700, true);
+      const dateW = ctx.measureText(dateText).width;
+      const themeLayout = layoutTitle(_theme(d), [38, 48], [32, 42], innerW - dateW - 20);
+      const headH = Math.max(46, themeLayout.lines.length * themeLayout.lh) + 20;
+      const hotelBoxH = hotelName ? 56 : 0;
+      const capLines = cap ? clamp(`「${cap}」`, 24, 600, innerW, 2) : [];
+      const capH = cap ? capLines.length * 34 : 0;
+      const bottomExtraH = (hotelName ? 24 + hotelBoxH : 0) + (cap ? 18 + capH : 0);
+      const availActsH = Math.max(160, (MAX_CARD_BOTTOM - cardY) - 68 - headH - 24 - bottomExtraH);
+      const actPlan = measureNumberedActs(actNames, innerW, availActsH, [
+        { f: 28, lh: 38, g: 20, maxL: 2, div: true },
+        { f: 25, lh: 34, g: 16, maxL: 2, div: true },
+        { f: 23, lh: 31, g: 12, maxL: 1, div: true },
+        { f: 21, lh: 28, g: 10, maxL: 1, div: false },
+      ]);
+      const cardH = Math.min(MAX_CARD_BOTTOM - cardY, 34 + headH + 24 + actPlan.height + bottomExtraH + 34);
+
+      ctx.save();
+      _roundRect(ctx, cardX, cardY, cardW, cardH, 28);
+      ctx.fillStyle = PAPER;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(20, 23, 26, 0.06)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+
+      // 卡片標題列
+      let cy = cardY + 34;
+      setFont(themeLayout.f, 700);
+      themeLayout.lines.forEach((ln, i) => put(ln, cardX + padX, cy + i * themeLayout.lh, themeLayout.lh, INK));
+      setFont(21, 700, true);
+      ctx.textAlign = "right";
+      put(dateText, cardX + cardW - padX, cy + 6, 34, pal.accentInk);
+      ctx.textAlign = "left";
+      cy += Math.max(46, themeLayout.lines.length * themeLayout.lh) + 16;
+      hline(cardX + padX, cy, innerW, LINE);
+      cy += 24;
+
+      // 縱向編號景點清單
+      cy = drawNumberedActs(actPlan, cardX + padX, cy);
+
+      // 住宿緊跟在景點下方（中間不裂白洞）
+      if (hotelName) {
+        cy += 6;
+        ctx.fillStyle = STONE;
+        _roundRect(ctx, cardX + padX, cy, innerW, hotelBoxH, 14);
+        ctx.fill();
+        ctx.strokeStyle = LINE;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        _scDrawLodgingIcon(ctx, cardX + padX + 18, cy + (hotelBoxH - 22) / 2, 22, INK2);
+        setFont(23, 600);
+        put(clamp(hotelName, 23, 600, innerW - 64, 1)[0], cardX + padX + 50, cy, hotelBoxH, INK);
+        cy += hotelBoxH;
+      }
+      if (cap) {
+        cy += 18;
+        setFont(24, 600);
+        capLines.forEach((ln, i) => put(ln, cardX + padX, cy + i * 34, 34, pal.accentInk));
       }
 
-      setFont(16, 600, true);
-      put(`DAY ${dayNumStr} · ${dateText}`, PAD, FOOTER_BAR_TOP + 8, 28, INK3);
-      setFont(16, 600);
+      // 單日底部靜謐頁尾（無網址、無邀請，嚴守 G17）
+      ctx.save();
+      ctx.globalAlpha = 0.72;
+      setFont(18, 600, true);
+      put(`DAY ${dayNumStr} · ${dateText}`, 40, H - 72, 28, pal.ink);
+      setFont(18, 700);
       ctx.textAlign = "right";
-      put("旅人手帖", PAD + CW, FOOTER_BAR_TOP + 8, 28, INK3);
+      put("旅人手帖", W - 40, H - 72, 28, pal.ink);
       ctx.textAlign = "left";
+      ctx.restore();
     }
   } else {
-    // ── 整趟行程 9:16 海報：深飽和實色頂部 ＋ 純白行程總覽 ＋ 虛線撕票口 QR 票根 ──
+    // ── 整趟行程 9:16 海報（選項 2：柔色畫報底 ＋ 純白圓角清單卡 ＋ 無 QR 單行網址尾）──
+    ctx.fillStyle = pal.tint;
+    ctx.fillRect(0, 0, W, H);
+
     const days = _showcaseDaysWithContent();
     const n = days.length;
     const _vc = _viewCards(), first = _vc[0], last = _vc[_vc.length - 1];
     const totalDays = _tripDayCount();
-    const title = layoutTitle(tripTitle, [46, 56], [38, 48]);
-    const headerTop = CY;
-    const titleTop = headerTop + 76;
-    const subY = titleTop + title.lines.length * title.lh + 10;
-    const headerBottom = subY + 34 + 28;
 
-    // Solid saturated top band
-    ctx.fillStyle = pal.strong;
-    ctx.fillRect(CX, headerTop, CW_CARD, headerBottom - headerTop);
-
-    // Eyebrow: bird-and-book mark + TRIP JOURNAL · 旅人手帖 + N DAYS pill
-    _scDrawBirdMark(ctx, PAD, headerTop + 26, 28, WHITE);
-    setFont(16, 600, true); setSpacing(1.4);
-    put("TRIP JOURNAL", PAD + 38, headerTop + 28, 24, WHITE_DIM);
-    setSpacing(0);
-    const dayTag = `${totalDays} DAYS`;
-    setFont(16, 700, true);
-    const tagW = ctx.measureText(dayTag).width + 24;
-    ctx.fillStyle = WHITE_SOFT;
-    _roundRect(ctx, PAD + CW - tagW, headerTop + 24, tagW, 32, 16);
-    ctx.fill();
-    ctx.textAlign = "center";
-    put(dayTag, PAD + CW - tagW / 2, headerTop + 24, 32, WHITE);
-    ctx.textAlign = "left";
-
-    // Trip Title + Date range subtitle
-    drawTitle(title, titleTop, WHITE);
+    // 頂部標題區（避開 IG 頂部 11% 頭像列）
+    const topY = 136;
     const sub = first && last
       ? `${first.date}（${first.wd}）→ ${last.date}（${last.wd}）`
       : `${totalDays} 天行程`;
-    setFont(22, 500, true);
-    put(clamp(sub, 22, 500, CW, 1, true)[0], PAD, subY, 34, WHITE_DIM);
+    const dayTag = `${totalDays} DAYS`;
+    setFont(18, 700, true);
+    const tagW = ctx.measureText(dayTag).width + 30;
+    ctx.fillStyle = pal.strong;
+    _roundRect(ctx, W - 40 - tagW, topY, tagW, 36, 18);
+    ctx.fill();
+    ctx.textAlign = "center";
+    put(dayTag, W - 40 - tagW / 2, topY, 36, WHITE);
+    ctx.textAlign = "left";
 
-    // Pure white schedule body
-    const top = headerBottom + 20, avail = LIMIT - top;
+    ctx.save();
+    ctx.globalAlpha = 0.82;
+    setFont(20, 600, true);
+    put(clamp(sub, 20, 600, W - 80 - tagW - 16, 1, true)[0], 40, topY, 36, pal.ink);
+    ctx.restore();
 
-    const drawDayRow = (x, y, rowH, g, dayNum, nameLines, dateStr, border, compact) => {
-      const blockH = nameLines.length * g.lh + (dateStr ? 26 : 0);
+    const titleLayout = layoutTitle(tripTitle, [44, 54], [36, 46], W - 80);
+    const titleY = topY + 50;
+    setFont(titleLayout.f, 800);
+    titleLayout.lines.forEach((ln, i) => put(ln, 40, titleY + i * titleLayout.lh, titleLayout.lh, pal.ink));
+
+    // 純白圓角行程卡（依天數自然收束高度，下方保留柔色留白空間）
+    const cardX = 36, cardY = titleY + titleLayout.lines.length * titleLayout.lh + 26;
+    const cardW = W - 72, padX = 32, innerW = cardW - padX * 2;
+    const MAX_CARD_BOTTOM = H - 118;
+    const maxBodyH = MAX_CARD_BOTTOM - cardY - 48;
+
+    const drawTripDayRow = (x, y, rowH, g, dayNum, nameLines, dateStr, border) => {
+      const blockH = nameLines.length * g.lh;
       const cTop = y + (rowH - blockH) / 2;
-      if (compact) {
-        setFont(g.dF, 700, true);
-        put(dayNum, x, cTop, g.lh, pal.accentInk);
-      } else {
-        const pillH = Math.min(34, g.lh - 4);
-        const pillY = cTop + (g.lh - pillH) / 2;
-        ctx.fillStyle = pal.tint;
-        _roundRect(ctx, x, pillY, g.dW - 16, pillH, 8);
-        ctx.fill();
-        setFont(g.dF, 700, true);
-        ctx.textAlign = "center";
-        put(dayNum, x + (g.dW - 16) / 2, pillY, pillH, pal.accentInk);
-        ctx.textAlign = "left";
-      }
+      setFont(g.dF, 700, true);
+      put(dayNum, x, cTop, g.lh, pal.strong);
       setFont(g.f, 700);
       nameLines.forEach((ln, i) => put(ln, x + g.dW, cTop + i * g.lh, g.lh, INK));
       if (dateStr) {
-        setFont(19, 500, true);
-        put(dateStr, x + g.dW, cTop + nameLines.length * g.lh + 2, 24, INK3);
+        setFont(18, 500, true);
+        ctx.textAlign = "right";
+        put(dateStr, x + g.w, cTop, g.lh, INK3);
+        ctx.textAlign = "left";
       }
-      if (border) hline(x, y + rowH, g.w, "#ECEEEF");
+      if (border) hline(x, y + rowH, g.w, "#F1F2F4");
     };
 
     if (n <= 14) {
       const tiers = n <= 9
-        ? [{ f: 30, lh: 38, date: true }, { f: 27, lh: 35, date: true }, { f: 26, lh: 34, date: false }, { f: 24, lh: 32, date: false }]
-        : [{ f: 28, lh: 36, date: false }, { f: 25, lh: 33, date: false }, { f: 23, lh: 30, date: false }];
-      const geo = t => n <= 9
-        ? { ...t, w: CW, dW: 84, dF: 19 }
-        : { ...t, w: CW, dW: 74, dF: 17 };
-      const heights = (t, maxL) => {
+        ? [{ f: 27, lh: 36, pad: 22, date: true }, { f: 24, lh: 32, pad: 18, date: true }, { f: 22, lh: 30, pad: 14, date: false }]
+        : [{ f: 23, lh: 31, pad: 14, date: false }, { f: 21, lh: 28, pad: 10, date: false }, { f: 19, lh: 26, pad: 8, date: false }];
+      const geo = t => {
+        const dW = n <= 9 ? 70 : 62;
+        const dateW = t.date ? 78 : 0;
+        return { ...t, w: innerW, dW, dF: n <= 9 ? 19 : 17, textW: innerW - dW - dateW };
+      };
+      const rowHeights = (t, maxL) => {
         const g = geo(t);
-        return days.map(d => Math.min(maxL, countLines(_theme(d), t.f, 700, CW - g.dW)) * t.lh + (t.date ? 26 : 0));
+        return days.map(d => Math.min(maxL, countLines(_theme(d), t.f, 700, g.textW)) * t.lh + t.pad);
       };
       const sum = a => a.reduce((s, v) => s + v, 0);
-      let maxL = 2, tier = tiers.find(t => sum(heights(t, 2)) + n * 16 <= avail);
+      let maxL = 2, tier = tiers.find(t => sum(rowHeights(t, 2)) <= maxBodyH);
       if (!tier) { tier = tiers[tiers.length - 1]; maxL = 1; }
-      const g = geo(tier), hs = heights(tier, maxL);
-      const pad = Math.min((avail - sum(hs)) / n, n <= 9 ? 28 : 26);
-      let y = top;
+      const g = geo(tier);
+      const hs = rowHeights(tier, maxL);
+      const bodyH = sum(hs);
+      const cardH = Math.min(MAX_CARD_BOTTOM - cardY, bodyH + 44);
+
+      ctx.save();
+      _roundRect(ctx, cardX, cardY, cardW, cardH, 28);
+      ctx.fillStyle = PAPER;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(20, 23, 26, 0.06)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+
+      let y = cardY + 22;
       days.forEach((d, i) => {
-        const rowH = hs[i] + pad;
-        const lines = clamp(_theme(d), g.f, 700, CW - g.dW, maxL);
+        const lines = clamp(_theme(d), g.f, 700, g.textW, maxL);
         const label = `D${String(_dispDay(d)).padStart(2, "0")}`;
-        drawDayRow(PAD, y, rowH, g, label, lines, g.date ? `${d.date}（${d.wd}）` : "", i < n - 1, false);
-        y += rowH;
+        drawTripDayRow(cardX + padX, y, hs[i], g, label, lines, g.date ? d.date : "", i < n - 1);
+        y += hs[i];
       });
     } else {
+      // >14 天長行程：純白卡內採雙欄緊湊排版
       const over = n > 30;
       const cells = over ? days.slice(0, 29) : days;
-      const m = over ? 30 : n, per = Math.ceil(m / 2), rh = avail / per;
-      const two = rh >= 66;
-      const f = two ? 23 : Math.max(19, Math.min(24, Math.floor(rh * 0.48)));
-      const colW = 282, colGap = 28;
-      const g = { f, lh: two ? 29 : Math.round(f * 1.28), w: colW, dW: Math.round(f * 2.3), dF: Math.round(f * 0.78) };
+      const m = over ? 30 : n, per = Math.ceil(m / 2);
+      const rh = Math.min(64, maxBodyH / per);
+      const bodyH = per * rh;
+      const cardH = Math.min(MAX_CARD_BOTTOM - cardY, bodyH + 44);
+
+      ctx.save();
+      _roundRect(ctx, cardX, cardY, cardW, cardH, 28);
+      ctx.fillStyle = PAPER;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(20, 23, 26, 0.06)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+
+      const two = rh >= 60;
+      const f = two ? 21 : Math.max(17, Math.min(22, Math.floor(rh * 0.46)));
+      const colGap = 24, colW = (innerW - colGap) / 2;
+      const g = { f, lh: two ? 27 : Math.round(f * 1.25), w: colW, dW: Math.round(f * 2.2), dF: Math.round(f * 0.78) };
       const nameW = colW - g.dW;
       const cellAt = i => ({
-        x: PAD + Math.floor(i / per) * (colW + colGap),
-        y: top + (i % per) * rh,
+        x: cardX + padX + Math.floor(i / per) * (colW + colGap),
+        y: cardY + 22 + (i % per) * rh,
         border: (i % per) < per - 1 && i < m - 1,
       });
       cells.forEach((d, i) => {
         const c = cellAt(i);
-        const label = `D${_dispDay(d)}`;
-        drawDayRow(c.x, c.y, rh, g, label, clamp(_theme(d), f, 700, nameW, two ? 2 : 1), "", c.border, true);
+        drawTripDayRow(c.x, c.y, rh, g, `D${_dispDay(d)}`, clamp(_theme(d), f, 700, nameW, two ? 2 : 1), "", c.border);
       });
       if (over) {
         const c = cellAt(29);
-        drawDayRow(c.x, c.y, rh, g, "…", clamp(`還有 ${n - 29} 天`, f, 700, nameW, 1), "", false, true);
+        drawTripDayRow(c.x, c.y, rh, g, "…", clamp(`還有 ${n - 29} 天`, f, 700, nameW, 1), "", false);
       }
     }
 
-    // ── Tear-off QR Ticket Stub (ONLY for scope === "trip", G17) ──
-    markPerforation(_SC_PERF_TRIP);
-    ctx.fillStyle = "#FAFAF8";
-    ctx.fillRect(CX, _SC_PERF_TRIP + 1, CW_CARD, CY + CH_CARD - (_SC_PERF_TRIP + 1));
-
-    const stubY = _SC_PERF_TRIP + 34;
-    let textX = PAD;
-    if (typeof qrcode !== "undefined") {
-      ctx.fillStyle = PAPER;
-      _roundRect(ctx, PAD, stubY, 144, 144, 14);
-      ctx.fill();
-      ctx.strokeStyle = LINE;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      if (_drawQrOnCtx(ctx, SHOWCASE_HOMEPAGE_URL, PAD + 8, stubY + 8, 128, INK, null)) textX = PAD + 168;
-    }
-    setFont(15, 700, true); setSpacing(1.2);
-    put("BOARDING PASS · 旅人手帖", textX, stubY + 14, 24, pal.accentInk);
-    setSpacing(0);
-    setFont(28, 800);
-    put("也來排一趟自己的行程", textX, stubY + 52, 38, INK);
-    setFont(20, 500, true);
-    put(SHOWCASE_HOMEPAGE_URL.replace(/^https?:\/\//, "").replace(/\/$/, ""), textX, stubY + 102, 28, INK2);
+    // 整趟底部極細單行網址尾（拿掉 QR Code 與 BOARDING PASS，保留乾淨網址）
+    const footY = H - 72;
+    _scDrawBirdMark(ctx, 40, footY + 2, 24, pal.strong);
+    setFont(20, 700);
+    put("旅人手帖", 72, footY, 28, pal.ink);
+    ctx.save();
+    ctx.globalAlpha = 0.78;
+    setFont(19, 600, true);
+    ctx.textAlign = "right";
+    put(SHOWCASE_HOMEPAGE_URL.replace(/^https?:\/\//, "").replace(/\/$/, ""), W - 40, footY, 28, pal.ink);
+    ctx.textAlign = "left";
+    ctx.restore();
   }
 
-  ctx.restore(); // end clip inside rounded ticket card
-
-  // 3. Ticket outer hairline border
-  _roundRect(ctx, CX, CY, CW_CARD, CH_CARD, CR);
-  ctx.strokeStyle = LINE;
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // 4. Semicircular ticket-stub side notches along each perforation
-  perforationYs.forEach(py => {
-    const r = 16;
-    // Left notch
-    ctx.beginPath();
-    ctx.arc(CX, py, r, -Math.PI / 2, Math.PI / 2);
-    ctx.fillStyle = MAT;
-    ctx.fill();
-    ctx.strokeStyle = LINE;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    // Right notch
-    ctx.beginPath();
-    ctx.arc(CX + CW_CARD, py, r, Math.PI / 2, (Math.PI * 3) / 2);
-    ctx.fillStyle = MAT;
-    ctx.fill();
-    ctx.strokeStyle = LINE;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-  });
-
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  return { photoAxis };
+  return { ok: true };
 }
 
 
@@ -4851,7 +5237,7 @@ function renderTrash() {
   const canEdit = FB_ENABLED && firebaseReady;
   if (!canEdit || !itinTrash.length) { wrap.innerHTML = ""; return; }
   const rows = itinTrash.map(t => {
-    const icon = t.kind === "hotel" ? "🏨" : "📍";
+    const icon = t.kind === "hotel" ? UI_ICO.bed : UI_ICO.pin;
     return `
       <div class="trash-item">
         <span class="trash-icon">${icon}</span>
@@ -4998,11 +5384,10 @@ function _itinWithHtml() {
   if (!IS_GROUPED) return "";
   if (itinEditTarget && itinEditTarget.kind === "preset") return "";   // 預設景點的同行名單要回產生器改
   const pill = (mode, inner) => `<button type="button" class="member-pill${itinFormWithMode === mode ? " selected" : ""}" role="radio" aria-checked="${itinFormWithMode === mode}" onclick="setItinWith('${mode}')">${inner}</button>`;
-  const avs = ids => ids.map(id => (GMEMBERS.find(m => m.id === id) || {}).avatar || "").join("");
-  const groups = GROUPS.map((g, i) => pill("g" + i, `${_esc(g.name)} <span>${_esc(avs(g.memberIds))}</span>`)).join("");
+  const groups = GROUPS.map((g, i) => pill("g" + i, _esc(g.name))).join("");
   const picker = itinFormWithMode === "custom"
     ? `<div class="with-picker" style="margin-top:8px">${GMEMBERS.map((m, i) =>
-        `<button type="button" class="member-pill${itinFormWithIds.indexOf(m.id) >= 0 ? " selected" : ""}" aria-pressed="${itinFormWithIds.indexOf(m.id) >= 0}" onclick="toggleItinWithMember(${i})">${_esc(m.avatar || "")} ${_esc(m.name)}</button>`).join("")}</div>`
+        `<button type="button" class="member-pill${itinFormWithIds.indexOf(m.id) >= 0 ? " selected" : ""}" aria-pressed="${itinFormWithIds.indexOf(m.id) >= 0}" onclick="toggleItinWithMember(${i})">${_esc(m.name)}</button>`).join("")}</div>`
     : "";
   return `
     <div class="form-row">
@@ -5096,7 +5481,7 @@ function renderItinFormBody() {
     + `<div class="icon-group"><span class="icon-group-name">自訂</span><div class="icon-group-items">`
     + (_isCustom
       ? `<input class="form-input icon-custom-input" id="itin-icon-custom" value="${_esc(itinIconCustom && _ITIN_ICON_SET.has(itinFormIcon) ? "" : itinFormIcon)}" maxlength="8" placeholder="手機切到表情鍵盤；Mac 按 ⌃⌘空白鍵、Windows 按 ⊞＋." oninput="itinFormIcon=this.value.trim()||'📍'">`
-      : `<button class="member-pill icon-pill" onclick="startCustomItinIcon()">✎ 自訂</button>`)
+      : `<button class="member-pill icon-pill" onclick="startCustomItinIcon()" style="font-size:13px;gap:5px">${UI_ICO.edit}<span>自訂</span></button>`)
     + `</div></div>`;
   // 一張卡一個選項；同日多卡時後面加組名（Day 3・11/3（二）・福岡組）
   const dayOpts = _viewCards().map(d => {
@@ -5236,7 +5621,7 @@ function renderPacking() {
   const totalDone = allChecks.filter(c => c.done).length;
   const totalAll  = allChecks.length;
 
-  html += `<div class="sec-title">行前清單 <span style="font-weight:400;color:var(--text-3);font-size:12px;margin-left:6px">${totalDone}/${totalAll}</span></div>`;
+  html += `<div class="sec-title">行前清單 <span class="sec-count">${totalDone}/${totalAll}</span></div>`;
 
   allChecks.forEach(c => {
     const editKey = c.kind + ":" + c.id;
@@ -5300,7 +5685,7 @@ function renderNotes() {
       const menuOpen = noteMenuKey === mk;
       const isNearBottom = false; // TODO: detect near-bottom if needed
       html += `<div class="note-item">
-        <span class="note-icon">${item.icon}</span>
+        <span class="note-icon">${_noteIconSvg(item.icon)}</span>
         <span class="note-item-body">${_escHtml(item.text)}</span>
         ${firebaseReady ? `<div style="position:relative;flex-shrink:0">
           <button class="act-menu-btn" aria-label="更多操作" onclick="event.stopPropagation();toggleNoteMenu('${mk}')">⋯</button>
@@ -5364,9 +5749,13 @@ function hideNoteOverlay() {
 }
 
 function renderNoteFormBody() {
-  const ICONS = ["⚠️","💡","🔌","🛂","🚗","💊","📱","💰","🌡️","📋","🔑","🧴"];
-  const iconPills = ICONS.map(ic =>
-    `<button class="member-pill${noteFormSeed.icon === ic ? " selected" : ""}" onclick="noteFormSeed.icon='${ic}';renderNoteFormBody()">${ic}</button>`
+  const ICONS = [
+    ["⚠️", "提醒"], ["💡", "小訣竅"], ["🔌", "充電插頭"], ["🛂", "證件護照"],
+    ["🚗", "交通開車"], ["💊", "藥品醫療"], ["📱", "手機通訊"], ["💰", "現金換匯"],
+    ["🌡️", "氣候保暖"], ["📋", "清單規定"], ["🔑", "門禁鑰匙"], ["🧴", "隨身用品"],
+  ];
+  const iconPills = ICONS.map(([ic, lbl]) =>
+    `<button class="member-pill${noteFormSeed.icon === ic ? " selected" : ""}" title="${lbl}" aria-label="${lbl}" onclick="noteFormSeed.icon='${ic}';renderNoteFormBody()">${_noteIconSvg(ic)}</button>`
   ).join("");
   document.getElementById("note-form-body").innerHTML = `
     <div style="margin-bottom:10px">
@@ -5617,11 +6006,34 @@ function viewPhoto(itemId, photoIdx) {
 
 // ─── Font Size ────────────────────────────────────────────────────
 
+function toggleFontPop(ev) {
+  if (ev) ev.stopPropagation();
+  const pop = document.getElementById("hdr-font-pop");
+  const btn = document.getElementById("hdr-font-toggle");
+  if (!pop) return;
+  const open = !pop.classList.contains("open");
+  pop.classList.toggle("open", open);
+  if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+document.addEventListener("click", e => {
+  const pop = document.getElementById("hdr-font-pop");
+  if (pop && pop.classList.contains("open") && !(e.target.closest && e.target.closest(".hdr-font-wrap"))) {
+    pop.classList.remove("open");
+    const btn = document.getElementById("hdr-font-toggle");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+});
+
 function updateFontBtns() {
   const level = localStorage.getItem(FONT_KEY) || "md";
   ["md", "lg", "xl"].forEach(l => {
     document.getElementById("hfb-" + l)?.classList.toggle("active", l === level);
   });
+  const tog = document.getElementById("hdr-font-toggle");
+  if (tog) {
+    tog.textContent = level === "xl" ? "Aa++" : (level === "lg" ? "Aa+" : "Aa");
+    tog.classList.toggle("enlarged", level !== "md");
+  }
 }
 
 function setFontSize(level) {
@@ -5632,6 +6044,11 @@ function setFontSize(level) {
   }
   localStorage.setItem(FONT_KEY, level);
   updateFontBtns();
+  const pop = document.getElementById("hdr-font-pop");
+  if (pop) pop.classList.remove("open");
+  const btn = document.getElementById("hdr-font-toggle");
+  if (btn) btn.setAttribute("aria-expanded", "false");
+  requestAnimationFrame(adjustLayout);
 }
 
 function initFontSize() {
@@ -5648,7 +6065,7 @@ function renderShopping() {
   const draftLoc  = document.getElementById("shop-loc-input")?.value;
   let html = "";
   const boughtCount = shoppingItems.filter(s => s.bought).length;
-  html += `<div class="sec-title">伴手禮 ＆ 購物清單 <span style="font-weight:400;color:var(--text-3);font-size:12px;margin-left:6px">${boughtCount}/${shoppingItems.length}</span></div>`;
+  html += `<div class="sec-title">伴手禮 ＆ 購物清單 <span class="sec-count">${boughtCount}/${shoppingItems.length}</span></div>`;
   html += `<div style="font-size:12px;color:var(--text-3);margin-bottom:12px;line-height:1.6">可新增想買的物品、附上照片與購買地點</div>`;
 
   if (shoppingItems.length === 0 && !showShoppingInput) {
@@ -5740,7 +6157,7 @@ function renderShopping() {
       </div>`;
     setTimeout(() => document.getElementById("shop-input")?.focus(), 50);
   } else {
-    html += `<button class="add-trigger" style="border-color:#f0d4dc;color:var(--pink)" onclick="showShoppingInput=true;renderShopping()">＋ 新增購物項目</button>`;
+    html += `<button class="add-trigger" onclick="showShoppingInput=true;renderShopping()">＋ 新增購物項目</button>`;
   }
 
   document.getElementById("tab-checklist-content").innerHTML = html;
@@ -5874,15 +6291,14 @@ function renderMeeting() {
     const currMsg  = d.msg  !== undefined ? d.msg  : (editing ? editing.message : "");
     const currBy   = d.by   !== undefined ? d.by   : savedName;
     const pill = (mode, inner) => `<button type="button" class="member-pill${meetNotifyMode === mode ? " selected" : ""}" role="radio" aria-checked="${meetNotifyMode === mode}" onclick="setMeetNotify('${mode}')">${inner}</button>`;
-    const avs = ids => ids.map(id => (GMEMBERS.find(m => m.id === id) || {}).avatar || "").join("");
     const notifyHtml = !IS_GROUPED ? "" : `
         <div class="form-row">
           <div class="form-label">通知誰</div>
           <div class="with-picker" role="radiogroup" aria-label="通知誰">
-            ${GROUPS.map((g, i) => pill("g" + i, `${_esc(g.name)} <span>${_esc(avs(g.memberIds))}</span>`)).join("")}${pill("all", "全員")}${pill("custom", "自己選")}
+            ${GROUPS.map((g, i) => pill("g" + i, _esc(g.name))).join("")}${pill("all", "全員")}${pill("custom", "自己選")}
           </div>
           ${meetNotifyMode === "custom" ? `<div class="with-picker" style="margin-top:8px">${GMEMBERS.map((m, i) =>
-            `<button type="button" class="member-pill${meetNotifyIds.indexOf(m.id) >= 0 ? " selected" : ""}" aria-pressed="${meetNotifyIds.indexOf(m.id) >= 0}" onclick="toggleMeetNotify(${i})">${_esc(m.avatar || "")} ${_esc(m.name)}</button>`).join("")}</div>` : ""}
+            `<button type="button" class="member-pill${meetNotifyIds.indexOf(m.id) >= 0 ? " selected" : ""}" aria-pressed="${meetNotifyIds.indexOf(m.id) >= 0}" onclick="toggleMeetNotify(${i})">${_esc(m.name)}</button>`).join("")}</div>` : ""}
         </div>`;
     _meetFormKey = meetEditKey || "new";
     html += `
@@ -5979,7 +6395,7 @@ function renderExpenses() {
       return `
           <div class="exp-card">
             <div class="exp-card-left">
-              <div class="exp-payer">${_esc(payer.member ? (payer.member.avatar || "") : "")} ${_esc(payer.name)}</div>
+              <div class="exp-payer"><span class="m-mini-av">${_esc(_memberMonogram(payer.name))}</span><span>${_esc(payer.name)}</span></div>
               <div class="exp-for">幫 ${_esc(forLabel)} 付・每人 ${sym}${share.toLocaleString()}</div>
               ${e.note ? `<div class="exp-note">${UI_ICO.note}<span>${_esc(e.note)}</span></div>` : ""}
               ${miss.length ? `<div class="exp-warn">${UI_ICO.warn} 這筆是舊版記的帳，「${_esc(miss.join("、"))}」對不上目前的成員（可能改過代號），結算會把他當成另一個人。點編輯改選成現在的成員就會併入。</div>` : ""}
@@ -6030,7 +6446,7 @@ function renderSettlement(el) {
     const label  = currency === "JPY" ? "日圓 JPY 結算" : "台幣 TWD 結算";
     const settled = settleExpenses(expenses, GMEMBERS);
     const txns   = settled.txns;
-    const chip = k => { const w = resolveWho(k, GMEMBERS, null); return `${_esc(w.member ? (w.member.avatar || "") : "")} ${_esc(w.member ? w.name : (settled.names[k] || k))}`.trim(); };
+    const chip = k => { const w = resolveWho(k, GMEMBERS, null); return _esc(w.member ? w.name : (settled.names[k] || k)); };
     const total  = expenses.reduce((s, e) => s + e.amount, 0);
 
     html += `<div class="settle-card">`;
@@ -6142,7 +6558,7 @@ function renderExpFormBody(prefill) {
     `<button class="currency-btn${expFormCurrency===b.c?" selected":""}" onclick="selectExpCurrency('${b.c}')">${b.label}</button>`
   ).join("");
 
-  const pick = GMEMBERS.map(m => ({ key: m.id, label: `${_esc(m.avatar || "")} ${_esc(m.name)}` }))
+  const pick = GMEMBERS.map(m => ({ key: m.id, label: _esc(m.name) }))
     .concat(expFormExtra.map(x => ({ key: x.key, label: `${_esc(x.name)}（已不在名單）` })));
   const payerPills = pick.map((p, i) =>
     `<button class="member-pill${expFormPayer===p.key?" selected":""}" onclick="selectExpPayer(${i})">${p.label}</button>`

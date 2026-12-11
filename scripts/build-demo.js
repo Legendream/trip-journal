@@ -115,7 +115,7 @@ let html = tmpl
 // （那兩個檔案只在使用者下載 App 的 zip 裡才會產生），template 原本的引用在這裡會
 // 404。示範頁不是要給人裝到手機主畫面的正式 App，改用跟 manifest.json 同一顆
 // emoji SVG 圖示就好，不必為了示範頁另外導入 Node 端的 SVG→PNG 轉檔。
-const DEMO_ICON_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23c94b72'/%3E%3Ctext y='130' x='96' text-anchor='middle' font-size='110'%3E🌸%3C/text%3E%3C/svg%3E";
+const DEMO_ICON_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%238E435A'/%3E%3Cg transform='translate(96,96) scale(2.4)' fill='none' stroke='%23FFFFFF' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M-15 -9 Q-7.5 -20 0 -12 Q7.5 -20 15 -9' stroke-width='4.6'/%3E%3Cpath d='M-22 9 Q-11 3 0 9 Q11 3 22 9 V20 Q11 14 0 20 Q-11 14 -22 20 Z' stroke-width='4'/%3E%3C/g%3E%3C/svg%3E";
 html = html
   .replace('href="apple-touch-icon.png"', `href="${DEMO_ICON_SVG}"`)
   .replace('type="image/png" sizes="192x192" href="icon-192.png"', `type="image/svg+xml" href="${DEMO_ICON_SVG}"`);

@@ -358,10 +358,8 @@ function goTo(step) {
   document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i === step));
   renderStepper();
   updateSunPosition();
-  const pgNum = String(step + 1).padStart(2, '0');
-  const pgTot = String(STEPS.length).padStart(2, '0');
   document.getElementById('nav-hint').innerHTML =
-    `<span class="nav-page-num">P. ${pgNum}</span> &nbsp;／&nbsp; ${pgTot} &nbsp;·&nbsp; ${STEPS_META[step].name}`;
+    `<span class="nav-page-num">步驟 ${step + 1} / ${STEPS.length}</span> · ${STEPS_META[step].name}`;
   document.getElementById('btn-prev').style.display = step > 0 ? '' : 'none';
   document.getElementById('btn-next').style.display = step === STEPS.length - 1 ? 'none' : '';
   if (step === 1) renderStep2();
@@ -1420,6 +1418,11 @@ function removeNote(i) {
   saveState();
 }
 
+function _chipChWidth(name) {
+  const s = String(name || '');
+  const units = [...s].reduce((n, ch) => n + (ch.charCodeAt(0) > 127 ? 2.15 : 1.05), 0);
+  return Math.max(4, Math.min(20, Math.ceil(units) + 1));
+}
 function renderMembers() {
   if (state.step === 1) updateMissingSummary();
   const el = document.getElementById('member-chips');
@@ -1429,9 +1432,9 @@ function renderMembers() {
   }
   el.innerHTML = state.members.map((m, i) =>
     `<div class="member-chip">
-      <input class="chip-name-input" value="${escHtml(m.name || '')}" size="${Math.max(2, (m.name || '').length)}"
+      <input class="chip-name-input" value="${escHtml(m.name || '')}" style="width:${_chipChWidth(m.name)}ch"
         aria-label="成員名字"
-        oninput="state.members[${i}].name=this.value;this.size=Math.max(2,this.value.length);saveState()"
+        oninput="state.members[${i}].name=this.value;this.style.width=_chipChWidth(this.value)+'ch';saveState()"
         onchange="onMemberRenamed()">
       <button class="chip-del" onclick="removeMember(${i})" title="刪除成員">✕</button>
     </div>`
@@ -1614,7 +1617,7 @@ function actIconFieldHtml(it, i, idx) {
   const opts = (inCat ? '' : `<option value="${escHtml(cur)}" title="自訂" selected>${escHtml(cur)}</option>`)
     + ICON_CATALOG.map(g => `<optgroup label="${g.group}">${g.items.map(([ic, name]) =>
       `<option value="${ic}" title="${name}" aria-label="${name}"${inCat === ic ? ' selected' : ''}>${ic}</option>`).join('')}</optgroup>`).join('')
-    + `<option value="__custom">✎ 自訂…</option>`;
+    + `<option value="__custom">自訂…</option>`;
   return `<select class="act-icon-sel" aria-label="圖示" onchange="onActIconSelect(${i},${idx},this.value)">${opts}</select>`;
 }
 function onActIconSelect(i, idx, v) {
