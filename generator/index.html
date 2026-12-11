@@ -51,17 +51,18 @@
     --font-serif: var(--tj-font-sans);
     --font-sans: var(--tj-font-sans);
     --font-mono: var(--tj-font-mono);
-    /* ── Type scale（全站字體階層；功能性閱讀文字一律 ≥ Fine 15px） ── */
-    --fs-h1:   38px;  /* 步驟大標 */
-    --fs-h2:   23px;  /* 卡片／區塊標題 */
-    --fs-h3:   17px;  /* 區段小標／欄位標籤 */
-    --fs-body: 16px;  /* 正文／清單／提示框／按鈕 */
-    --fs-fine: 15px;  /* 輔助提示／結果回饋／註記／code／badge（最小級） */
+    /* ── Type scale（清晰四級字階：主標題 > 標籤 > 正文 > 輔助提示） ── */
+    --fs-h1:   30px;  /* 步驟大標 */
+    --fs-h2:   19px;  /* 卡片／區塊標題 */
+    --fs-h3:   15.5px;/* 區段小標／欄位標籤 */
+    --fs-body: 15px;  /* 正文／清單／提示框／按鈕 */
+    --fs-fine: 13.5px;/* 輔助提示／結果回饋／註記／code／badge */
+    --fs-sm:   13.5px;
   }
   @media (max-width: 600px) {
     :root {
-      --fs-h1: 28px; --fs-h2: 21px; --fs-h3: 16px;
-      --fs-body: 15.5px; --fs-fine: 15px;
+      --fs-h1: 24px; --fs-h2: 18px; --fs-h3: 15px;
+      --fs-body: 15px; --fs-fine: 13.5px; --fs-sm: 13.5px;
     }
   }
   body {
@@ -1649,7 +1650,7 @@
     font-family: var(--tj-font-sans);
     font-size: 20px;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
   }
   .masthead-edition {
     font-family: var(--tj-font-mono);
@@ -1712,28 +1713,140 @@
   }
 
   /* Panel headings & white-paper cards */
-  .panel-head { text-align: left; padding: 0 0 16px; border-bottom: 1px solid var(--tj-line); margin-bottom: 22px; }
+  .panel-head { text-align: left; padding: 0 0 16px; border-top: none; border-bottom: 1px solid var(--tj-line); margin-bottom: 22px; }
   .panel-title {
     font-family: var(--tj-font-sans);
-    font-size: clamp(24px, 3vw, 30px);
+    font-size: clamp(24px, 2.8vw, 30px);
     font-weight: 700;
-    letter-spacing: -0.025em;
+    letter-spacing: 0;
   }
-  .panel-desc { font-style: normal; color: var(--tj-ink-2); }
+  .panel-desc { font-style: normal; color: var(--tj-ink-2); margin-top: 8px; }
 
   .card {
     background: #FFFFFF;
     border: 1px solid var(--tj-line);
     border-radius: var(--tj-radius-lg);
+    padding: 22px 24px;
     box-shadow: none;
   }
+  @media (max-width: 600px) { .card { padding: 18px 16px; } }
   .card::before { display: none; }
   .card-title {
     font-family: var(--tj-font-sans);
     font-weight: 700;
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
   }
-  .card-desc, .hint { font-style: normal; }
+  .card-desc, .hint, .field .hint, .g-hint, .nav-hint, .qr-note,
+  .restore-or-file, .sub-divider, .page-footer .num, .alert-banner-list .more {
+    font-style: normal;
+  }
+  input::placeholder, textarea::placeholder, .g-inp::placeholder {
+    font-style: normal;
+    color: #9AA2AC;
+  }
+
+  /* 修正右上旅程標題：移除 rtl 避免標點錯位 */
+  .masthead-doctitle {
+    direction: ltr !important;
+    text-align: right;
+  }
+
+  /* 清除舊版硬派黑框位移陰影（按鈕、QR 彈窗、提醒條、同行選擇器） */
+  .btn:hover, .btn-primary:hover, .btn-secondary:hover, .btn-success:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .btn-success {
+    background: var(--tj-brand);
+    border-color: var(--tj-brand);
+    color: #FFFFFF;
+  }
+  .btn-success:hover { background: var(--tj-brand-hover); border-color: var(--tj-brand-hover); }
+  .status-box {
+    border-radius: 10px;
+    font-family: var(--tj-font-sans);
+  }
+  .alert-banner {
+    background: var(--tj-warn-soft);
+    border: 1px solid var(--tj-warn-line);
+    border-left: 4px solid var(--tj-warn);
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .alert-banner::before { display: none; }
+  .alert-banner-head { font-family: var(--tj-font-sans); letter-spacing: 0; }
+  .alert-banner-head .lede { font-size: 16.5px; }
+  .alert-banner-list { border-top-color: var(--tj-warn-line); font-family: var(--tj-font-sans); font-size: var(--fs-fine); }
+  .qr-modal-inner {
+    background: #FFFFFF;
+    border: 1px solid var(--tj-line-strong);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(20, 23, 26, 0.18);
+  }
+  .g-who-picker {
+    border: 1px solid var(--tj-line-strong);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(20, 23, 26, 0.1);
+  }
+
+  /* 步驟 2 進階設定折疊區 & 減輕日卡「框中框」視覺密度 */
+  .basic-advanced {
+    margin-top: 18px;
+    border-top: 1px solid var(--tj-line);
+    padding-top: 14px;
+  }
+  .basic-advanced summary {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-fine);
+    font-weight: 600;
+    color: var(--tj-ink-2);
+    padding: 4px 0;
+  }
+  .basic-advanced summary::-webkit-details-marker { display: none; }
+  .basic-advanced summary::before {
+    content: "▸";
+    display: inline-block;
+    color: var(--tj-brand);
+    transition: transform 0.15s;
+  }
+  .basic-advanced[open] summary::before { transform: rotate(90deg); }
+  .basic-advanced summary:hover { color: var(--tj-brand); }
+  .basic-advanced-body { margin-top: 14px; }
+
+  .day-card {
+    border-color: var(--tj-line);
+    border-radius: 12px;
+  }
+  .day-card-body {
+    background: #F8F8F6;
+    border-top-color: var(--tj-line);
+    padding: 14px;
+  }
+  .act-edit-row {
+    border-color: var(--tj-line);
+    border-radius: 10px;
+    padding: 10px 11px;
+  }
+  .act-edit-row input[type="text"],
+  .act-edit-row input[type="time"],
+  .act-edit-row select {
+    border-color: #DDE0E4;
+  }
+  .checklist-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+  }
+  .nav-hint {
+    font-family: var(--tj-font-sans);
+    letter-spacing: 0.02em;
+    font-size: var(--fs-fine);
+  }
 
   /* Inputs, selects, textareas & buttons */
   input[type="text"], input[type="time"], input[type="number"], select, textarea {
@@ -1893,12 +2006,26 @@
     .topbar { padding: 11px 16px; }
     .masthead-mark { width: 32px; height: 32px; padding: 5px; }
     .masthead-title { font-size: 17px; letter-spacing: 0.06em; }
-    .stepper { top: 61px; padding: 10px 16px; }
+    .stepper { top: auto; padding: 8px 14px 10px; }
+    .step-item { padding: 4px 2px; }
+    .act-icon-sel { width: 52px; }
+    .act-name-i { flex: 1 1 120px; }
+    .act-copy { order: 7; margin-top: 4px; }
+    .park-toggle { order: 7; margin-top: 4px; }
+    .path-tab { padding: 11px 4px; }
+    .path-tab .tab-sub { font-size: 11.5px; letter-spacing: 0; white-space: nowrap; }
+    #panel-2.active { display: flex; flex-direction: column; }
+    #panel-2 .panel-head { order: 1; }
+    #panel-2 .card-preview { order: 2; }
+    #panel-2 .card-themes { order: 3; }
+    #panel-2 .theme-cards { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    #panel-2 .theme-card-preview { height: 36px; }
+    #panel-2 .theme-card-label { padding: 6px 4px; font-size: 12.5px; }
   }
   @media (max-width: 420px) {
     .masthead-title { font-size: 15.5px; letter-spacing: 0.04em; }
     .masthead-kicker { display: none; }
-    .stepper { top: 55px; }
+    .stepper { top: auto; }
   }
 </style>
 </head>
@@ -1925,11 +2052,11 @@
       </svg>
       <div class="masthead-titles">
         <div class="masthead-kicker">Made for trip mates</div>
-        <div class="masthead-title">旅　人　手　帖</div>
+        <div class="masthead-title">旅人手帖</div>
       </div>
     </a>
     <div class="masthead-right">
-      <div class="masthead-edition">正 在 編 輯</div>
+      <div class="masthead-edition">正在編輯</div>
       <div class="masthead-doctitle empty" id="masthead-doctitle">未命名旅程</div>
       <div class="topbar-actions">
         <span class="save-indicator" id="save-indicator">就緒</span>
@@ -1982,15 +2109,15 @@
     <div class="path-tabs" style="margin-top:16px;">
       <div class="path-tab active" data-path="ai" onclick="setPath('ai')">
         <div>我有草稿</div>
-        <div class="tab-sub">推薦 · AI 幫你整理</div>
+        <div class="tab-sub">AI 幫你整理</div>
       </div>
       <div class="path-tab" data-path="manual" onclick="setPath('manual')">
         <div>從零開始</div>
-        <div class="tab-sub">自己一天天填</div>
+        <div class="tab-sub">一天天自己填</div>
       </div>
       <div class="path-tab" data-path="load" onclick="setPath('load')">
         <div>繼續修改</div>
-        <div class="tab-sub">貼分享連結或 .html 檔</div>
+        <div class="tab-sub">連結或 .html</div>
       </div>
     </div>
 
@@ -2007,7 +2134,7 @@
       <div class="ai-step" id="ai-step-2" data-step="2">
         <div class="ai-step-title">複製整理指令，貼到常用 AI</div>
         <div class="ai-step-desc">
-          指令裡已經包含整理規則和你的草稿。貼進 AI 對話框送出就好，<strong>用免費版就可以</strong>。
+          指令裡已包含你的草稿，貼進 AI 對話框送出就好，<strong>免費版就可以</strong>。
         </div>
         <button class="btn btn-primary btn-block" id="copy-prompt-btn"
           onclick="copyPromptToClipboard()" disabled>
@@ -2042,7 +2169,7 @@
       <div class="ai-step" id="ai-step-3" data-step="3">
         <div class="ai-step-title">把 AI 整理的結果貼回這裡</div>
         <div class="ai-step-desc">
-          把 AI 的回覆整段貼上就好，前後多了問候或說明也沒關係，會自動找出行程。
+          整段貼上就好，前後多了問候或說明也沒關係。
         </div>
         <textarea id="json-paste" rows="6" style="font-family:ui-monospace,monospace;font-size:var(--fs-fine);"
           placeholder='{ "tripName": "東北賞櫻之旅 2026", "days": [ ... ] }' oninput="updateJsonPaste()"></textarea>
@@ -2089,7 +2216,7 @@
       </button>
       <div id="restore-status"></div>
       <div class="hint mt-12">
-        在 LINE 或通訊軟體收到的分享連結，直接貼上即可；<code style="font-family:ui-monospace,monospace;background:var(--bg-2);padding:1px 4px;border-radius:3px;">.html</code> 檔只有用過進階版的人才會有。
+        LINE 收到的分享連結直接貼上即可；<code style="font-family:ui-monospace,monospace;background:var(--bg-2);padding:1px 4px;border-radius:3px;">.html</code> 檔只有進階版才會有。
       </div>
     </div>
   </div>
@@ -2102,28 +2229,25 @@
     <svg class="sprig right" viewBox="0 0 40 60" width="28" height="42" aria-hidden="true"><path d="M20 58 Q20 30 22 8" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/><g fill="currentColor" opacity="0.85"><path d="M22 14 Q30 12 32 18 Q26 20 22 17 Z"/><path d="M21 22 Q12 20 11 26 Q18 28 21 25 Z"/><path d="M21 30 Q30 28 32 34 Q25 36 21 33 Z"/><path d="M20 38 Q11 36 10 42 Q17 44 20 41 Z"/><path d="M20 46 Q28 44 30 50 Q23 52 20 49 Z"/></g></svg>
     <span class="panel-title">編輯行程</span>
     <p class="panel-desc">
-      確認每天的行程，補上或修改時間、地點。這一步多留心，旅行現場就少翻找。
+      確認每天的景點、時間與地圖連結，出發後就不用現場翻找。
     </p>
   </div>
 
   <div class="alert-banner" id="missing-summary" role="status" aria-live="polite"></div>
 
-  <p class="desktop-hint">建議使用電腦瀏覽器編輯：螢幕較寬闊，核對長篇行程與地圖連結更順手。</p>
+  <p class="desktop-hint">建議用電腦瀏覽器編輯，螢幕較寬、貼地圖連結會順手很多。</p>
 
   <div class="card">
     <div class="card-title">基本資訊</div>
-    <div class="card-desc">會顯示在 App 最上方，以及瀏覽器的分頁名稱。</div>
     <div class="grid2 mt-16">
       <div class="field required" id="ff-title">
         <label>旅程名稱</label>
         <input type="text" id="f-title" placeholder="東北賞櫻之旅 2026" oninput="onAnyInput()">
-        <div class="hint">打開 App 時最上方的大標題，海報也會用它</div>
         <div class="hint home-name-preview" id="f-title-home" hidden>加到手機桌面後，圖示下方會顯示：<strong id="f-title-home-name"></strong></div>
       </div>
       <div class="field" id="ff-subtitle">
         <label>副標</label>
         <input type="text" id="f-subtitle" placeholder="仙台・平泉・青森・弘前" oninput="onAnyInput()">
-        <div class="hint">標題下方的一行小字，例如經過的城市</div>
       </div>
     </div>
     <div class="grid3">
@@ -2144,25 +2268,12 @@
         </div>
       </div>
     </div>
-    <div class="grid2">
-      <div class="field" id="ff-end-date">
-        <label>結束日期（選填）</label>
-        <input type="text" id="f-end-date" placeholder="4/22"
-          inputmode="numeric" oninput="onAnyInput()">
-        <div class="hint">回程倒數用。留空就算到最後一天。</div>
-      </div>
-      <div class="field" id="ff-end-time">
-        <label>結束時間（選填）</label>
-        <input type="time" id="f-end-time" oninput="onAnyInput()">
-        <div class="hint">如傍晚回程班機 <code>18:30</code>。留空則算到結束日 23:59。</div>
-      </div>
-    </div>
     <div class="field" id="ff-self-drive">
       <label class="self-drive-label">
         <input type="checkbox" id="f-self-drive" onchange="onSelfDriveToggle()">
         <span>這趟是自駕行程</span>
       </label>
-      <div class="hint">開啟後，每天可標記<strong>「這天自駕」</strong>，該天的景點與住宿才會出現「停車」按鈕。整趟不開車就不用開。</div>
+      <div class="hint">開啟後可標記哪幾天自駕，該天景點與住宿會出現「停車」按鈕。</div>
     </div>
     <div class="field" id="ff-region" style="display:none;">
       <label>目的地地區</label>
@@ -2173,32 +2284,51 @@
         <option value="香港・中國">香港・中國（停車場）</option>
         <option value="歐美其他">歐美・其他（parking）</option>
       </select>
-      <div class="hint">停車場按鈕會用當地用詞搜尋（如日本搜尋「駐車場」），避免在國外查不到資料。</div>
+      <div class="hint">用來決定停車場搜尋的當地關鍵字（例如日本會搜「駐車場」）。</div>
     </div>
-    <div class="grid2">
-      <div class="field" id="ff-pin">
-        <label>進入密碼（PIN）</label>
-        <input type="text" id="f-pin" placeholder="0415" maxlength="4" pattern="[0-9]*" inputmode="numeric"
-          oninput="this.value=this.value.replace(/[^0-9]/g,'');onAnyInput()">
-        <div class="hint">旅伴打開 App 時要輸入的 4 位數字，擋掉不相干的人。用出發日（如 0415）最好記。</div>
+
+    <details class="basic-advanced">
+      <summary>進階設定（選填：進入密碼 PIN、結束時間、旅程代碼）</summary>
+      <div class="basic-advanced-body">
+        <div class="grid2">
+          <div class="field" id="ff-pin">
+            <label>進入密碼（PIN）</label>
+            <input type="text" id="f-pin" placeholder="0415" maxlength="4" pattern="[0-9]*" inputmode="numeric"
+              oninput="this.value=this.value.replace(/[^0-9]/g,'');onAnyInput()">
+            <div class="hint">4 位數字，打開行程頁時需輸入。用出發日（如 0415）最好記。</div>
+          </div>
+          <div class="field" id="ff-storage-prefix">
+            <label>
+              旅程代碼
+              <button type="button" onclick="genPrefix()" class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:var(--fs-fine);font-weight:500;margin-left:6px;">重新產生</button>
+            </label>
+            <input type="text" id="f-storage-prefix" placeholder="trip2026a"
+              oninput="this.value=this.value.replace(/[^a-z0-9]/g,'');onAnyInput()">
+            <div class="hint">自動產生，用來區分手機上的不同行程，通常不用改。</div>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field" id="ff-end-date">
+            <label>結束日期（選填）</label>
+            <input type="text" id="f-end-date" placeholder="4/22"
+              inputmode="numeric" oninput="onAnyInput()">
+            <div class="hint">倒數用，留空算到最後一天。</div>
+          </div>
+          <div class="field" id="ff-end-time">
+            <label>結束時間（選填）</label>
+            <input type="time" id="f-end-time" oninput="onAnyInput()">
+            <div class="hint">例如回程班機 <code>18:30</code>，留空算到 23:59。</div>
+          </div>
+        </div>
       </div>
-      <div class="field" id="ff-storage-prefix">
-        <label>
-          旅程代碼
-          <button type="button" onclick="genPrefix()" class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:var(--fs-fine);font-weight:500;margin-left:6px;">重新產生</button>
-        </label>
-        <input type="text" id="f-storage-prefix" placeholder="trip2026a"
-          oninput="this.value=this.value.replace(/[^a-z0-9]/g,'');onAnyInput()">
-        <div class="hint">自動產生，用來區分同一支手機上的不同行程，通常不用改。</div>
-      </div>
-    </div>
+    </details>
   </div>
 
   <div class="card">
     <div class="row-spread">
       <div>
         <div class="card-title">旅行成員</div>
-        <div class="card-desc">記帳分攤會用到<strong>（進階版才會即時同步記帳）</strong>。點 ✕ 可刪除。</div>
+        <div class="card-desc">記帳分攤用（進階版才會即時同步），點 ✕ 可刪除。</div>
       </div>
     </div>
     <div class="member-chips mt-16" id="member-chips"></div>
@@ -2211,14 +2341,14 @@
 
   <div class="card">
     <div class="card-title">每日行程</div>
-    <div class="card-desc">點開每天可以新增、修改景點。<strong>時間選填</strong>，有固定時刻（班機、訂位、表演）才需要——用 <strong>24 小時制</strong>（如 15:00），填了會自動排序。</div>
+    <div class="card-desc">點開每天編輯景點。時間選填（24 小時制，如 15:00），填了會自動排序。</div>
     <div id="day-cards" class="mt-16"></div>
     <button class="btn btn-secondary mt-12" onclick="addDay()">＋ 新增一天</button>
   </div>
 
   <div class="card">
-    <div class="card-title">行前與備忘清單　<span class="muted" style="font-weight:400;font-size:var(--fs-fine);">選填</span></div>
-    <div class="card-desc">出發前的準備與旅途中的提醒。旅伴在 App 的「清單」分頁可以查看、勾選。</div>
+    <div class="card-title">行前與備忘清單 <span class="muted" style="font-weight:400;font-size:var(--fs-fine);margin-left:6px;">選填</span></div>
+    <div class="card-desc">旅伴可在 App 的「清單」分頁查看與勾選。</div>
 
     <div class="checklist-subtabs">
       <div class="checklist-subtab active" id="tab-btn-packing" onclick="switchChecklistSubtab('packing')">打包清單</div>
@@ -2227,11 +2357,8 @@
     </div>
 
     <div class="checklist-panel active" id="pane-packing">
-      <div class="checklist-intro">
-        出發前要打包或確認的項目，旅伴在 App「清單」裡的「打包」可以各自勾選。以下項目可自由增修或刪除。
-        <div style="text-align:right;margin-top:6px;">
-          <button class="btn btn-ghost btn-sm" onclick="clearChecklist()" style="font-size:var(--fs-fine);padding:3px 8px;">清除全部</button>
-        </div>
+      <div class="checklist-toolbar">
+        <button class="btn btn-ghost btn-sm" onclick="clearChecklist()" style="font-size:var(--fs-fine);padding:3px 8px;">清除全部</button>
       </div>
       <div id="checklist-list"></div>
       <input type="text" id="new-checklist-item" class="mt-12" placeholder="護照、信用卡、轉接頭…"
@@ -2239,7 +2366,7 @@
     </div>
 
     <div class="checklist-panel" id="pane-shopping">
-      <div class="checklist-intro">旅伴在 App「清單」裡的「購物」可以勾選、標記已買，還能為品項加照片（照片只存自己手機，不佔雲端空間）。</div>
+      <div class="checklist-intro">旅伴在手機上可勾選已買，也能替品項加照片（只存本機）。</div>
       <div id="shopping-list"></div>
       <div class="shop-fields mt-12" id="shopping-add-row" onfocusout="handleShoppingAddBlur(event)">
         <input type="text" id="new-shopping-name" placeholder="品名，例如：萩之月"
@@ -2251,7 +2378,6 @@
     </div>
 
     <div class="checklist-panel" id="pane-notes">
-      <div class="checklist-intro">提醒事項或小知識，會列在 App「清單」裡的「注意事項」。</div>
       <div id="notes-list"></div>
       <input type="text" id="new-note-text" class="mt-12" placeholder="飯店 check-in 從 15:00 開始"
         onkeydown="if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229)addNote()" onblur="if(this.value.trim())addNote()">
@@ -2265,12 +2391,11 @@
     <svg class="sprig left" viewBox="0 0 40 60" width="28" height="42" aria-hidden="true"><path d="M20 58 Q20 30 22 8" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/><g fill="currentColor" opacity="0.85"><path d="M22 14 Q30 12 32 18 Q26 20 22 17 Z"/><path d="M21 22 Q12 20 11 26 Q18 28 21 25 Z"/><path d="M21 30 Q30 28 32 34 Q25 36 21 33 Z"/><path d="M20 38 Q11 36 10 42 Q17 44 20 41 Z"/><path d="M20 46 Q28 44 30 50 Q23 52 20 49 Z"/></g></svg>
     <svg class="sprig right" viewBox="0 0 40 60" width="28" height="42" aria-hidden="true"><path d="M20 58 Q20 30 22 8" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/><g fill="currentColor" opacity="0.85"><path d="M22 14 Q30 12 32 18 Q26 20 22 17 Z"/><path d="M21 22 Q12 20 11 26 Q18 28 21 25 Z"/><path d="M21 30 Q30 28 32 34 Q25 36 21 33 Z"/><path d="M20 38 Q11 36 10 42 Q17 44 20 41 Z"/><path d="M20 46 Q28 44 30 50 Q23 52 20 49 Z"/></g></svg>
     <span class="panel-title">挑選顏色</span>
-    <p class="panel-desc">挑一個這趟旅程的主題色，下方預覽會用你的行程即時套用。</p>
+    <p class="panel-desc">幫這趟旅行選一個代表色，下方即時預覽。</p>
   </div>
-  <div class="card">
+  <div class="card card-themes">
     <div class="card-title">主題色</div>
-    <div class="card-desc">點一下就套用。</div>
-    <div class="theme-cards" id="theme-cards" style="margin-top:16px;"></div>
+    <div class="theme-cards" id="theme-cards" style="margin-top:14px;"></div>
     <input type="hidden" id="f-theme-color" value="#234582">
     <input type="hidden" id="f-theme-accent" value="#1A3566">
     <input type="hidden" id="f-theme-light" value="#8BA7D6">
@@ -2278,10 +2403,9 @@
     <input type="hidden" id="f-bg-pale" value="#DCE6F5">
   </div>
 
-  <div class="card">
+  <div class="card card-preview">
     <div class="card-title">即時預覽</div>
-    <div class="card-desc">用你填的旅程名稱、日期和成員顯示。</div>
-    <div class="theme-preview" style="margin-top:16px;">
+    <div class="theme-preview" style="margin-top:14px;">
       <div class="tp-header" id="tp-header">
         <div class="tp-title" id="tp-title">我的旅程</div>
         <div class="tp-sub" id="tp-sub"></div>
@@ -2298,7 +2422,7 @@
         <div class="tp-nav-btn">記帳</div>
       </div>
     </div>
-    <div class="preview-footer-note">※ 預覽裡的分頁是手機上的樣子。用分享連結只有「行程」「清單」兩頁；進階版另有「集合」「記帳」。</div>
+    <div class="preview-footer-note">分享連結包含「行程」「清單」；進階版另有「集合」「記帳」。</div>
   </div>
 </div>
 
@@ -2308,11 +2432,10 @@
     <svg class="sprig left" viewBox="0 0 40 60" width="28" height="42" aria-hidden="true"><path d="M20 58 Q20 30 22 8" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/><g fill="currentColor" opacity="0.85"><path d="M22 14 Q30 12 32 18 Q26 20 22 17 Z"/><path d="M21 22 Q12 20 11 26 Q18 28 21 25 Z"/><path d="M21 30 Q30 28 32 34 Q25 36 21 33 Z"/><path d="M20 38 Q11 36 10 42 Q17 44 20 41 Z"/><path d="M20 46 Q28 44 30 50 Q23 52 20 49 Z"/></g></svg>
     <svg class="sprig right" viewBox="0 0 40 60" width="28" height="42" aria-hidden="true"><path d="M20 58 Q20 30 22 8" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/><g fill="currentColor" opacity="0.85"><path d="M22 14 Q30 12 32 18 Q26 20 22 17 Z"/><path d="M21 22 Q12 20 11 26 Q18 28 21 25 Z"/><path d="M21 30 Q30 28 32 34 Q25 36 21 33 Z"/><path d="M20 38 Q11 36 10 42 Q17 44 20 41 Z"/><path d="M20 46 Q28 44 30 50 Q23 52 20 49 Z"/></g></svg>
     <span class="panel-title">分享行程</span>
-    <p class="panel-desc">先預覽，再選一種分享方式傳給旅伴。</p>
+    <p class="panel-desc">確認設定後，選一種分享方式傳給旅伴。</p>
   </div>
   <div class="card">
     <div class="card-title">設定總覽</div>
-    <div class="card-desc">分享前最後確認一次。</div>
     <div class="summary-grid mt-16" id="summary-grid"></div>
     <div class="wx-summary mt-16" id="wx-summary" hidden></div>
   </div>
@@ -2322,20 +2445,17 @@
     <div class="seg-switcher">
       <div class="seg-tab active" id="mode-card-basic" onclick="selectDeliveryMode('basic')">
         <div class="seg-tab-head">
-          <span class="seg-tab-badge">推薦 · 不用註冊</span>
-          <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ok);font-weight:700;">
-            <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);"></span>最新版已就緒
-          </span>
+          <span class="seg-tab-badge">推薦 · 免註冊</span>
         </div>
         <div class="seg-tab-title">分享連結</div>
-        <div class="seg-tab-sub">複製連結傳給旅伴，點開就能看</div>
+        <div class="seg-tab-sub">複製網址傳給旅伴，點開就能看</div>
       </div>
       <div class="seg-tab" id="mode-card-advanced" onclick="selectDeliveryMode('advanced')">
         <div class="seg-tab-head">
-          <span class="seg-tab-badge seg-tab-badge-secondary">多人一起編輯</span>
+          <span class="seg-tab-badge seg-tab-badge-secondary">多人同步</span>
         </div>
         <div class="seg-tab-title">進階版</div>
-        <div class="seg-tab-sub">用 Netlify＋Firebase 架自己的網址，多人即時同步記帳</div>
+        <div class="seg-tab-sub">架自己的短網址，多人即時記帳與集合提醒</div>
       </div>
     </div>
 
@@ -2382,9 +2502,8 @@
   <!-- ── 面板 A：一行分享連結操作區 ─────────────────────────────── -->
   <div id="section-basic" style="display:none">
   <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-      <div style="font-family:var(--font-serif);font-size:var(--fs-h3);font-weight:700;color:var(--ink);">分享連結</div>
-      <span style="font-size:var(--fs-fine);color:var(--ink-3);">不用註冊，傳給旅伴點開就能看。</span>
+    <div style="margin-bottom:10px;">
+      <div style="font-size:var(--fs-h3);font-weight:700;color:var(--ink);">分享連結</div>
     </div>
     <div style="display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;">
       <div style="position:relative;flex:1;min-width:200px;">
@@ -2403,7 +2522,7 @@
         <button class="btn btn-secondary btn-sm" onclick="showQrCode()">顯示 QR Code</button>
         <button class="btn btn-secondary btn-sm" onclick="openShareUrl()">↗ 另開分頁預覽</button>
       </div>
-      <div style="font-size:var(--fs-fine);color:var(--ink-3);">行程存在連結裡。改了行程，要把新連結再傳給旅伴一次。</div>
+      <div style="font-size:var(--fs-fine);color:var(--ink-3);">修改行程後，記得把新網址再傳給旅伴一次。</div>
     </div>
   </div>
   </div><!-- #section-basic -->
@@ -2437,24 +2556,24 @@
     <div class="card-section mt-16">
       <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;">
         <div class="card-label">C. 接上 Firebase，多人即時同步</div>
-        <span style="font-size:var(--fs-fine);color:var(--ink-3);font-style:italic;">選填：需要多人同步記帳才要做</span>
+        <span style="font-size:var(--fs-fine);color:var(--ink-3);">選填：需要多人同步記帳才要做</span>
       </div>
       <p class="card-desc" style="margin-top:4px;">接上後，記帳、注意事項和集合時間會即時同步到每個人的手機。</p>
       <div class="mt-16">
         <div class="guide-step">
           <div class="guide-num">1</div>
-          <div class="guide-text">建立資料庫：前往 <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase Console ↗</a> 新增專案，左側開啟 <strong>Realtime Database</strong> ➔ 點「建立資料庫」（位置選 <code>新加坡</code>，規則選 <code>鎖定模式</code>）。</div>
+          <div class="guide-text">建立資料庫：前往 <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase 控制台 ↗</a> 點「<strong>建立新的 Firebase 專案</strong>」，進專案後從左側「<strong>產品類別</strong>」➔「<strong>資料庫和儲存空間</strong>」開啟 <strong>Realtime Database</strong> ➔ 點「建立資料庫」（位置選 <code>新加坡</code>，規則選 <code>鎖定模式</code>）。</div>
         </div>
         <div class="guide-step">
           <div class="guide-num">2</div>
-          <div class="guide-text">套用安全規則：切到「規則」分頁，貼上下方的規則，按「發布」：
+          <div class="guide-text">套用安全規則：切到「<strong>規則</strong>」分頁，把規則改成下方內容後按「發布」：
             <pre class="guide-code" id="fb-rules-code"></pre>
             <button type="button" class="btn btn-secondary btn-sm mt-12" id="fb-rules-copy" onclick="copyFbRules()">複製規則</button>
           </div>
         </div>
         <div class="guide-step">
           <div class="guide-num">3</div>
-          <div class="guide-text">貼上連線設定：點專案設定 ⚙ ➔ 點網頁圖示 <code>&lt;/&gt;</code> ➔ 複製出現的 <code>firebaseConfig</code>，貼到下方。
+          <div class="guide-text">貼上連線設定：左側點「<strong>設定</strong> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>」➔「<strong>一般</strong>」，滑到下方「<strong>您的應用程式</strong>」點「<strong>新增應用程式</strong>」➔ 選網頁圖示 <code>&lt;/&gt;</code> 註冊；完成後在「<strong>SDK 設定和配置</strong>」切換到「<strong>設定</strong>」，複製 <code>firebaseConfig</code> 貼到下方。
             <div class="field mt-12">
               <label>貼上 firebaseConfig</label>
               <textarea id="f-firebase" rows="6" style="font-family:ui-monospace,monospace;font-size:var(--fs-fine);"
@@ -2502,9 +2621,9 @@
   </div>
 </div>
 
-<script src="group-trip.js?v=20261115a"></script>
-<script src="group-ui.js?v=20261115a"></script>
-<script src="generator-app.js?v=20261115a"></script>
+<script src="group-trip.js?v=20261211b"></script>
+<script src="group-ui.js?v=20261211b"></script>
+<script src="generator-app.js?v=20261211b"></script>
 
 <!-- Undo Toast -->
 <div id="undo-toast">
